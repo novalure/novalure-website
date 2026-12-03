@@ -211,6 +211,10 @@
   .demoBody { min-width: 400px; }.systemDemo { overflow-x: auto; }.contactActions { align-items: start; flex-direction: column; gap: 26px; }.footerGrid { grid-template-columns: 1fr 1fr; gap: 40px 18px; }.footerIntro { grid-column: 1 / -1; }.footerWordmark { font-size: clamp(65px,15vw,86px); padding: 25px 0 21px; }.footerBottom nav { gap: 15px; }
 }
 
+@media (max-width: 360px) {
+  .hero h1 { font-size: clamp(29px, 9.5vw, 36px); overflow-wrap: anywhere; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero h1, .heroLead, .heroGlassCta, .orbit span, .scrollCue svg { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
