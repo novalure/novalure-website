@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { NovalureWordmark } from "@/components/NovalureWordmark";
 import type { Locale } from "@/lib/i18n";
 import { homeCopy } from "./DraftHomeCopy";
-import { siteHome, sitePath, sitePlaybookPath } from "./SiteRoutes";
+import { siteHome, sitePath, sitePlaybookPath, siteProjectConversationPath } from "./SiteRoutes";
 import StaffLoginLink from "./StaffLoginLink";
 import BuyerHandoverExample from "./BuyerHandoverExample";
 import styles from "./DraftHome.module.css";
@@ -27,7 +27,7 @@ function Reveal({ children, className = "", scrollLabel }: { children: React.Rea
 export default function DraftHome({ locale = "de", preview = true }: { locale?: Locale; preview?: boolean }) {
   const t = homeCopy[locale];
   const homeHref = siteHome(locale, preview);
-  const contactHref = `${sitePath(locale, "contact", preview)}#formular`;
+  const contactHref = siteProjectConversationPath(locale, preview, "developer");
   const playbooksHref = sitePlaybookPath(locale, preview);
   const processAnchor = locale === "es" ? "proceso" : "prozess";
   const [menuOpen, setMenuOpen] = useState(false);
@@ -152,7 +152,7 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
         <nav className={`${styles.nav} ${headerScrolled ? styles.navScrolled : ""}`} aria-label={t.navigation}>
           <a className={`${styles.brandWordmark} ${styles.wordmark}`} href="#start" onClick={closeMenu} aria-label={t.toTop}><NovalureWordmark /></a>
           <div className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ""}`}>
-            <a href="#ansatz" onClick={closeMenu}>{t.approach}</a>
+            <Link href={sitePath(locale, "developers", preview)} onClick={closeMenu}>{t.forDevelopers}</Link>
             <a href="#leistungen" onClick={closeMenu}>{t.services}</a>
             <a href={studioHref} target="_blank" rel="noopener" onClick={closeMenu} aria-label={`NovaLure Studio (${t.opensNewTab})`}>Studio <ArrowUpRight size={13} aria-hidden="true" /></a>
             <a href={`#${processAnchor}`} onClick={closeMenu}>{t.process}</a>

@@ -24,3 +24,9 @@
 .finalCta .wrap { padding-top: 100px; padding-bottom: 110px; }.finalCta h2 { max-width: 1050px; margin: 17px 0 32px; font-size: clamp(50px, 6.2vw, 88px); line-height: 1.02; }.finalCta .wrap > div { display: flex; flex-wrap: wrap; align-items: center; gap: 25px; }
 @media (max-width: 850px) { .wrap { width: min(100% - 48px, 1400px); }.hero .wrap { padding-top: 155px; }.hero h1 { font-size: clamp(62px, 10vw, 90px); }.introGrid { grid-template-columns: 1fr; gap: 45px; }.cover { min-height: 420px; }.section { grid-template-columns: 1fr; gap: 12px; }.systemGrid { grid-template-columns: repeat(2, 1fr); }.body { padding: 85px 0 100px; } }
 @media (max-width: 600px) { .wrap { width: min(100% - 38px, 1400px); }.hero h1 { font-size: clamp(55px, 13vw, 78px); }.heroActions { margin-bottom: 65px; }.lead { font-size: 16px; }.cover { min-height: 340px; }.cover img { width: 58%; }.body h2 { font-size: 48px; }.systemGrid > div { min-height: 150px; gap: 35px; }.faq { padding-top: 70px; }.finalCta .wrap { padding: 75px 0 85px; }.finalCta h2 { font-size: 53px; } }
+
+.projectSample { margin: 0; width: 100%; }
+.projectSample img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 9px; }
+.projectSample figcaption { margin-top: 12px; color: #3e526a; font-size: .78rem; }
+.processNumber { flex: 0 0 25px; color: #1450ad; font-weight: 700; }
+.guideLink { display: inline-flex; gap: 8px; align-items: center; color: #174987; text-decoration: underline; text-underline-offset: .2em; }

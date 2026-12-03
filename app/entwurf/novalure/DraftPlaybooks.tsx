@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { playbooks, privacyPolicyVersion, type PlaybookType } from "@/lib/playbooks-meta";
 import chrome from "./DraftLegal.module.css";
 import styles from "./DraftPlaybooks.module.css";
-import { siteHome, sitePath, sitePlaybookPath } from "./SiteRoutes";
+import { siteHome, sitePath, sitePlaybookPath, siteProjectConversationPath } from "./SiteRoutes";
 import StaffLoginLink from "./StaffLoginLink";
 import ManagedServiceBrief from "./ManagedServiceBrief";
 
@@ -278,7 +278,7 @@ export default function DraftPlaybooks({ locale, previewMode = true }: { locale:
             <h2 id="download-title">{t.successTitle}</h2><p>{t.successBody}</p>
             <div className={styles.successBook}><Image src={selectedMeta.cover} alt="" width={72} height={102} /><div><strong>{selectedMeta.title}</strong><span>{selectedMeta.pages} {t.pages} · PDF</span></div></div>
             <a className={styles.formSubmit} href={downloadUrl} download data-track="playbooks_pdf_download"><Download size={18} />{t.download}<ArrowRight size={18} /></a>
-            <Link className={styles.nextLink} href={`${contactHref}#formular`}>{t.next}<ArrowUpRight size={16} /></Link>
+            <Link className={styles.nextLink} href={siteProjectConversationPath(locale, previewMode, selected === "developer" ? "developer" : undefined)}>{t.next}<ArrowUpRight size={16} /></Link>
           </div> : <>
             <span className={styles.formEyebrow}>{t.formEyebrow}</span>
             <h2 id="download-title">{t.formTitle}</h2><p className={styles.formIntro}>{t.formIntro}</p>
