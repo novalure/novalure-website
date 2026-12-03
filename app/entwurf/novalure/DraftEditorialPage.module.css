@@ -30,3 +30,4 @@
 .projectSample figcaption { margin-top: 12px; color: #3e526a; font-size: .78rem; }
 .processNumber { flex: 0 0 25px; color: #1450ad; font-weight: 700; }
 .guideLink { display: inline-flex; gap: 8px; align-items: center; color: #174987; text-decoration: underline; text-underline-offset: .2em; }
+.projectSampleWrap { align-self: stretch; display: grid; align-content: center; min-width: 0; }
