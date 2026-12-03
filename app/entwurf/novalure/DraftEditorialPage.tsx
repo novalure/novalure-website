@@ -11,6 +11,7 @@ import chrome from "./DraftLegal.module.css";
 import styles from "./DraftEditorialPage.module.css";
 import StaffLoginLink from "./StaffLoginLink";
 import ManagedServiceBrief from "./ManagedServiceBrief";
+import BuyerHandoverExample from "./BuyerHandoverExample";
 
 const ui = {
   de: { back: "Zur Startseite", contents: "Inhalte", next: "Nächster Schritt", check: "Projekt-Check anfragen", guide: "Passendes Playbook ansehen", questions: "Häufige Fragen", legal: "Rechtliches", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz", cookies: "Cookies", example: "Illustratives Beispiel – keine echten Kundendaten." },
@@ -31,7 +32,8 @@ export default function DraftEditorialPage({ content, preview = true }: { conten
   const contactHref = `${sitePath(locale, "contact", preview)}#formular`;
   const edition = content.key === "agents" ? "agent" : "developer";
   const guideHref = `${sitePlaybookPath(locale, preview, edition)}#anfrage`;
-  const isAudience = content.key === "developers" || content.key === "agents";
+  const isDeveloper = content.key === "developers";
+  const isAudience = isDeveloper || content.key === "agents";
   const isSystem = content.key === "handover";
   const isThankYou = content.key === "playbookThanks" || content.key === "auditThanks";
 
@@ -52,9 +54,11 @@ export default function DraftEditorialPage({ content, preview = true }: { conten
     <section className={styles.hero} aria-labelledby="editorial-title"><div className={styles.heroGlow} aria-hidden="true" /><div className={styles.wrap}>
       <span className={styles.eyebrow}>{content.eyebrow}</span>
       <h1 id="editorial-title">{content.title}</h1><p className={styles.lead}>{content.description}</p>
-      <div className={styles.heroActions}><a className={styles.lightButton} href="#inhalt">{t.contents}<ArrowDown size={17} /></a><Link className={styles.textLight} href={contactHref}>{t.check}<ArrowUpRight size={16} /></Link></div>
+      <div className={styles.heroActions}>{isDeveloper ? <><Link className={styles.lightButton} href={contactHref}>{t.check}<ArrowRight size={17} /></Link><a className={styles.textLight} href="#inhalt">{t.contents}<ArrowDown size={16} /></a></> : <><a className={styles.lightButton} href="#inhalt">{t.contents}<ArrowDown size={17} /></a><Link className={styles.textLight} href={contactHref}>{t.check}<ArrowUpRight size={16} /></Link></>}</div>
       <div className={styles.heroBottom}><span>NovaLure CLG</span><span>{locale.toUpperCase()} / 2026</span></div>
     </div></section>
+
+    {isDeveloper && <BuyerHandoverExample locale={locale} />}
 
     <section className={styles.body} id="inhalt"><div className={styles.wrap}>
       {isAudience && <div className={styles.introGrid}><div className={styles.cover}><Image src={`/playbooks/covers/novalure-${covers[edition]}-${locale}.png`} alt="" width={300} height={424} /></div><div><span className={styles.sectionLabel}>01 / {content.eyebrow}</span><h2>{content.title}</h2><ul className={styles.bullets}>{content.heroBullets.map((bullet) => <li key={bullet}><Check size={18} />{bullet}</li>)}</ul><Link className={styles.blueButton} href={guideHref}>{t.guide}<ArrowUpRight size={18} /></Link></div></div>}

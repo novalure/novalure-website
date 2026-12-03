@@ -517,10 +517,10 @@ export const pages: Record<Locale, Record<PageKey, PageContent | HomeContent>> =
       locale: "de",
       template: "audience",
       eyebrow: "Für Bauträger und Projektvertriebe",
-      title: "Projektvermarktung, die nicht bei der Anfrage endet.",
+      title: "Vorqualifizierte Käufer für Ihr Neubauprojekt.",
       seoTitle: "Projektvermarktung für qualifizierte Käufergespräche | NovaLure",
       description:
-        "NovaLure verbindet Storytelling, Visualisierung, Exposé, Kampagne, Nachfassen und systemgestützte Übergabe, damit Ihr Vertrieb mit vorbereiteten Interessenten spricht.",
+        "Wir übernehmen Projektauftritt, Werbung und Interessentenbetreuung. Ihr Team erhält vorqualifizierte Käufer mit konkretem Besichtigungswunsch und übernimmt die Besichtigung vor Ort.",
       primaryCta: { label: "Projekt-Check anfragen", target: "contact", anchor: "book-audit" },
       secondaryCta: { label: "Bauträger-Playbook herunterladen", target: "playbooks" },
       heroBullets: [
@@ -661,22 +661,22 @@ export const pages: Record<Locale, Record<PageKey, PageContent | HomeContent>> =
       locale: "en",
       template: "audience",
       eyebrow: "For developers and project sales teams",
-      title: "Project marketing that does not stop at the enquiry.",
+      title: "Qualified buyers for your new development.",
       seoTitle: "Project Marketing for Qualified Buyer Conversations | NovaLure",
       description:
-        "NovaLure connects storytelling, visualisation, expose, campaign, follow-up and system-supported handover so sales speaks with prepared enquiries.",
+        "We handle your project launch, advertising and buyer follow-up. We hand over qualified prospects who have asked to view, and your team handles the viewing.",
       primaryCta: { label: "Request Project Check", target: "contact", anchor: "book-audit" },
       secondaryCta: { label: "Download developer playbook", target: "playbooks" },
       heroBullets: [
-        "Storytelling, visualisation and expose in one logic",
+        "Storytelling, visualisation and sales brochure in one logic",
         "Campaign, form and follow-up with qualification",
         "Handover with source, interest, timing and next step"
       ],
       sections: [
         {
           title: "Why project marketing needs more than strong visuals",
-          body: "Visuals and exposes create attention. What matters next is whether the path continues cleanly: to the right enquiry, qualification and a useful next step for sales.",
-          items: ["Project page and expose set the expectation before someone enquires.", "Form and follow-up clarify interest, timing and budget proximity.", "Sales receives context, not only contact details.", "Enquiries are sorted by project fit and conversation readiness.", "Campaigns are reviewed by conversation quality, not just contact volume."]
+          body: "Visuals and sales brochures create attention. What matters next is whether the path continues cleanly: to the right enquiry, qualification and a useful next step for sales.",
+          items: ["Project page and sales brochure set the expectation before someone enquires.", "Form and follow-up clarify interest, timing and budget proximity.", "Sales receives context, not only contact details.", "Enquiries are sorted by project fit and conversation readiness.", "Campaigns are reviewed by conversation quality, not just contact volume."]
         },
         {
           title: "What should reach your sales team",
@@ -684,7 +684,7 @@ export const pages: Record<Locale, Record<PageKey, PageContent | HomeContent>> =
         },
         {
           title: "What NovaLure sets up for developers",
-          body: "NovaLure creates project story, visual logic, expose logic, landing page or project path, campaign, qualification questions, follow-up, handover, prioritisation and reporting."
+          body: "NovaLure creates project story, visual logic, sales brochure logic, landing page or project path, campaign, qualification questions, follow-up, handover, prioritisation and reporting."
         },
         {
           title: "When a Project Check makes sense",

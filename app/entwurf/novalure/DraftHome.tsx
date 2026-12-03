@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { homeCopy } from "./DraftHomeCopy";
 import { siteHome, sitePath, sitePlaybookPath } from "./SiteRoutes";
 import StaffLoginLink from "./StaffLoginLink";
+import BuyerHandoverExample from "./BuyerHandoverExample";
 import styles from "./DraftHome.module.css";
 
 const innovationHeroVideo = "/videos/novalure-asme-hero.mp4";
@@ -19,8 +20,8 @@ function Eyebrow({ index, children, light = false }: { index: string; children: 
   return <div className={`${styles.eyebrow} ${light ? styles.eyebrowLight : ""}`}><span>{index}</span><span className={styles.eyebrowLine} /><span>{children}</span></div>;
 }
 
-function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`${styles.reveal} ${className}`} data-nl-reveal>{children}</div>;
+function Reveal({ children, className = "", scrollLabel }: { children: React.ReactNode; className?: string; scrollLabel?: string }) {
+  return <div className={`${styles.reveal} ${className}`} data-nl-reveal tabIndex={scrollLabel ? 0 : undefined} role={scrollLabel ? "region" : undefined} aria-label={scrollLabel}>{children}</div>;
 }
 
 export default function DraftHome({ locale = "de", preview = true }: { locale?: Locale; preview?: boolean }) {
@@ -177,6 +178,8 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
         </div>
       </section>
 
+      <BuyerHandoverExample locale={locale} />
+
       <section className={styles.statement} id="ansatz">
         <div className={styles.container}>
           <Eyebrow index="01">{t.ideaLabel}</Eyebrow>
@@ -246,7 +249,7 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
               <ul>{t.systemPoints.map((point) => <li key={point}><Check size={17} />{point}</li>)}</ul>
               <Link className={styles.buttonLight} href={sitePath(locale, "handover", preview)}>{t.systemLink} <ArrowUpRight size={17} /></Link>
             </Reveal>
-            <Reveal className={styles.systemDemo}>
+            <Reveal className={styles.systemDemo} scrollLabel={t.demoTitle}>
               <div className={styles.demoTop}><span><i /><i /><i /></span><strong>{t.demoTitle}</strong><small>{t.demo}</small></div>
               <div className={styles.demoBody}>
                 <div className={styles.demoColumn}><span className={styles.demoColumnTitle}>{t.demoColumns[0]} <b>04</b></span>{t.demoCards.slice(0, 2).map(([name, state, source]) => <div className={styles.demoLead} key={name}><small>{name}</small><strong>{state}</strong><span>{source}</span></div>)}</div>
