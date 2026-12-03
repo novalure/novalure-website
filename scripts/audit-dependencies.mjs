@@ -102,8 +102,8 @@ export function dependencyGraphSha256(source) {
 
 function verifyArtifact(policy) {
   const buildDirectories = [...new Set(policy.exceptions.map(exception => exception.artifactProof.requiredBuildDirectory))];
-  if (buildDirectories.length !== 1) throw new Error("Reviewed exceptions must use one production build directory");
-  const buildDirectory = join(root, buildDirectories[0]);
+  if (buildDirectories.length > 1) throw new Error("Reviewed exceptions must use one production build directory");
+  const buildDirectory = join(root, buildDirectories[0] ?? ".next");
   if (!existsSync(buildDirectory) || !statSync(buildDirectory).isDirectory()) {
     throw new Error("Production build proof is missing; run npm run build before the audit");
   }
@@ -231,10 +231,8 @@ function packageVersion(lock, packageName) {
 
 function main() {
   const policy = JSON.parse(readFileSync(policyPath, "utf8"));
-  const allowedExceptionIds = new Set(["GHSA-VFJ7-8CJW-P6XM", "GHSA-HP3W-G68C-FV3C"]);
-  if (policy.exceptions.length !== allowedExceptionIds.size ||
-      policy.exceptions.some(exception => !allowedExceptionIds.has(exception.advisoryId.toUpperCase()) || exception.firstPatchedVersion !== null)) {
-    throw new Error("Unexpected dependency exception set; an independent policy review is required");
+  if (policy.exceptions.length !== 0 || Object.keys(policy.expectedFindings ?? {}).length !== 0) {
+    throw new Error("The patched stack permits no advisory exceptions; an independent policy review is required");
   }
 
   const lock = JSON.parse(readFileSync(lockPath, "utf8"));
