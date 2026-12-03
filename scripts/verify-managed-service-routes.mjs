@@ -31,7 +31,7 @@ const commercialRoutes = new Set([
 const languageExpectations = {
   de: {
     staffLogin: "Mitarbeiter-Login",
-    home: "Aus Interesse werden",
+    home: "Keine Kontaktlisten.",
     notice: "NovaLure betreibt den Lead- und Vertriebsprozess für Ihr Mandat.",
     homeSelection: "Drei Playbooks ansehen",
     playbookSelection: "Wo möchten Sie zuerst ansetzen?",
@@ -40,7 +40,7 @@ const languageExpectations = {
   },
   en: {
     staffLogin: "Staff Login",
-    home: "Turn interest into",
+    home: "No lead lists.",
     notice: "NovaLure operates the lead and sales process for each mandate.",
     homeSelection: "Explore three playbooks",
     playbookSelection: "Where would you start?",
@@ -49,7 +49,7 @@ const languageExpectations = {
   },
   es: {
     staffLogin: "Acceso para el personal",
-    home: "Del interés a las",
+    home: "No listas de contactos.",
     notice: "NovaLure opera el proceso de captación y gestión comercial para cada encargo.",
     homeSelection: "Ver los tres playbooks",
     playbookSelection: "¿Por dónde quiere empezar?",
@@ -118,6 +118,8 @@ async function verifyRoute(locale, route) {
   assert(!markup.includes("footer_system_example"), `${route} must not promote a public system example`);
   if (route === `/${locale}`) {
     assert(html.includes(expected.home), `${route} is missing the operated-service homepage explanation`);
+    assert(markup.includes('id="buyer-handover-example"'), route + " is missing the illustrative buyer handover");
+    assert(markup.includes('/videos/novalure-asme-hero.mp4'), route + " is missing the original hero video");
     assert(html.includes(expected.homeSelection), `${route} is missing the playbook pathway`);
     assert(html.includes(expected.homeInternational), `${route} is missing the international-buyer edition`);
   }

@@ -247,10 +247,10 @@ function updatePage(key: NonHomePageKey, patch: Partial<PageContent>) {
 
 updatePage("developers", {
   eyebrow: "Para promotores y equipos comerciales en España",
-  title: "Comercialización de promociones en España que no termina en la solicitud.",
+  title: "Compradores cualificados para su promoción.",
   seoTitle: "Comercialización de promociones en España | NovaLure",
   description:
-    "NovaLure aplica una metodología internacional al mercado español: relato, visualización, dossier comercial, campaña, seguimiento y traspaso comercial para generar conversaciones con compradores preparados.",
+    "Nos ocupamos de presentar su promoción, gestionar las campañas y atender a los interesados. Su equipo recibe compradores cualificados que han solicitado una visita y se encarga de atenderlos en el inmueble.",
   metaDescription:
     "Comercialización para promotores en España con metodología internacional, solicitudes cualificadas y alcance a compradores de Irlanda, DACH y Reino Unido.",
   heroBullets: [

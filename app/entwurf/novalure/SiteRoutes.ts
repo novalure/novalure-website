@@ -12,3 +12,7 @@ export function sitePlaybookPath(locale: Locale, preview: boolean, edition?: str
   const path = sitePath(locale, "playbooks", preview);
   return edition ? `${path}?ausgabe=${edition}` : path;
 }
+
+export function siteProjectConversationPath(locale: Locale, preview: boolean, source?: "developer") {
+  return `${sitePath(locale, "contact", preview)}${source === "developer" ? "?anliegen=neubau" : ""}#formular`;
+}

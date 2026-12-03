@@ -131,3 +131,5 @@
 .optionalDetails summary { padding: 14px; color: #26344a; font-size: 13px; font-weight: 700; cursor: pointer; }
 .optionalDetails summary:focus-visible { outline: 3px solid #8eb2ff; outline-offset: 2px; }
 .optionalFields { display: grid; gap: 15px; padding: 2px 14px 16px; }
+
+.serviceDetails { display: grid; gap: 8px; padding: 0 10px 10px; }
