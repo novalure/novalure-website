@@ -39,3 +39,17 @@ footer a:hover{text-decoration:underline}
  .message{padding:8px 0}.star{display:none}h1{font-size:9vh;margin:0 0 .25em}p{font-size:14px}.logo{font-size:24px}
  button,button.sound{padding:6px 9px;font-size:12px}
 }
+
+/* Reserve the control row even when playback hides the button. */
+@media (max-width:760px), (pointer:coarse), (orientation:landscape) and (max-height:520px){
+ .cinema{overflow:visible;margin-bottom:57px}
+ .cinema video{border-radius:inherit}
+ .cinema button{top:calc(100% + 12px);transform:translateX(-50%)}
+}
+@media (max-width:760px) and (orientation:portrait){
+ .cinema{width:min(94%,40svh,calc((100svh - 145px)*.5625),440px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+ main{display:grid;grid-template-columns:1fr calc((92svh - 58px)*.5625);text-align:left;align-items:normal}
+ .cinema{width:100%;margin-top:0}
+}
