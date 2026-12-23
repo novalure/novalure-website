@@ -2,7 +2,7 @@
 body{margin:0;color:#fffbf6;background:#071327;font:16px/1.5 Arial,Helvetica,sans-serif}
 body:before,#sky{content:"";position:fixed;inset:0;pointer-events:none;overflow:hidden}
 body:before{background:linear-gradient(90deg,rgba(5,14,34,.72),rgba(8,19,40,.14)),linear-gradient(#071329 1%,rgba(7,18,40,.62) 43%,rgba(5,13,28,.32) 70%,#060f22 100%),url(/winter26/tyrol.jpg) center bottom/cover}
-main{width:min(84%,1180px);min-height:100vh;min-height:100svh;margin:auto;display:grid;grid-template-columns:1fr min(42%,46vh,495px);grid-template-rows:auto 1fr auto;column-gap:5%;padding:6vh 0;position:relative}
+main{width:min(84%,1180px);min-height:100vh;min-height:100svh;margin:auto;display:grid;grid-template-columns:1fr min(42%,46vh,calc((88vh - 57px)*.5625),495px);grid-template-rows:auto 1fr auto;column-gap:5%;padding:6vh 0;position:relative}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:3px solid #ffd689;outline-offset:4px}
 .logo{justify-self:start;display:inline-flex;align-items:baseline;font:900 36px/1 Arial,Helvetica,sans-serif;letter-spacing:-.09em}
@@ -13,11 +13,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffd689;outline-offset:4p
 h1{font:normal clamp(40px,5.55vw,86px)/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.055em;margin:.22em 0 .45em}
 em{color:#ffdfb4}
 p{font-size:clamp(17px,1.4vw,21px);line-height:1.55;max-width:23em;text-wrap:pretty;margin:0;color:#f0f3ff;text-shadow:0 1px 5px #051028}
-.cinema{position:relative;grid-column:2;grid-row:1/4;align-self:center;aspect-ratio:9/16;width:100%;border-radius:20px;box-shadow:0 22px 75px #010615aa,0 0 0 1px #ffefce55;background:#040d21;overflow:hidden}
-video{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
-button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #ffffff99;cursor:pointer;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:45px;padding:10px 19px;font:600 14px Arial,sans-serif;border-radius:40px;color:#0b172a;background:#fff7eaf5;box-shadow:0 3px 22px #0004}
+.cinema{position:relative;grid-column:2;grid-row:1/4;align-self:center;aspect-ratio:9/16;width:100%;border-radius:20px;box-shadow:0 22px 75px #010615aa,0 0 0 1px #ffefce55;background:#040d21;margin-bottom:57px}
+video{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;border-radius:inherit}
+button{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);border:1px solid #ffffff99;cursor:pointer;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:45px;padding:10px 19px;font:600 14px Arial,sans-serif;border-radius:40px;color:#0b172a;background:#fff7eaf5;box-shadow:0 3px 22px #0004}
 button:not([hidden]){display:flex}
-button.sound{top:73%;font-size:13px;background:#071126dc;color:white}
+button.sound{font-size:13px;background:#071126dc;color:white}
 button:hover{background:#ffdfb4;color:#071126}
 footer{display:flex;gap:24px;color:#c2ccdf;font-size:13px}
 footer a:hover{text-decoration:underline}
@@ -26,7 +26,7 @@ footer a:hover{text-decoration:underline}
 @media (max-width:760px) and (orientation:portrait), (max-width:580px){
  main{display:flex;flex-direction:column;align-items:center;width:92%;padding:24px 0 max(24px,env(safe-area-inset-bottom));text-align:center}
  .logo{font-size:29px}
- .cinema{order:1;width:min(94%,40svh,440px);margin:22px auto 0;border-radius:15px}
+ .cinema{order:1;width:min(94%,40svh,440px);margin:22px auto 57px;border-radius:15px}
  .message{order:2;padding:24px 0}
  .star{display:none}
  h1{font-size:clamp(35px,8.6vw,48px);margin:0 0 14px}
@@ -40,12 +40,6 @@ footer a:hover{text-decoration:underline}
  button,button.sound{padding:6px 9px;font-size:12px}
 }
 
-/* Reserve the control row even when playback hides the button. */
-@media (max-width:760px), (pointer:coarse), (orientation:landscape) and (max-height:520px){
- .cinema{overflow:visible;margin-bottom:57px}
- .cinema video{border-radius:inherit}
- .cinema button{top:calc(100% + 12px);transform:translateX(-50%)}
-}
 @media (max-width:760px) and (orientation:portrait){
  .cinema{width:min(94%,40svh,calc((100svh - 145px)*.5625),440px)}
 }
