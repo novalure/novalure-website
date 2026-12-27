@@ -6,6 +6,9 @@ export type PlaybookType = (typeof playbookTypes)[number];
 export type PrimaryPlaybookType = Exclude<PlaybookType, "international">;
 export type PlaybookKey = `${PlaybookLocale}-${PlaybookType}`;
 
+// Give the image optimiser a new cache key when a guide changes edition.
+export const playbookArtwork = (src: string) => `${src}?edition=2.1`;
+
 export const privacyPolicyVersion = "2026-05";
 
 type PlaybookMeta = {
@@ -24,7 +27,7 @@ export const playbooks: Record<PlaybookKey, PlaybookMeta> = {
     type: "developer",
     pages: 13,
     readingMinutes: 9,
-    title: "Projekt-Nachfrage",
+    title: "Vermarktungsstart",
     cover: "/playbooks/covers/novalure-project-demand-de.png",
     file: "/playbooks/novalure-project-demand-de.pdf"
   },
@@ -33,7 +36,7 @@ export const playbooks: Record<PlaybookKey, PlaybookMeta> = {
     type: "agent",
     pages: 15,
     readingMinutes: 9,
-    title: "Eigene Nachfrage",
+    title: "Neubau für Makler",
     cover: "/playbooks/covers/novalure-owned-demand-de.png",
     file: "/playbooks/novalure-owned-demand-de.pdf"
   },
@@ -51,7 +54,7 @@ export const playbooks: Record<PlaybookKey, PlaybookMeta> = {
     type: "developer",
     pages: 13,
     readingMinutes: 9,
-    title: "Project Demand",
+    title: "New Homes Launch",
     cover: "/playbooks/covers/novalure-project-demand-en.png",
     file: "/playbooks/novalure-project-demand-en.pdf"
   },
@@ -60,7 +63,7 @@ export const playbooks: Record<PlaybookKey, PlaybookMeta> = {
     type: "agent",
     pages: 15,
     readingMinutes: 9,
-    title: "Owned Demand",
+    title: "New Homes for Agents",
     cover: "/playbooks/covers/novalure-owned-demand-en.png",
     file: "/playbooks/novalure-owned-demand-en.pdf"
   },
@@ -78,7 +81,7 @@ export const playbooks: Record<PlaybookKey, PlaybookMeta> = {
     type: "developer",
     pages: 13,
     readingMinutes: 9,
-    title: "Demanda de promociones",
+    title: "Lanzamiento de obra nueva",
     cover: "/playbooks/covers/novalure-project-demand-es.png",
     file: "/playbooks/novalure-project-demand-es.pdf"
   },
@@ -87,7 +90,7 @@ export const playbooks: Record<PlaybookKey, PlaybookMeta> = {
     type: "agent",
     pages: 15,
     readingMinutes: 9,
-    title: "Demanda propia",
+    title: "Obra nueva para agencias",
     cover: "/playbooks/covers/novalure-owned-demand-es.png",
     file: "/playbooks/novalure-owned-demand-es.pdf"
   },

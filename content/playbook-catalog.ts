@@ -14,34 +14,34 @@ export const playbookCatalog: Record<Locale, PlaybookCatalogItem[]> = {
     {
       key: "developer",
       audience: "Bauträger / Projektvertrieb",
-      title: "Projekt-Nachfrage",
-      subtitle: "Für Projekte, bei denen Anfragen zwischen Kampagne, Qualifizierung und Vertrieb ihren Kaufkontext verlieren.",
+      title: "Vermarktungsstart",
+      subtitle: "So prüfen Bauträger in Irland, welche Kampagne einen Käufer auf die verkaufte Wohnung aufmerksam gemacht hat.",
       learns: [
-        "Wo Quelle, Kaufabsicht, Timing und nächster Schritt verloren gehen",
-        "Warum mehr Projektanfragen nicht automatisch mehr Einheiten verkaufen",
-        "Woran Sie erkennen, ob Ihr Projektweg Gespräche oder Sortierarbeit erzeugt"
+        "Welche Wohnung zeigt die Anzeige und passt der Grundriss dazu?",
+        "Welche Angaben erhält Ihr Vertriebsteam oder Ihr Makler vor dem ersten Rückruf?",
+        "Welche ursprüngliche Anfrage und welcher Verkaufsbeleg stützen die Zuordnung zur Kampagne?"
       ]
     },
     {
       key: "agent",
       audience: "Makler / Agentur",
-      title: "Eigene Nachfrage",
-      subtitle: "Für Maklerteams, die Portalabhängigkeit reduzieren und Verkäufer- sowie Käuferanfragen vorbereitet entwickeln wollen.",
+      title: "Neubau für Makler",
+      subtitle: "Zwei Arbeitsblätter für den Projektstart und den ersten Anruf. Das Beispiel zeigt einen Neubau bei Dublin.",
       learns: [
-        "Warum Bewertungsneugier nicht automatisch Verkaufsabsicht ist",
-        "Welcher Kontext Eigentümer- und Käuferanfragen wirklich qualifiziert",
-        "Wie eigene Nachfrage zu vorbereiteten Gesprächen statt Telefonlisten wird"
+        "Welche Anzeige und welchen Grundriss brauchen Sie beim Rückruf?",
+        "Was möchte die Käuferin vor Ort prüfen?",
+        "Wer bestätigt den Termin, nennt den Treffpunkt und bringt die Unterlagen mit?"
       ]
     },
     {
       key: "international",
-      audience: "Spezial-Playbook",
+      audience: "Vertriebsteams und Makler",
       title: "Internationale Käufer",
-      subtitle: "Für Bauträger, Projektvertriebe und Agenturen mit grenzüberschreitenden Käuferzielgruppen.",
+      subtitle: "Ein Arbeitsblatt für Vertriebsteams und Makler in Irland, die Kaufanfragen aus dem Ausland erhalten.",
       learns: [
-        "Warum Übersetzung noch keine lokalisierte Käuferreise ist",
-        "Welche Vertrauens-, Finanzierungs- und Prozessfragen früh geklärt werden müssen",
-        "Wie Sprache, Zeitzone und Zuständigkeit im Follow-up beherrschbar werden"
+        "Weiß Ihr Team, welche Kampagne und welches Haus die Anfrage ausgelöst haben?",
+        "Wer kann in der gewünschten Sprache anrufen und wie spät ist es dann an beiden Orten?",
+        "Hat Ihr Vertrieb oder Makler vor der Reisebuchung den Zugang zum gewünschten Haus bestätigt?"
       ]
     }
   ],
@@ -49,34 +49,34 @@ export const playbookCatalog: Record<Locale, PlaybookCatalogItem[]> = {
     {
       key: "developer",
       audience: "Developer / project sales",
-      title: "Project Demand",
-      subtitle: "For developments where buying context gets lost between campaign, qualification and sales.",
+      title: "New Homes Launch",
+      subtitle: "A checklist for developers in Ireland to trace a completed sale back to the original campaign enquiry.",
       learns: [
-        "Where source, intent, timing and the next step disappear",
-        "Why more project enquiries do not automatically sell more units",
-        "How to tell whether the project path creates conversations or sorting work"
+        "Which apartment does the ad show, and does the floor plan match?",
+        "What does your sales team or estate agent receive before the first call?",
+        "Which original enquiry and completion record support the campaign attribution?"
       ]
     },
     {
       key: "agent",
       audience: "Estate agency / brokerage",
-      title: "Owned Demand",
-      subtitle: "For agency teams that want less portal dependency and better-prepared seller and buyer conversations.",
+      title: "New Homes for Agents",
+      subtitle: "Two worksheets for the launch and the first call, with a worked example from a development near Dublin.",
       learns: [
-        "Why valuation curiosity is not the same as an intention to sell",
-        "Which context actually qualifies seller and buyer enquiries",
-        "How owned demand becomes prepared conversations rather than call lists"
+        "Which ad and floor plan should you have open when you call?",
+        "What does the buyer want to check in person?",
+        "Who confirms the time, meeting point and documents for the viewing?"
       ]
     },
     {
       key: "international",
-      audience: "Specialist playbook",
+      audience: "Sales teams and estate agents",
       title: "International Buyers",
-      subtitle: "For developers, project sales teams and agencies targeting buyers across borders.",
+      subtitle: "A worksheet for sales teams and estate agents in Ireland handling enquiries from buyers abroad.",
       learns: [
-        "Why translation alone does not create a localised buyer journey",
-        "Which trust, finance and process questions need early answers",
-        "How to manage language, time zones and ownership in follow-up"
+        "Does your team know which campaign and home prompted the enquiry?",
+        "Who can call in the buyer’s preferred language, and what time is that in each city?",
+        "Has your sales team or agent confirmed access to the home before the buyer books travel?"
       ]
     }
   ],
@@ -84,35 +84,42 @@ export const playbookCatalog: Record<Locale, PlaybookCatalogItem[]> = {
     {
       key: "developer",
       audience: "Promotor / venta de obra nueva",
-      title: "Demanda de promociones",
-      subtitle: "Para promociones donde el contexto de compra se pierde entre campaña, cualificación y ventas.",
+      title: "Lanzamiento de obra nueva",
+      subtitle: "Una guía para promotores en Irlanda, desde el primer anuncio hasta la confirmación de la venta de una vivienda.",
       learns: [
-        "Dónde desaparecen el origen, la intención, los plazos y el siguiente paso",
-        "Por qué más solicitudes no venden automáticamente más viviendas",
-        "Cómo saber si el recorrido genera conversaciones o trabajo de clasificación"
+        "¿Qué vivienda muestra el anuncio y coincide con el plano?",
+        "¿Qué información recibe su equipo comercial o su agente antes de llamar?",
+        "¿Qué consulta original y qué justificante de venta respaldan la atribución a la campaña?"
       ]
     },
     {
       key: "agent",
       audience: "Agencia / equipo comercial",
-      title: "Demanda propia",
-      subtitle: "Para agencias que quieren depender menos de los portales y preparar mejor las conversaciones con propietarios y compradores.",
+      title: "Obra nueva para agencias",
+      subtitle: "Dos fichas para preparar la campaña y la primera llamada, con un ejemplo de una promoción cerca de Dublín.",
       learns: [
-        "Por qué la curiosidad por una valoración no equivale a intención de vender",
-        "Qué contexto cualifica de verdad a propietarios y compradores",
-        "Cómo convertir demanda propia en conversaciones preparadas, no en listas"
+        "¿Qué anuncio y qué plano conviene tener a mano al llamar?",
+        "¿Qué quiere comprobar la compradora durante la visita?",
+        "¿Quién confirma la hora y el punto de encuentro y lleva la documentación?"
       ]
     },
     {
       key: "international",
-      audience: "Playbook especializado",
+      audience: "Equipos comerciales y agentes",
       title: "Compradores internacionales",
-      subtitle: "Para promotores, equipos de venta y agencias que se dirigen a compradores de otros países.",
+      subtitle: "Una ficha para equipos comerciales y agentes en Irlanda que reciben consultas de compradores del extranjero.",
       learns: [
-        "Por qué traducir no basta para localizar el recorrido de compra",
-        "Qué cuestiones de confianza, financiación y proceso deben aclararse pronto",
-        "Cómo gestionar idioma, zona horaria y responsabilidad en el seguimiento"
+        "¿Sabe su equipo qué campaña y qué vivienda dieron lugar a la consulta?",
+        "¿Quién puede llamar en el idioma solicitado y qué hora será en cada ciudad?",
+        "¿Ha confirmado su equipo o su agente el acceso a la vivienda antes de que el comprador reserve el viaje?"
       ]
     }
   ]
 };
+
+// Keep pages that offer only the two primary guides in sync with the catalogue.
+export function primaryPlaybooks(locale: Locale) {
+  return playbookCatalog[locale].filter(
+    (guide): guide is PlaybookCatalogItem & { key: "developer" | "agent" } => guide.key !== "international"
+  );
+}

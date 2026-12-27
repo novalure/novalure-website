@@ -49,27 +49,27 @@ type LocaleCopy = Record<PlaybookType, DeliveryCopy> & {
 const playbookCopy: Record<PlaybookLocale, LocaleCopy> = {
   en: {
     developer: {
-      subject: "Your Project Demand Playbook",
-      headline: "Your Project Demand Playbook is ready",
-      intro: "Your 13-page field guide includes a fillable handoff record, a completed example and a seven-day team exercise.",
-      cta: "Open Project Demand"
+      subject: "Your guide to launching new homes",
+      headline: "Your New Homes Launch playbook is ready",
+      intro: "Trace a sale back to its campaign with a fillable handover record and a worked example from a development near Dublin.",
+      cta: "Open New Homes Launch"
     },
     agent: {
-      subject: "Your Owned Demand Playbook",
-      headline: "Your Owned Demand Playbook is ready",
-      intro: "Your 15-page field guide includes separate seller and buyer first-contact cards, completed examples and a seven-day exercise.",
-      cta: "Open Owned Demand"
+      subject: "Your New Homes for Agents playbook",
+      headline: "Your New Homes for Agents playbook is ready",
+      intro: "Use the project brief and first-call worksheet to prepare for a viewing. Both include a worked example.",
+      cta: "Open New Homes for Agents"
     },
     international: {
-      subject: "Your International Buyers Specialist Playbook",
-      headline: "Your International Buyers Specialist Playbook is ready",
-      intro: "Your 13-page specialist guide includes a fillable target-market matrix and a completed illustrative example.",
+      subject: "Your International Buyers playbook",
+      headline: "Your International Buyers playbook is ready",
+      intro: "Use the worksheet to plan a call across time zones and confirm access to a new home near Cork before the buyer travels.",
       cta: "Open International Buyers"
     },
     multipleSubject: "Your selected NovaLure playbooks",
     multipleHeadline: "Your selected NovaLure playbooks are ready",
     multipleIntro: "We have included the primary playbook for your role and the International Buyers specialist playbook you selected.",
-    audit: "If you have a concrete project, market area or lead-quality problem, the next step is a Project Check:",
+    audit: "Planning a new development in Ireland? Let us know whether to send buyer enquiries to your sales team or estate agent.",
     doiSubject: "Confirm NovaLure email updates",
     doiHeadline: "Please confirm your email updates",
     doiIntro: "You asked to receive relevant content, updates and offers from NovaLure. Confirm this once so we can record the marketing consent correctly.",
@@ -77,27 +77,27 @@ const playbookCopy: Record<PlaybookLocale, LocaleCopy> = {
   },
   de: {
     developer: {
-      subject: "Ihr Playbook zur Projekt-Nachfrage",
-      headline: "Ihr Playbook zur Projekt-Nachfrage ist bereit",
-      intro: "Ihr 13-seitiger Field Guide enthält ein ausfüllbares Übergabeprotokoll, ein vollständiges Muster und eine 7-Tage-Übung.",
-      cta: "Projekt-Nachfrage öffnen"
+      subject: "Ihr Playbook zum Vermarktungsstart",
+      headline: "Ihr Playbook zum Vermarktungsstart ist bereit",
+      intro: "Mit dem ausfüllbaren Übergabebogen und einem Beispiel aus der Nähe von Dublin verfolgen Sie einen Verkauf bis zur Kampagne zurück.",
+      cta: "Vermarktungsstart öffnen"
     },
     agent: {
-      subject: "Ihr Playbook zur eigenen Nachfrage",
-      headline: "Ihr Playbook zur eigenen Nachfrage ist bereit",
-      intro: "Ihr 15-seitiger Field Guide enthält getrennte Erstkontaktkarten für Eigentümer und Käufer, ausgefüllte Muster und eine 7-Tage-Übung.",
-      cta: "Eigene Nachfrage öffnen"
+      subject: "Ihr Playbook „Neubau für Makler“",
+      headline: "Ihr Playbook „Neubau für Makler“ ist bereit",
+      intro: "Für den Projektstart und den ersten Rückruf erhalten Sie jeweils eine ausfüllbare Vorlage und ein vollständiges Beispiel.",
+      cta: "Neubau für Makler öffnen"
     },
     international: {
-      subject: "Ihr Spezial-Playbook zu internationalen Käufern",
-      headline: "Ihr Spezial-Playbook zu internationalen Käufern ist bereit",
-      intro: "Ihr 13-seitiger Spezial-Guide enthält eine ausfüllbare Zielmarkt-Matrix und ein vollständig ausgefülltes illustratives Beispiel.",
+      subject: "Ihr Playbook „Internationale Käufer“",
+      headline: "Ihr Playbook „Internationale Käufer“ ist bereit",
+      intro: "Das Beispiel und die Vorlage zeigen, wie Sie einen Rückruf von Cork nach Berlin und die Besichtigung vor Ort planen.",
       cta: "Internationale Käufer öffnen"
     },
     multipleSubject: "Ihre ausgewählten NovaLure Playbooks",
     multipleHeadline: "Ihre ausgewählten NovaLure Playbooks sind bereit",
     multipleIntro: "Enthalten sind das primäre Playbook für Ihren Bereich und das von Ihnen gewählte Spezial-Playbook zu internationalen Käufern.",
-    audit: "Wenn Sie ein konkretes Projekt, Marktgebiet oder Leadproblem haben, ist ein Projekt-Check der nächste Schritt:",
+    audit: "Planen Sie ein Neubauprojekt in Irland? Teilen Sie uns mit, ob wir Kaufanfragen an Ihr Vertriebsteam oder Ihren Makler weiterleiten sollen.",
     doiSubject: "NovaLure E-Mail-Updates bestätigen",
     doiHeadline: "Bitte bestätigen Sie Ihre E-Mail-Updates",
     doiIntro: "Sie haben angefragt, relevante Inhalte, Updates und Angebote von NovaLure zu erhalten. Bestätigen Sie das einmalig, damit wir die Marketing-Zustimmung korrekt dokumentieren können.",
@@ -105,27 +105,27 @@ const playbookCopy: Record<PlaybookLocale, LocaleCopy> = {
   },
   es: {
     developer: {
-      subject: "Su Playbook sobre demanda de promociones",
-      headline: "Su Playbook sobre demanda de promociones está listo",
-      intro: "Su guía de 13 páginas incluye un protocolo de traspaso rellenable, un ejemplo completo y un ejercicio de siete días.",
-      cta: "Abrir Demanda de promociones"
+      subject: "Su guía de lanzamiento de obra nueva",
+      headline: "Su guía de lanzamiento de obra nueva está lista",
+      intro: "La ficha rellenable y el ejemplo de una promoción cerca de Dublín le ayudarán a vincular cada venta a su campaña de origen.",
+      cta: "Abrir Lanzamiento de obra nueva"
     },
     agent: {
-      subject: "Su Playbook sobre demanda propia",
-      headline: "Su Playbook sobre demanda propia está listo",
-      intro: "Su guía de 15 páginas incluye fichas distintas para propietarios y compradores, ejemplos completos y un ejercicio de siete días.",
-      cta: "Abrir Demanda propia"
+      subject: "Su guía de obra nueva para agencias",
+      headline: "Su guía de obra nueva para agencias está lista",
+      intro: "Prepare el lanzamiento y la primera llamada al comprador con dos fichas rellenables y sus ejemplos.",
+      cta: "Abrir Obra nueva para agencias"
     },
     international: {
-      subject: "Su Playbook especializado sobre compradores internacionales",
-      headline: "Su Playbook sobre compradores internacionales está listo",
-      intro: "Su guía especializada de 13 páginas incluye una matriz de mercado rellenable y un ejemplo ilustrativo completo.",
+      subject: "Su guía de compradores internacionales",
+      headline: "Su guía de compradores internacionales está lista",
+      intro: "La ficha incluye un ejemplo para organizar una llamada de Cork a Berlín y preparar la visita antes del viaje.",
       cta: "Abrir Compradores internacionales"
     },
     multipleSubject: "Sus Playbooks seleccionados de NovaLure",
     multipleHeadline: "Sus Playbooks seleccionados están listos",
     multipleIntro: "Hemos incluido el Playbook principal correspondiente a su actividad y el Playbook especializado sobre compradores internacionales que ha seleccionado.",
-    audit: "Si tiene una promoción, un mercado o un problema concreto de calidad, el siguiente paso es un análisis del proyecto:",
+    audit: "¿Está preparando una promoción en Irlanda? Indíquenos si debemos enviar las consultas a su equipo comercial o a su agente inmobiliario.",
     doiSubject: "Confirme las novedades por correo de NovaLure",
     doiHeadline: "Confirme su suscripción a las novedades",
     doiIntro: "Ha solicitado recibir contenidos, novedades y ofertas relevantes de NovaLure. Confirme una vez su consentimiento para que podamos registrarlo correctamente.",
@@ -434,9 +434,9 @@ async function sendPlaybookEmail({
   const subject = multiple ? playbookCopy[locale].multipleSubject : primaryCopy.subject;
   const headline = multiple ? playbookCopy[locale].multipleHeadline : primaryCopy.headline;
   const intro = multiple ? playbookCopy[locale].multipleIntro : primaryCopy.intro;
-  const auditUrl = `${siteUrl}${locale === "de" ? "/de/kontakt" : locale === "es" ? "/es/analisis-del-proyecto" : "/en/contact"}#book-audit`;
+  const auditUrl = `${siteUrl}${locale === "de" ? "/de/kontakt" : locale === "es" ? "/es/analisis-del-proyecto" : "/en/contact"}#formular`;
   const greeting = locale === "de" ? (name ? `Hallo ${name},` : "Guten Tag,") : locale === "es" ? (name ? `Hola, ${name}:` : "Hola:") : (name ? `Hi ${name},` : "Hello,");
-  const auditCta = locale === "de" ? "Projekt-Check anfragen" : locale === "es" ? "Solicitar un análisis del proyecto" : "Request Project Check";
+  const auditCta = locale === "de" ? "Projekt besprechen" : locale === "es" ? "Hablemos de su proyecto" : "Discuss your project";
   const footer = locale === "de"
     ? { privacy: "Datenschutz", legal: "Impressum", unsubscribe: "Abmelden", signoff: "Viele Grüße, das NovaLure-Team" }
     : locale === "es"

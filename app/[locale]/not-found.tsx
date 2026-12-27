@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getPath, type Locale } from "@/lib/i18n";
+import { NovalureWordmark } from "@/components/NovalureWordmark";
 
 export default function LocaleNotFound() {
   const pathname = usePathname();
@@ -31,7 +32,7 @@ export default function LocaleNotFound() {
   return (
     <main className="state-page v3-state-page">
       <section className="state-card v3-state-card">
-        <span className="v3-state-mark" aria-hidden="true">404</span>
+        <Link className="v3-state-brand" href={getPath(locale, "home")}><NovalureWordmark /></Link>
         <p className="v3-kicker"><span aria-hidden="true" />{copy.eyebrow}</p>
         <h1>{copy.title}</h1>
         <p>{copy.body}</p>

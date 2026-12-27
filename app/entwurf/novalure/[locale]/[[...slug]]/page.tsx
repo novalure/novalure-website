@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Instrument_Serif } from "next/font/google";
 import { notFound } from "next/navigation";
 import { getPath, isLocale, locales, type Locale } from "@/lib/i18n";
 import DraftLegal from "../../DraftLegal";
@@ -10,10 +9,7 @@ import DraftHome from "../../DraftHome";
 import { pages, type PageContent } from "@/content/pages";
 import { draftLegalKeys, getDraftLegalContent, type DraftLegalKey } from "../../LegalContent";
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"], weight: "400", style: ["normal", "italic"],
-  variable: "--font-novalure-instrument", display: "swap"
-});
+const editorialKeys = ["developers", "agents", "handover", "auditThanks", "playbookThanks"] as const;
 
 type Params = { locale: string; slug?: string[] };
 
@@ -23,7 +19,7 @@ function findLegalKey(locale: Locale, slug?: string[]): DraftLegalKey | null {
 }
 
 export function generateStaticParams() {
-  return locales.flatMap((locale) => [...draftLegalKeys, "home" as const, "contact" as const, "playbooks" as const, "developers" as const, "agents" as const, "handover" as const].map((key) => ({
+  return locales.flatMap((locale) => [...draftLegalKeys, "home" as const, "contact" as const, "playbooks" as const, ...editorialKeys].map((key) => ({
     locale,
     slug: getPath(locale, key).slice(locale.length + 2).split("/")
   })));
@@ -35,24 +31,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!slug?.length) {
     return { title: `${pages[candidate].home.seoTitle} | NovaLure Entwurf`, description: pages[candidate].home.description, robots: { index: false, follow: false } };
   }
-  if (`/${candidate}/${(slug ?? []).join("/")}` === getPath(candidate, "contact")) {
+  const pageKey = (["contact", "playbooks", ...editorialKeys] as const)
+    .find((key) => `/${candidate}/${slug.join("/")}` === getPath(candidate, key));
+  if (pageKey) {
+    const content = pages[candidate][pageKey] as PageContent;
     return {
-      title: `${candidate === "de" ? "Projekt-Check anfragen" : candidate === "es" ? "Solicitar un análisis del proyecto" : "Request a Project Check"} | NovaLure Entwurf`,
-      description: candidate === "de" ? "Besprechen Sie Ihr Immobilienprojekt mit NovaLure." : candidate === "es" ? "Hable de su proyecto inmobiliario con NovaLure." : "Discuss your real estate project with NovaLure.",
+      title: `${content.seoTitle} | NovaLure Entwurf`,
+      description: content.metaDescription ?? content.description,
       robots: { index: false, follow: false }
     };
-  }
-  if (`/${candidate}/${(slug ?? []).join("/")}` === getPath(candidate, "playbooks")) {
-    return {
-      title: `${candidate === "de" ? "Kostenlose Playbooks" : candidate === "es" ? "Playbooks gratuitos" : "Free Playbooks"} | NovaLure Entwurf`,
-      description: candidate === "de" ? "Drei kostenlose Arbeitsvorlagen für Bauträger und Maklerteams." : candidate === "es" ? "Tres herramientas gratuitas para promotores y equipos inmobiliarios." : "Three free field guides for developers and real estate teams.",
-      robots: { index: false, follow: false }
-    };
-  }
-  const editorialKey = (["developers", "agents", "handover"] as const).find((key) => `/${candidate}/${(slug ?? []).join("/")}` === getPath(candidate, key));
-  if (editorialKey) {
-    const content = pages[candidate][editorialKey];
-    return { title: `${content.seoTitle} | NovaLure Entwurf`, description: content.description, robots: { index: false, follow: false } };
   }
   const key = findLegalKey(candidate, slug);
   if (!key) return {};
@@ -67,17 +54,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function DraftLegalRoute({ params }: { params: Promise<Params> }) {
   const { locale: candidate, slug } = await params;
   if (!isLocale(candidate)) notFound();
-  if (!slug?.length) return <div className={instrumentSerif.variable}><DraftHome locale={candidate} /></div>;
+  if (!slug?.length) return <DraftHome locale={candidate} />;
   if (`/${candidate}/${(slug ?? []).join("/")}` === getPath(candidate, "contact")) {
-    return <div className={instrumentSerif.variable}><DraftContact locale={candidate} /></div>;
+    return <DraftContact locale={candidate} />;
   }
   if (`/${candidate}/${(slug ?? []).join("/")}` === getPath(candidate, "playbooks")) {
-    return <div className={instrumentSerif.variable}><DraftPlaybooks locale={candidate} /></div>;
+    return <DraftPlaybooks locale={candidate} />;
   }
-  const editorialKey = (["developers", "agents", "handover"] as const).find((key) => `/${candidate}/${(slug ?? []).join("/")}` === getPath(candidate, key));
-  if (editorialKey) return <div className={instrumentSerif.variable}><DraftEditorialPage content={pages[candidate][editorialKey] as PageContent} /></div>;
+  const editorialKey = (editorialKeys).find((key) => `/${candidate}/${(slug ?? []).join("/")}` === getPath(candidate, key));
+  if (editorialKey) return <DraftEditorialPage content={pages[candidate][editorialKey] as PageContent} />;
   const key = findLegalKey(candidate, slug);
   if (!key) notFound();
   const content = getDraftLegalContent(candidate, key);
-  return <div className={instrumentSerif.variable}><DraftLegal content={content} keyName={key} /></div>;
+  return <DraftLegal content={content} keyName={key} />;
 }

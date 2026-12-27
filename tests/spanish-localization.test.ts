@@ -36,13 +36,15 @@ describe("Spanish localization", () => {
     expect(campaign.d).toContain("Irlanda, DACH y Reino Unido");
     expect(campaign.g).toContain("promociones costeras");
     expect(campaign.g).toContain("destinos vacacionales");
+  });
 
-    const marketFaq = (pages.es.developers.faq ?? []).find(
-      (item) => item.question === "¿En qué mercados e idiomas trabaja NovaLure?"
-    );
-    expect(marketFaq?.answer).toContain("El foco actual es España");
-    expect(marketFaq?.answer).toContain("Irlanda, DACH");
-    expect(marketFaq?.answer).toContain("español, inglés y alemán");
+  it("explains the Irish developer service and the agent's role in Spanish", () => {
+    const { eyebrow, faq } = pages.es.developers;
+    expect(eyebrow).toContain("Irlanda");
+    const role = faq?.find((item) => item.answer.includes("Su equipo comercial o su agente inmobiliario contacta"));
+    expect(role?.answer).toContain("negocia las ofertas");
+    expect(role?.answer).toContain("exclusivamente al marketing");
+    expect(faq?.some((item) => item.answer.includes("ventas cerradas"))).toBe(true);
   });
 
   it("keeps every Spanish canonical route and ordinary internal CTA inside /es", () => {

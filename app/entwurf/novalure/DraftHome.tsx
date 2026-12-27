@@ -2,19 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Menu, X } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { NovalureWordmark } from "@/components/NovalureWordmark";
+import { MarketingFooter, MarketingHeader, Partnership, studioHref } from "./MarketingSections";
 import type { Locale } from "@/lib/i18n";
+import { playbookArtwork, playbooks, playbookTypes } from "@/lib/playbooks-meta";
 import { homeCopy } from "./DraftHomeCopy";
-import { siteHome, sitePath, sitePlaybookPath, siteProjectConversationPath } from "./SiteRoutes";
-import StaffLoginLink from "./StaffLoginLink";
+import { sitePath, sitePlaybookPath, siteProjectConversationPath } from "./SiteRoutes";
 import BuyerHandoverExample from "./BuyerHandoverExample";
 import styles from "./DraftHome.module.css";
-
-const innovationHeroVideo = "/videos/novalure-asme-hero.mp4";
-const innovationHeroPoster = "/images/novalure-asme-hero-poster.jpg";
-const studioHref = "https://novalurestudio.ie/";
 
 function Eyebrow({ index, children, light = false }: { index: string; children: React.ReactNode; light?: boolean }) {
   return <div className={`${styles.eyebrow} ${light ? styles.eyebrowLight : ""}`}><span>{index}</span><span className={styles.eyebrowLine} /><span>{children}</span></div>;
@@ -24,23 +20,87 @@ function Reveal({ children, className = "", scrollLabel }: { children: React.Rea
   return <div className={`${styles.reveal} ${className}`} data-nl-reveal tabIndex={scrollLabel ? 0 : undefined} role={scrollLabel ? "region" : undefined} aria-label={scrollLabel}>{children}</div>;
 }
 
+function HeroFilm({ locale }: { locale: Locale }) {
+  const t = homeCopy[locale];
+  const player = useRef<HTMLVideoElement>(null);
+  const pausedByUser = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    const video = player.current;
+    if (!video || !window.IntersectionObserver) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let visible = false;
+    const update = () => {
+      if (!visible || document.hidden || reduced.matches || connection?.saveData) {
+        video.pause();
+      } else if (!pausedByUser.current && !video.ended) {
+        void video.play().catch(() => { /* Keep the poster and allow manual playback. */ });
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= 0.1;
+      update();
+    }, { threshold: 0.1 });
+    observer.observe(video);
+    reduced.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+      video.pause();
+    };
+  }, []);
+
+  function toggleFilm() {
+    const video = player.current;
+    if (!video) return;
+    pausedByUser.current = !video.paused;
+    if (video.paused) void video.play().catch(() => setPlaying(false));
+    else video.pause();
+  }
+
+  return (
+    <>
+      <Image className={styles.heroImage} src="/images/project-material-poster.jpg" alt="" fill preload unoptimized />
+      {!unavailable && (
+        <video
+          className={styles.heroFilm}
+          ref={player}
+          muted
+          playsInline
+          preload="none"
+          poster="/images/project-material-poster.jpg"
+          aria-hidden="true"
+          onPlaying={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onError={() => setUnavailable(true)}
+        >
+          <source src="/videos/courtyard-mobile.mp4" media="(max-width: 690px) and (orientation: portrait)" type="video/mp4" />
+          <source src="/videos/courtyard.mp4" type="video/mp4" onError={() => setUnavailable(true)} />
+        </video>
+      )}
+      <div className={styles.heroBottom}>
+        <a href="#ansatz">{t.heroNote}</a>
+        <span>{t.heroCaption}</span>
+        {!unavailable && (
+          <button type="button" className={styles.filmButton} onClick={toggleFilm} aria-label={playing ? t.pauseFilm : t.playFilm}>
+            {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
 export default function DraftHome({ locale = "de", preview = true }: { locale?: Locale; preview?: boolean }) {
   const t = homeCopy[locale];
-  const homeHref = siteHome(locale, preview);
   const contactHref = siteProjectConversationPath(locale, preview, "developer");
   const playbooksHref = sitePlaybookPath(locale, preview);
   const processAnchor = locale === "es" ? "proceso" : "prozess";
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [headerScrolled, setHeaderScrolled] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
-  const heroVideo = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const updateHeader = () => setHeaderScrolled(window.scrollY > 40);
-    updateHeader();
-    window.addEventListener("scroll", updateHeader, { passive: true });
-    return () => window.removeEventListener("scroll", updateHeader);
-  }, []);
 
   useEffect(() => {
     const nodes = document.querySelectorAll<HTMLElement>("[data-nl-reveal]");
@@ -61,144 +121,32 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const video = heroVideo.current;
-    if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.pause();
-      return;
-    }
-
-    let heroVisible = true;
-    let lastTime = video.currentTime;
-    let stalledChecks = 0;
-    let resumeTimer: ReturnType<typeof setTimeout> | undefined;
-
-    const startVideo = () => {
-      if (document.hidden || !heroVisible) return;
-      video.muted = true;
-      video.loop = true;
-      if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) setVideoPlaying(true);
-      void video.play().catch(() => {
-        // A later visibility, scroll or media event retries muted playback.
-      });
-    };
-    const queueResume = () => {
-      clearTimeout(resumeTimer);
-      if (!document.hidden && heroVisible) resumeTimer = setTimeout(startVideo, 250);
-    };
-    const recoverVideo = () => {
-      if (document.hidden || !heroVisible) return;
-      if (video.error || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) {
-        video.load();
-      } else {
-        video.currentTime = 0;
-      }
-      startVideo();
-    };
-    const onPlaying = () => {
-      stalledChecks = 0;
-      lastTime = video.currentTime;
-      setVideoPlaying(true);
-    };
-    const onVisibilityChange = () => {
-      if (!document.hidden) startVideo();
-    };
-    const visibilityObserver = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(([entry]) => {
-      heroVisible = entry.isIntersecting;
-      if (heroVisible) startVideo();
-    }, { threshold: 0.01 }) : null;
-    visibilityObserver?.observe(video.parentElement ?? video);
-    const watchdog = window.setInterval(() => {
-      if (document.hidden || !heroVisible) {
-        stalledChecks = 0;
-        lastTime = video.currentTime;
-        return;
-      }
-      const progressed = Math.abs(video.currentTime - lastTime) > 0.1;
-      stalledChecks = progressed ? 0 : stalledChecks + 1;
-      lastTime = video.currentTime;
-      if (stalledChecks >= 2) {
-        stalledChecks = 0;
-        recoverVideo();
-      }
-    }, 2000);
-    video.addEventListener("canplay", startVideo);
-    video.addEventListener("playing", onPlaying);
-    video.addEventListener("pause", queueResume);
-    video.addEventListener("ended", recoverVideo);
-    window.addEventListener("pageshow", startVideo);
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    startVideo();
-
-    return () => {
-      clearTimeout(resumeTimer);
-      window.clearInterval(watchdog);
-      visibilityObserver?.disconnect();
-      video.removeEventListener("canplay", startVideo);
-      video.removeEventListener("playing", onPlaying);
-      video.removeEventListener("pause", queueResume);
-      video.removeEventListener("ended", recoverVideo);
-      window.removeEventListener("pageshow", startVideo);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-    };
-  }, []);
-
-  const closeMenu = () => setMenuOpen(false);
-
   return (
-    <main className={styles.draft}>
-      <header className={styles.header}>
-        <nav className={`${styles.nav} ${headerScrolled ? styles.navScrolled : ""}`} aria-label={t.navigation}>
-          <a className={`${styles.brandWordmark} ${styles.wordmark}`} href="#start" onClick={closeMenu} aria-label={t.toTop}><NovalureWordmark /></a>
-          <div className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ""}`}>
-            <Link href={sitePath(locale, "developers", preview)} onClick={closeMenu}>{t.forDevelopers}</Link>
-            <a href="#leistungen" onClick={closeMenu}>{t.services}</a>
-            <a href={studioHref} target="_blank" rel="noopener" onClick={closeMenu} aria-label={`NovaLure Studio (${t.opensNewTab})`}>Studio <ArrowUpRight size={13} aria-hidden="true" /></a>
-            <a href={`#${processAnchor}`} onClick={closeMenu}>{t.process}</a>
-            <a href="#referenzen" onClick={closeMenu}>{t.references}</a>
-            <div className={styles.localeSwitchMobile} aria-label="Language">{(["de", "en", "es"] as const).map((lang) => <Link key={lang} href={siteHome(lang, preview)} hrefLang={lang} aria-current={lang === locale ? "page" : undefined}>{lang.toUpperCase()}</Link>)}</div>
-          </div>
-          <Link className={`${styles.navCta} ${styles.liquidGlass}`} href={contactHref} onClick={closeMenu}><span className={styles.navCtaFull}>{t.projectCheck}</span><span className={styles.navCtaShort}>{t.projectCheckShort}</span><ArrowUpRight size={16} strokeWidth={1.8} /></Link>
-          <div className={styles.localeSwitch} aria-label="Language">{(["de", "en", "es"] as const).map((lang) => <Link key={lang} href={siteHome(lang, preview)} hrefLang={lang} aria-current={lang === locale ? "page" : undefined}>{lang.toUpperCase()}</Link>)}</div>
-          <button className={styles.menuButton} type="button" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={menuOpen ? t.menuClose : t.menuOpen}>{menuOpen ? <X size={21} /> : <Menu size={21} />}</button>
-        </nav>
-      </header>
-      <section className={styles.hero} id="start" aria-labelledby="draft-hero-title">
-        <video ref={heroVideo} className={`${styles.heroVideo} ${videoPlaying ? styles.heroVideoPlaying : ""}`} src={innovationHeroVideo} poster={innovationHeroPoster} autoPlay muted playsInline loop preload="auto" aria-hidden="true" />
-        <div className={styles.heroShade} aria-hidden="true" />
+    <main className={styles.draft} lang={locale}>
+      <MarketingHeader locale={locale} preview={preview} />
 
+      <section className={styles.hero} id="start" aria-labelledby="draft-hero-title">
+        <div className={styles.heroShade} aria-hidden="true" />
         <div className={styles.heroContent}>
-          <h1 id="draft-hero-title">{t.heroLead} <em>{t.heroAccent}</em></h1>
-          <Link className={`${styles.heroGlassCta} ${styles.liquidGlass}`} href={contactHref}><span>{t.projectCheck}</span><span className={styles.heroGlassArrow}><ArrowRight size={21} /></span></Link>
+          <p className={styles.kicker}>{t.heroAudience}</p>
+          <h1 id="draft-hero-title"><span>{t.heroLead}</span>{" "}<span>{t.heroAccent}</span></h1>
           <p className={styles.heroLead}>{t.heroBody}</p>
+          <div className={styles.heroActions}>
+            <Link className={styles.heroCta} href={contactHref}>{t.projectCheck}<ArrowRight size={20} aria-hidden="true" /></Link>
+            <a className={styles.exampleLink} href="#buyer-handover-example">{t.explore}<ArrowDown size={17} aria-hidden="true" /></a>
+          </div>
         </div>
-        <div className={styles.heroBottom}>
-          <a className={styles.scrollCue} href="#ansatz">{t.explore} <ArrowDown size={17} strokeWidth={1.7} /></a>
-        </div>
+        <HeroFilm locale={locale} />
       </section>
+
+      <Partnership locale={locale} />
 
       <BuyerHandoverExample locale={locale} />
-
-      <section className={styles.statement} id="ansatz">
-        <div className={styles.container}>
-          <Eyebrow index="01">{t.ideaLabel}</Eyebrow>
-          <Reveal className={styles.statementGrid}>
-            <h2>{t.ideaTitle} <em>{t.ideaAccent}</em></h2>
-            <div className={styles.statementAside}>
-              <span className={styles.smallRule} />
-              <p>{t.ideaBody}</p>
-              <a className={styles.textLink} href="#leistungen">{t.ideaLink} <ArrowUpRight size={18} /></a>
-            </div>
-          </Reveal>
-          <Reveal className={styles.threeWords}>{t.ideaWords.map((word) => <span key={word}>{word}</span>)}</Reveal>
-        </div>
-      </section>
 
       <section className={styles.proof} id="leistungen">
         <div className={styles.container}>
           <Reveal className={styles.sectionHead}>
-            <Eyebrow index="02">{t.servicesLabel}</Eyebrow>
+            <Eyebrow index="01">{t.servicesLabel}</Eyebrow>
             <div className={styles.sectionHeadRow}><h2>{t.servicesTitle}</h2><p>{t.servicesIntro}</p></div>
           </Reveal>
           <div className={styles.featureGrid}>
@@ -231,7 +179,7 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
 
       <section className={styles.process} id={processAnchor}>
         <div className={styles.container}>
-          <Reveal className={styles.processHeader}><Eyebrow index="03">{t.processLabel}</Eyebrow><h2>{t.processTitle} <em>{t.processAccent}</em></h2><p>{t.processIntro}</p></Reveal>
+          <Reveal className={styles.processHeader}><Eyebrow index="02">{t.processLabel}</Eyebrow><h2>{t.processTitle} <em>{t.processAccent}</em></h2><p>{t.processIntro}</p></Reveal>
           <div className={styles.processList}>
             {t.steps.map(([number, title, body]) => <Reveal className={styles.processItem} key={number}><span className={styles.processNumber}>{number}</span><h3>{title}</h3><p>{body}</p><ArrowUpRight className={styles.processArrow} size={24} strokeWidth={1.2} /></Reveal>)}
           </div>
@@ -243,7 +191,7 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
         <div className={styles.container}>
           <div className={styles.systemGrid}>
             <Reveal className={styles.systemCopy}>
-              <Eyebrow index="04" light>{t.systemLabel}</Eyebrow>
+              <Eyebrow index="03" light>{t.systemLabel}</Eyebrow>
               <h2>{t.systemTitle} <em>{t.systemAccent}</em></h2>
               <p>{t.systemBody}</p>
               <ul>{t.systemPoints.map((point) => <li key={point}><Check size={17} />{point}</li>)}</ul>
@@ -264,11 +212,18 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
 
       <section className={styles.playbookTeaser} id="playbooks">
         <div className={styles.container}>
-          <Eyebrow index="05">{t.playbookLabel}</Eyebrow>
+          <Eyebrow index="04">{t.playbookLabel}</Eyebrow>
           <div className={styles.playbookTeaserGrid}>
             <div><h2>{t.playbookTitle}</h2><p>{t.playbookBody}</p><Link className={styles.textLink} href={playbooksHref}>{t.playbookLink} <ArrowUpRight size={18} /></Link></div>
             <div className={styles.playbookCovers}>
-              {(["project-demand", "owned-demand", "international-buyers"] as const).map((topic, index) => <Link href={`${playbooksHref}?ausgabe=${["developer", "agent", "international"][index]}#anfrage`} key={topic} aria-label={t.coverNames[index]}><Image src={`/playbooks/covers/novalure-${topic}-${locale}.png`} alt={t.coverNames[index]} width={250} height={354} sizes="(max-width: 760px) 29vw, 15vw" /></Link>)}
+              {playbookTypes.map((type) => {
+                const guide = playbooks[`${locale}-${type}`];
+                return (
+                  <Link href={`${playbooksHref}?ausgabe=${type}#anfrage`} key={type} aria-label={guide.title}>
+                    <Image src={playbookArtwork(guide.cover)} alt={guide.title} width={250} height={354} sizes="(max-width: 760px) 29vw, 15vw" />
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -276,17 +231,16 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
 
       <section className={styles.references} id="referenzen">
         <div className={styles.container}>
-          <Reveal className={styles.sectionHead}><Eyebrow index="06">{t.referencesLabel}</Eyebrow><div className={styles.sectionHeadRow}><h2>{t.referencesTitle}</h2><p>{t.referencesIntro}</p></div></Reveal>
+          <Reveal className={styles.sectionHead}><Eyebrow index="05">{t.referencesLabel}</Eyebrow><div className={styles.sectionHeadRow}><h2>{t.referencesTitle}</h2><p>{t.referencesIntro}</p></div></Reveal>
           <div className={styles.referenceGrid}>
             <Reveal className={styles.referenceMain}>
               <div className={styles.referencePhoto}>
                 <video
                   aria-label={t.referenceAlt}
-                  autoPlay
-                  loop
+                  controls
                   muted
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   poster="/images/project-material-poster.jpg"
                 >
                   <source src="/videos/novalure-project-material.mp4" type="video/mp4" />
@@ -307,7 +261,7 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
       <section className={styles.contact} id="kontakt">
         <div className={styles.container}>
           <Reveal className={styles.contactInner}>
-            <Eyebrow index="07" light>{t.contactLabel}</Eyebrow>
+            <Eyebrow index="06" light>{t.contactLabel}</Eyebrow>
             <h2>{t.contactTitle} <em>{t.contactAccent}</em></h2>
             <p>{t.contactBody}</p>
             <div className={styles.contactActions}><Link className={styles.buttonLight} href={contactHref}>{t.projectCheck} <ArrowUpRight size={18} /></Link><a className={styles.contactMail} href="mailto:hello@novalure.eu">hello@novalure.eu <ArrowUpRight size={16} /></a></div>
@@ -315,56 +269,7 @@ export default function DraftHome({ locale = "de", preview = true }: { locale?: 
         </div>
       </section>
 
-      <footer className={styles.footer}>
-        <div className={styles.container}>
-          <div className={styles.footerGrid}>
-            <div className={styles.footerIntro}>
-              <a className={`${styles.brandWordmark} ${styles.footerBrand}`} href="#start" aria-label={t.toTop}><NovalureWordmark /></a>
-              <p>{t.footerIntro}</p>
-            </div>
-            <nav className={styles.footerColumn} aria-label={t.discover}>
-              <h3>{t.discover}</h3>
-              <a href="#ansatz">{t.ourApproach}</a>
-              <a href="#leistungen">{t.services}</a>
-              <a href={studioHref} target="_blank" rel="noopener" aria-label={`NovaLure Studio (${t.opensNewTab})`}>NovaLure Studio <ArrowUpRight size={14} aria-hidden="true" /></a>
-              <a href={`#${processAnchor}`}>{t.process}</a>
-              <a href="#system">{t.theSystem}</a>
-              <Link href={playbooksHref}>Playbooks</Link>
-              <a href="#referenzen">{t.references}</a>
-              <Link href={sitePath(locale, "developers", preview)}>{t.forDevelopers}</Link>
-              <Link href={sitePath(locale, "agents", preview)}>{t.forAgents}</Link>
-            </nav>
-            <div className={styles.footerColumn}>
-              <h3>{t.contact}</h3>
-              <a href="mailto:hello@novalure.eu">hello@novalure.eu</a>
-              <Link href={contactHref}>{t.projectCheck}</Link>
-            </div>
-            <div className={styles.footerColumn}>
-              <h3>{t.howWeWork}</h3>
-              <p>{t.howWeWorkBody}</p>
-              <Link className={styles.footerAccentLink} href={homeHref}>{t.about} <ArrowUpRight size={15} /></Link>
-            </div>
-          </div>
-
-          <a className={`${styles.brandWordmark} ${styles.footerWordmark}`} href="#start" aria-label={t.toTop}><NovalureWordmark /></a>
-
-          <div className={styles.footerBottom}>
-            <div>
-              <p>© 2026 NovaLure. {t.copyright}</p>
-              <p>NovaLure CLG · Registered in Ireland · Company no. 796735 · Dublin 2, Ireland.</p>
-            </div>
-            <nav aria-label={t.legalLabel}>
-              <Link href={sitePath(locale, "imprint", preview)}>{t.imprint}</Link>
-              <Link href={sitePath(locale, "privacy", preview)}>{t.privacy}</Link>
-              <Link href={sitePath(locale, "cookies", preview)}>{t.cookies}</Link>
-              <Link href={sitePath("en", "eula", preview)}>EULA</Link>
-              <StaffLoginLink locale={locale} />
-              {(["de", "en", "es"] as const).map((lang) => <Link key={lang} href={siteHome(lang, preview)} hrefLang={lang} aria-current={lang === locale ? "page" : undefined}>{lang.toUpperCase()}</Link>)}
-              {preview && <a href="https://novalure.eu/de">{t.currentSite}</a>}
-            </nav>
-          </div>
-        </div>
-      </footer>
+      <MarketingFooter locale={locale} preview={preview} />
     </main>
   );
 }

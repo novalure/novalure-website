@@ -103,26 +103,24 @@ function page({
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>NovaLure</title>
       </head>
-      <body style="box-sizing:border-box;margin:0;min-height:100vh;padding:0;color:#08090d;background:#ffffff;font-family:Arial,sans-serif">
-        <header style="display:flex;min-height:72px;align-items:center;justify-content:space-between;padding:0 max(20px,4vw);border-bottom:1px solid #e8ecf2;background:rgba(255,255,255,.96)">
-          <strong style="font-size:19px;letter-spacing:.16em">NOVALURE</strong>
-          <span style="color:#1858f6;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">${statusLabel}</span>
+      <body style="margin:0;min-height:100vh;color:#fff;background:#0a192d;font-family:Montserrat,Arial,sans-serif">
+        <header style="padding:32px 7vw 0">
+          <strong style="font-size:32px;font-weight:900;letter-spacing:-.075em">novalure<span style="color:#7096ff">.</span></strong>
         </header>
-        <main style="position:relative;display:grid;min-height:calc(100vh - 72px);place-items:center;overflow:hidden;padding:48px 20px;background:radial-gradient(circle at 8% 0%,rgba(24,88,246,.16),transparent 30%),radial-gradient(circle at 92% 22%,rgba(8,9,13,.07),transparent 34%),#f5f7fa">
-          <section style="position:relative;width:min(680px,100%);box-sizing:border-box;padding:clamp(28px,5vw,52px);border:1px solid #e8ecf2;border-radius:18px;background:#fff;box-shadow:0 24px 70px rgba(8,9,13,.12)">
-            <span style="display:grid;width:52px;height:52px;place-items:center;margin-bottom:26px;border-radius:50%;color:#ffffff;background:#1858f6;font-size:22px;font-weight:700">✓</span>
-            <p style="display:flex;gap:9px;align-items:center;margin:0 0 16px;color:#1858f6;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase"><span style="display:inline-block;width:22px;height:2px;background:#1858f6"></span>${statusLabel}</p>
-            <h1 style="max-width:600px;margin:0;color:#08090d;font-family:Georgia,serif;font-size:clamp(34px,7vw,52px);font-weight:400;line-height:1.08">${escapeHtml(title)}</h1>
-            ${body ? `<p style="max-width:560px;margin:20px 0 0;color:#3d4758;font-size:16px;line-height:1.7">${escapeHtml(body)}</p>` : ""}
+        <main style="box-sizing:border-box;display:grid;align-items:center;min-height:76vh;padding:48px 7vw">
+          <section style="max-width:780px">
+            <p style="display:flex;gap:12px;align-items:center;margin:0 0 20px;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase"><span style="display:inline-block;width:34px;height:3px;background:#7096ff"></span>${statusLabel}</p>
+            <h1 style="margin:0;color:#fff;font-size:clamp(34px,5.5vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1.07;overflow-wrap:anywhere">${escapeHtml(title)}</h1>
+            ${body ? `<p style="max-width:560px;margin:20px 0 0;color:#dae4f6;font-size:18px;line-height:1.7">${escapeHtml(body)}</p>` : ""}
             ${form ? `
               <form method="post" action="/api/playbook/confirm" style="margin-top:28px">
                 <input type="hidden" name="token" value="${escapeHtml(form.token)}">
-                <button type="submit" style="appearance:none;min-height:48px;border:1px solid #1858f6;border-radius:9px;background:#1858f6;color:#ffffff;font:700 15px Arial,sans-serif;padding:12px 22px;box-shadow:0 4px 14px rgba(24,88,246,.28);cursor:pointer">
+                <button type="submit" style="appearance:none;min-height:52px;border:0;border-radius:32px;background:#fff;color:#0a192d;font:700 15px Montserrat,Arial,sans-serif;padding:14px 24px;cursor:pointer">
                   ${escapeHtml(form.label)}
                 </button>
               </form>
             ` : ""}
-            <p style="margin:28px 0 0;padding-top:18px;color:#667085;border-top:1px solid #e8ecf2;font-size:12px;line-height:1.5">${securityLabel}</p>
+            <p style="margin:28px 0 0;padding-top:18px;color:#c4cfe4;border-top:1px solid #465875;font-size:12px;line-height:1.5">${securityLabel}</p>
           </section>
         </main>
       </body>

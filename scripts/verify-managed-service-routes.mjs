@@ -8,31 +8,36 @@ const port = 4311;
 const origin = `http://${host}:${port}`;
 const routes = {
   de: [
-    "/de", "/de/bautraeger", "/de/makler", "/de/playbooks", "/de/kontakt",
+    "/de", "/de/systembeispiel", "/de/bautraeger", "/de/makler", "/de/playbooks", "/de/kontakt",
     "/de/playbooks/danke", "/de/kontakt/danke", "/de/rechtliches/impressum", "/de/rechtliches/datenschutz",
     "/de/rechtliches/cookies"
   ],
   en: [
-    "/en", "/en/developers", "/en/agents", "/en/playbooks", "/en/contact",
+    "/en", "/en/system-example", "/en/developers", "/en/agents", "/en/playbooks", "/en/contact",
     "/en/playbooks/thank-you", "/en/contact/thank-you", "/en/legal/imprint", "/en/legal/privacy", "/en/legal/cookies",
     "/en/eula", "/en/vercel-integration-eula"
   ],
   es: [
-    "/es", "/es/promotores", "/es/agencias-inmobiliarias", "/es/playbooks", "/es/analisis-del-proyecto",
+    "/es", "/es/ejemplo-del-sistema", "/es/promotores", "/es/agencias-inmobiliarias", "/es/playbooks", "/es/analisis-del-proyecto",
     "/es/playbooks/gracias", "/es/analisis-del-proyecto/gracias", "/es/aviso-legal",
     "/es/privacidad", "/es/cookies"
   ]
 };
-const commercialRoutes = new Set([
-  "/de/bautraeger", "/de/makler", "/de/playbooks", "/de/kontakt",
-  "/en/developers", "/en/agents", "/en/playbooks", "/en/contact",
-  "/es/promotores", "/es/agencias-inmobiliarias", "/es/playbooks", "/es/analisis-del-proyecto"
+const developerRoutes = new Set(["/de/bautraeger", "/en/developers", "/es/promotores"]);
+const agentRoutes = new Set(["/de/makler", "/en/agents", "/es/agencias-inmobiliarias"]);
+const handoverRoutes = new Set(["/de/systembeispiel", "/en/system-example", "/es/ejemplo-del-sistema"]);
+const formRoutes = new Set([
+  "/de/playbooks", "/de/kontakt", "/en/playbooks", "/en/contact", "/es/playbooks", "/es/analisis-del-proyecto"
 ]);
 const languageExpectations = {
   de: {
     staffLogin: "Mitarbeiter-Login",
-    home: "Keine Kontaktlisten.",
-    notice: "NovaLure betreibt den Lead- und Vertriebsprozess für Ihr Mandat.",
+    developerTitle: "Schon vor Verkaufsstart Interesse wecken.",
+    agentRole: "Ihr Vertriebsteam oder Ihr Makler führt die Besichtigungen",
+    home: "Wir vermarkten Neubauten.",
+    salesRecipient: "an Ihr Vertriebsteam oder Ihren Makler",
+    notice: "Wir machen das Marketing. Ihr Team übernimmt den Verkauf.",
+    obsolete: "NovaLure betreibt den Lead- und Vertriebsprozess für Ihr Mandat.",
     homeSelection: "Drei Playbooks ansehen",
     playbookSelection: "Wo möchten Sie zuerst ansetzen?",
     homeInternational: "Internationale Käufer",
@@ -40,8 +45,12 @@ const languageExpectations = {
   },
   en: {
     staffLogin: "Staff Login",
-    home: "No lead lists.",
-    notice: "NovaLure operates the lead and sales process for each mandate.",
+    developerTitle: "Build demand before launch.",
+    agentRole: "Your sales team or estate agent handles viewings, negotiations and sales.",
+    home: "We market new homes.",
+    salesRecipient: "to your sales team or estate agent",
+    notice: "We run the marketing. Your team handles the sale.",
+    obsolete: "NovaLure operates the lead and sales process for each mandate.",
     homeSelection: "Explore three playbooks",
     playbookSelection: "Where would you start?",
     homeInternational: "International Buyers",
@@ -49,8 +58,12 @@ const languageExpectations = {
   },
   es: {
     staffLogin: "Acceso para el personal",
-    home: "No listas de contactos.",
-    notice: "NovaLure opera el proceso de captación y gestión comercial para cada encargo.",
+    developerTitle: "Despierte interés antes del lanzamiento.",
+    agentRole: "Su equipo comercial o su agente inmobiliario gestiona las visitas",
+    home: "Promocionamos su obra nueva.",
+    salesRecipient: "a su equipo comercial o a su agente inmobiliario",
+    notice: "Nos ocupamos del marketing. Su equipo gestiona la venta.",
+    obsolete: "NovaLure opera el proceso de captación y gestión comercial para cada encargo.",
     homeSelection: "Ver los tres playbooks",
     playbookSelection: "¿Por dónde quiere empezar?",
     homeInternational: "Compradores internacionales",
@@ -116,14 +129,41 @@ async function verifyRoute(locale, route) {
   }
   assert(!markup.includes("nav_system_example"), `${route} must not promote a public system example`);
   assert(!markup.includes("footer_system_example"), `${route} must not promote a public system example`);
-  if (route === `/${locale}`) {
-    assert(html.includes(expected.home), `${route} is missing the operated-service homepage explanation`);
+  if (route === `/${locale}` || developerRoutes.has(route)) {
     assert(markup.includes('id="buyer-handover-example"'), route + " is missing the illustrative buyer handover");
-    assert(markup.includes('/videos/novalure-asme-hero.mp4'), route + " is missing the original hero video");
-    assert(html.includes(expected.homeSelection), `${route} is missing the playbook pathway`);
-    assert(html.includes(expected.homeInternational), `${route} is missing the international-buyer edition`);
+    const hero = markup.match(/<section\b[^>]*id="start"[\s\S]*?<\/section>/)?.[0];
+    const model = markup.match(/<section\b[^>]*id="ansatz"[\s\S]*?<\/section>/)?.[0];
+    assert(hero, route + " is missing the hero");
+    if (route === `/${locale}`) assert(hero.includes(expected.salesRecipient), route + " must include both ways of handling enquiries");
+    assert(model && markup.slice(markup.indexOf(hero) + hero.length).trimStart().startsWith(model), route + " must explain the model directly below the hero");
+    assert((model.match(/<h3\b/g) || []).length === 3, route + " must explain all three partnership terms");
+    assert(!/[€£$%]|\bEUR\b/i.test((hero + model).replace(/<[^>]*>/g, "")), route + " must keep prices and percentages private");
+    if (developerRoutes.has(route)) {
+      assert(hero.includes(expected.developerTitle), route + " is missing the developer campaign headline");
+      assert(hero.includes('href="#inhalt"') && hero.includes('?anliegen=neubau#formular'), route + " has incorrect developer actions");
+      assert(contentMarkup.includes(expected.agentRole), route + " must distinguish marketing from the agent's sales role");
+      assert((contentMarkup.match(/<details\b/g) || []).length === 4, route + " must include all project FAQs");
+      assert(contentMarkup.includes('?ausgabe=developer#anfrage'), route + " must offer the developer playbook");
+    } else {
+      assert(html.includes(expected.home), `${route} is missing the operated-service homepage explanation`);
+      assert(hero?.includes('/images/project-material-poster.jpg'), route + " is missing the architectural hero");
+      assert(hero.includes('/videos/courtyard.mp4') && hero.includes('/videos/courtyard-mobile.mp4'), route + " is missing a responsive hero film source");
+      assert(hero.includes('href="#buyer-handover-example"'), route + " must link directly to the handover example");
+      assert(html.includes(expected.homeSelection), `${route} is missing the playbook pathway`);
+      assert(html.includes(expected.homeInternational), `${route} is missing the international-buyer edition`);
+    }
   }
-  if (commercialRoutes.has(route)) {
+  assert(!contentMarkup.includes(expected.obsolete), route + " misrepresents the estate agent's role");
+  assert((contentMarkup.match(/<h1\b/g) || []).length === 1, route + " must have one primary heading");
+  if (agentRoutes.has(route) || handoverRoutes.has(route)) {
+    assert(contentMarkup.includes('id="sample-title"'), route + " must demonstrate an illustrative handover");
+    assert(contentMarkup.includes('?ausgabe=agent#anfrage'), route + " must link to the agent edition");
+    assert(contentMarkup.includes('id="inhalt"'), route + " must explain how the team works");
+    if (agentRoutes.has(route)) {
+      assert((contentMarkup.match(/<details\b/g) || []).length === 4, route + " must include all agent FAQs");
+    }
+  }
+  if (formRoutes.has(route)) {
     assert(html.includes(expected.notice), `${route} is missing the operated-service clarification`);
   }
   if (route === `/${locale}/playbooks`) {
@@ -166,7 +206,7 @@ try {
     for (const route of localeRoutes) await verifyRoute(locale, route);
   }
   await verifyPlaybooks();
-  console.log("Managed-service and playbook verification passed for 32 pages and 9 canonical playbook PDFs.");
+  console.log(`Managed-service and playbook verification passed for ${Object.values(routes).flat().length} pages and ${playbookFiles.length} canonical playbook PDFs.`);
 } finally {
   await stopServer();
 }

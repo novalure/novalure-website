@@ -1,5 +1,6 @@
 import { type Locale, type PageKey } from "@/lib/i18n";
 import { relaunchCopy } from "@/content/relaunch-copy";
+import { primaryPlaybooks } from "@/content/playbook-catalog";
 import { pagesEs, playbooksEs } from "@/content/pages-es";
 import { createEulaPage } from "@/content/eula";
 import { createVercelIntegrationEulaPage } from "@/content/vercel-integration-eula";
@@ -74,233 +75,22 @@ export type HomeContent = PageContent & {
 const labels = {
   en: {
     audit: "Request a Project Check",
-    handover: "View example handover",
-    playbook: "Download playbook",
-    developerPlaybook: "Developer Project Playbook",
-    agentPlaybook: "Real Estate Agent Lead Playbook"
+    playbook: "Download playbook"
   },
   de: {
     audit: "Projekt-Check anfragen",
-    handover: "Beispiel-Handover ansehen",
-    playbook: "Playbook herunterladen",
-    developerPlaybook: "Bauträger-Projekt-Playbook",
-    agentPlaybook: "Makler-Lead-Playbook"
+    playbook: "Playbook herunterladen"
   },
   es: {
     audit: "Solicitar un análisis del proyecto",
-    handover: "Ver un ejemplo de traspaso",
-    playbook: "Descargar el Playbook",
-    developerPlaybook: "Playbook para promotores inmobiliarios",
-    agentPlaybook: "Playbook de captación para agencias inmobiliarias"
+    playbook: "Descargar el Playbook"
   }
 };
 
 export const playbooks: Record<Locale, Playbook[]> = {
-  en: [
-    {
-      key: "developer",
-      title: labels.en.developerPlaybook,
-      subtitle: "A practical system map for turning project demand into qualified buyer conversations.",
-      learns: [
-        "How to structure the project path before media spend scales",
-        "Where buyer intent should be filtered before sales handover",
-        "Which handover context your sales team needs before the first call"
-      ]
-    },
-    {
-      key: "agent",
-      title: labels.en.agentPlaybook,
-      subtitle: "A field guide for agents who want owned seller and buyer demand beyond portals.",
-      learns: [
-        "How to separate portal dependency from owned demand",
-        "What seller and buyer lead flows need to qualify intent",
-        "How follow-up structure protects serious opportunities"
-      ]
-    }
-  ],
-  de: [
-    {
-      key: "developer",
-      title: labels.de.developerPlaybook,
-      subtitle: "Eine praktische Systemkarte, um Projektnachfrage in qualifizierte Käufergespräche zu verwandeln.",
-      learns: [
-        "Wie ein Projektweg aufgebaut wird, bevor Media-Budget skaliert",
-        "Wo Kaufabsicht vor der Vertriebsübergabe gefiltert werden sollte",
-        "Welchen Übergabekontext Ihr Vertrieb vor dem ersten Gespräch braucht"
-      ]
-    },
-    {
-      key: "agent",
-      title: labels.de.agentPlaybook,
-      subtitle: "Ein Leitfaden für Makler, die eigene Verkäufer- und Käufernachfrage jenseits von Portalen aufbauen wollen.",
-      learns: [
-        "Wie Sie Portalabhängigkeit von eigener Nachfrage trennen",
-        "Welche Filter Verkäufer- und Käufer-Leads wirklich brauchen",
-        "Wie strukturierte Nachverfolgung ernsthafte Chancen schützt"
-      ]
-    }
-  ],
+  en: primaryPlaybooks("en"),
+  de: primaryPlaybooks("de"),
   es: playbooksEs
-};
-
-const hardFaq: Record<Locale, FaqItem[]> = {
-  de: [
-    {
-      question: "Warum sollte ich NovaLure vertrauen, wenn es noch keine öffentlichen Referenzen gibt?",
-      answer: "Weil wir keine Referenzen erfinden. Stattdessen zeigen wir Beispiel-Handover, Projekt-Check-Auszüge und echte Arbeitslogik. Entscheiden Sie anhand der Systemlogik, nicht anhand erfundener Logos."
-    },
-    {
-      question: "Haben Sie schon Kunden?",
-      answer: "Wir nennen Kunden nur, wenn eine saubere Freigabe vorliegt. Ohne Freigabe zeigen wir keine Logos, keine Namen und keine indirekten Hinweise. Deshalb arbeitet NovaLure mit Beispiel-Artefakten und Demo-Systemen statt Fake-Proof."
-    },
-    {
-      question: "Warum nennen Sie keine Kundenlogos?",
-      answer: "Weil Logos nur mit sauberer Freigabe verwendet werden. Keine Logo-Wand ist besser als eine unklare Logo-Wand."
-    },
-    {
-      question: "Ist NovaLure eine Marketingagentur?",
-      answer: "Nicht im klassischen Sinn. Kampagnen können Teil des Systems sein, aber das Ziel ist nicht Werbung allein. Das Ziel ist ein sauberer Weg vom Projektauftritt über Nachfrage und Nachfassen bis zur vorbereiteten Übergabe."
-    },
-    {
-      question: "Garantiert NovaLure eine bestimmte Anzahl Leads?",
-      answer: "Nein. Eine seriöse Lead-Zahl hängt von Markt, Projekt, Budget, Angebot, Timing und Vertrieb ab. NovaLure verkauft keine Fantasiezahlen, sondern ein System, das Anfragequalität, Priorisierung und Vertriebsübergabe verbessert."
-    },
-    {
-      question: "Warum gibt es keine öffentlichen Preise?",
-      answer: "Weil Umfang, vorhandene Materialien, Projektart, Anfrageaufkommen und laufender Aufwand stark variieren. Den Budgetrahmen klären wir im weiteren Gespräch gemeinsam."
-    },
-    {
-      question: "Was kostet so ein System ungefähr?",
-      answer: "NovaLure veröffentlicht keine feste Preisliste. Der Aufwand hängt vom Vorhaben ab. Im weiteren Gespräch klären wir, welcher Budgetrahmen für Aufbau, laufende Betreuung und gegebenenfalls Medienbudget zur Verfügung steht."
-    },
-    {
-      question: "Was passiert, wenn keine guten Leads kommen?",
-      answer: "Dann wird geprüft: Quelle, Projektauftritt, Formular, Qualifizierung, Asset, Markt, Budget und Nachfassen. Es gibt keine Lead-Garantie, aber eine klare Verbesserungslogik."
-    },
-    {
-      question: "Brauchen wir ein eigenes Sales Team?",
-      answer: "Nicht zwingend. Wenn bereits ein Vertriebsteam besteht, sorgt NovaLure dafür, dass es weniger Rohleads sortiert und schneller mit qualifizierten Chancen spricht. Wenn noch keine klare Sales-Struktur vorhanden ist, kann NovaLure den Prozess, die Qualifizierung, das Follow-up und die Übergabe operativ mit aufbauen."
-    },
-    {
-      question: "Was brauche ich vor dem Start?",
-      answer: "Projekt oder Marktgebiet, Zielgruppe, vorhandene Assets, aktueller Lead-Prozess, Entscheidungsperson, Budgetfreigabe und Ansprechpartner."
-    },
-    {
-      question: "Arbeiten Sie alleine oder mit einem Team?",
-      answer: "NovaLure wird durch die Teamleitung geführt. Franz führt Diagnose und Systemlogik. Spezialisten oder Partner können für Umsetzungsteile wie Landingpage, CRM, Tracking, Performance oder Content eingebunden werden."
-    },
-    {
-      question: "Warum hat NovaLure seine Basis in Irland?",
-      answer: "NovaLure ist ein in Irland verwurzeltes Unternehmen mit internationaler Ausrichtung. Die irische Basis schafft eine klare EU-Vertragsgrundlage, während die deutschsprachige Teamleitung operative Nähe zum DACH-Markt sicherstellt. Vertrags-, Datenschutz- und Tooldetails werden vor Mandatsbeginn sauber geklärt."
-    },
-    {
-      question: "Ist das für DACH-Kunden rechtlich und operativ sauber?",
-      answer: "NovaLure arbeitet im EU-Kontext und nutzt strukturierte Prozesse. Vertrags-, Datenschutz- und Tooldetails werden vor Mandatsbeginn sauber geklärt."
-    },
-    {
-      question: "Warum reicht eine normale Website nicht?",
-      answer: "Eine Website präsentiert. Ein Sales-System führt weiter: qualifizieren, nachfassen, übergeben und sichtbar machen, was als Nächstes passieren muss."
-    },
-    {
-      question: "Warum reicht Meta oder Google Ads nicht?",
-      answer: "Ads erzeugen Aufmerksamkeit. Ohne Projektseite, Qualifizierung, Nachfassen und Übergabe entsteht oft Volumen, aber keine nutzbare Verkaufschance."
-    },
-    {
-      question: "Was unterscheidet NovaLure von Immo-Marketing-Agenturen?",
-      answer: "NovaLure fokussiert nicht zuerst auf Kampagnenästhetik oder Klickpreise, sondern auf qualifizierte Immobiliengespräche. Entscheidend ist, ob Quelle, Interesse, Timing, Budgetnähe und nächster Schritt vor dem ersten Gespräch sichtbar sind."
-    },
-    {
-      question: "Wann ist NovaLure nicht der richtige Partner?",
-      answer: "Wenn kein Projekt, kein Marktgebiet, kein Budget und keine Bereitschaft zur strukturierten Nachverfolgung vorhanden sind. NovaLure eignet sich nicht für reine Logo-, Image- oder Reichweitenkampagnen ohne Vertriebsziel."
-    },
-    {
-      question: "Was bekomme ich nach dem Projekt-Check?",
-      answer: "Eine Einschätzung des aktuellen Projekt- und Lead-Wegs, identifizierte Schwachstellen und eine Empfehlung, ob Aufbau plus laufende Verbesserung sinnvoll ist. Der Check liefert Klarheit über den nächsten Schritt, aber keine kostenlose Komplettstrategie."
-    },
-    {
-      question: "Wann lohnt sich ein Aufbau nicht?",
-      answer: "Wenn kein Projekt, kein Marktgebiet, kein Media- oder Umsetzungsbudget, kein Nachfassen oder kein klares Ziel vorhanden ist."
-    }
-  ],
-  en: [
-    {
-      question: "Why should I trust NovaLure without public references?",
-      answer: "Because we do not invent references. Instead, we show example handovers, Project Check excerpts and real working logic. Judge the system logic, not a fabricated logo wall."
-    },
-    {
-      question: "Do you already have clients?",
-      answer: "We only name clients when clear permission exists. Without permission, we show no logos, names or indirect hints. NovaLure uses example artefacts and demo systems instead of fabricated proof."
-    },
-    {
-      question: "Why are there no client logos?",
-      answer: "Because logos require explicit permission. No logo wall is better than an unclear logo wall."
-    },
-    {
-      question: "Is NovaLure a marketing agency?",
-      answer: "Not in the classic sense. Campaigns can be part of the system, but the goal is not advertising alone. The goal is a clean path from project presence through demand and follow-up to prepared handover."
-    },
-    {
-      question: "Does NovaLure guarantee a certain number of leads?",
-      answer: "No. A serious lead number depends on market, project, budget, offer, timing and sales execution. NovaLure does not sell fantasy numbers. It builds a system that improves enquiry quality, prioritisation and sales handover."
-    },
-    {
-      question: "Why are there no public prices?",
-      answer: "Scope, existing materials, project type, enquiry volume and ongoing effort vary considerably. We discuss the available budget together as the conversation continues."
-    },
-    {
-      question: "What does a system like this cost?",
-      answer: "NovaLure does not publish a fixed price list. The work depends on your project. As the conversation continues, we discuss the budget available for setup, ongoing support and any media spend."
-    },
-    {
-      question: "What happens if lead quality is poor?",
-      answer: "We review source, project presence, form, qualification, asset, market, budget and follow-up. There is no lead guarantee, but there is a clear improvement logic."
-    },
-    {
-      question: "Do we need our own sales team?",
-      answer: "Not necessarily. If a sales team already exists, NovaLure helps it sort fewer raw enquiries and speak faster with qualified opportunities. If there is no clear sales structure yet, NovaLure can help build the process, qualification, follow-up and handover operationally."
-    },
-    {
-      question: "What do I need before starting?",
-      answer: "A project or market area, target group, available assets, current lead process, decision owner, budget readiness and a clear internal contact."
-    },
-    {
-      question: "Do you work alone or with a team?",
-      answer: "NovaLure is led by its team lead. Franz leads diagnosis and system logic. Specialists or partners can be involved for landing pages, CRM, tracking, performance or content."
-    },
-    {
-      question: "Why is NovaLure based in Ireland?",
-      answer: "NovaLure is a company rooted in Ireland with an international focus. The Irish base provides a clear EU contractual foundation, while the team lead ensures operational proximity to English-speaking and DACH markets. Contract, data protection and tooling details are clarified before any mandate begins."
-    },
-    {
-      question: "Is this clean for DACH clients legally and operationally?",
-      answer: "NovaLure works in an EU context and uses structured processes. Contract, privacy and tool details are clarified before a mandate starts."
-    },
-    {
-      question: "Why is a normal website not enough?",
-      answer: "A website presents. A sales system carries the enquiry further: qualification, follow-up, handover and a visible next step."
-    },
-    {
-      question: "Why are Meta or Google Ads not enough?",
-      answer: "Ads create attention. Without project page, qualification, follow-up and handover, teams often get volume but no usable sales opportunity."
-    },
-    {
-      question: "How is NovaLure different from real estate marketing agencies?",
-      answer: "NovaLure does not start with campaign aesthetics or cheap clicks. It starts with qualified real estate conversations. The question is whether source, interest, timing, budget proximity and next step are visible before the first call."
-    },
-    {
-      question: "When is NovaLure not the right partner?",
-      answer: "When there is no project, no market area, no budget and no willingness to follow up in a structured way. NovaLure is not built for pure logo, image or reach campaigns without a sales goal."
-    },
-    {
-      question: "What do I receive after the Project Check?",
-      answer: "An assessment of the current project and lead path, identified weak points and a recommendation on whether setup plus ongoing improvement makes sense. The check gives clarity on the next step, but not a free full strategy."
-    },
-    {
-      question: "When is setup not worth it?",
-      answer: "When there is no project, market area, media or implementation budget, follow-up or clear goal."
-    }
-  ],
-  es: []
 };
 
 const homeContent: Record<Locale, HomeContent> = {
@@ -313,7 +103,7 @@ const homeContent: Record<Locale, HomeContent> = {
     seoTitle: "NovaLure | Projektvermarktung mit Vertriebsstruktur",
     description: relaunchCopy.de.heroSub,
     metaDescription:
-      "NovaLure verbindet Projektvermarktung, Nachfassen und systemgestützte Lead-Wege für Immobilienvertrieb: qualifizierte Gespräche statt Rohkontakte.",
+      "NovaLure vermarktet Neubauten in Irland mit Visualisierungen und Kampagnen. Kaufanfragen gehen direkt an Ihr Vertriebsteam oder Ihren Makler.",
     primaryCta: { label: "Projekt-Check anfragen", target: "contact", anchor: "book-audit" },
     secondaryCta: { label: "Playbook herunterladen", target: "playbooks", variant: "subtle" },
     heroBullets: [
@@ -327,7 +117,7 @@ const homeContent: Record<Locale, HomeContent> = {
       cards: [
         {
           title: "Für Bauträger und Projektvertriebe",
-          body: "Wenn ein Projekt verkauft werden muss, reichen Klicks nicht. Ihr Vertrieb braucht Käufer, die zum Projekt, Budget und Timing passen.",
+          body: "Ihr Vertriebsteam oder Ihr Makler sieht, wer sich für welche Wohnung interessiert und wie die Interessenten kontaktiert werden möchten.",
           hrefKey: "developers",
           points: ["Projektweg nach Einheitentyp und Zielgruppe", "Käuferfragen zu Budget, Timing und Nutzung", "Vorbereitete Übergabe mit nächstem Schritt"]
         },
@@ -363,7 +153,7 @@ const homeContent: Record<Locale, HomeContent> = {
       title: "Was NovaLure konkret liefert",
       items: [
         { title: "Qualifizieren", audience: "Kernblock", body: "Wir stellen die Fragen, die echte Kauf- oder Verkaufsabsicht sichtbar machen." },
-        { title: "Übergeben", audience: "Kernblock", body: "Ihr Team bekommt nicht nur Kontaktdaten, sondern Quelle, Motivation, Timing, Budgetnähe und nächsten Schritt." },
+        { title: "Übergeben", audience: "Kernblock", body: "Ihr Vertriebsteam oder Ihr Makler erhält die Kontaktdaten, die Quelle der Anfrage und die Angaben zum Kaufwunsch." },
         { title: "Priorisieren", audience: "Kernblock", body: "Anfragen werden nach Fit, Timing und Budgetnähe sortiert, damit Vertrieb zuerst die richtigen Gespräche führt." },
         { title: "Optimieren", audience: "Kernblock", body: "Leadqualität wird laufend anhand von Feedback, Gesprächen und Reporting verbessert." }
       ]
@@ -394,7 +184,7 @@ const homeContent: Record<Locale, HomeContent> = {
         "Fokus auf qualifizierte Immobiliengespräche statt reiner Leadanzahl.",
         "Übergabekontext vor dem ersten Anruf: Quelle, Motivation, Timing, Budgetnähe und nächster Schritt.",
         "Check vor Angebot: Scope wird erst nach Diagnose definiert.",
-        "Bestehende Sales-Teams werden gestärkt; fehlende Sales-Struktur kann operativ mit aufgebaut werden."
+        "Ihr eigener Vertrieb oder der von Ihnen beauftragte Makler betreut die Interessenten bis zum Verkauf."
       ],
       founder: "Franz Romih – Teamleitung: Diagnose, Systemarchitektur und kommerzielle Priorisierung",
       workstyle:
@@ -414,7 +204,7 @@ const homeContent: Record<Locale, HomeContent> = {
     seoTitle: "NovaLure | Project marketing with sales structure",
     description: relaunchCopy.en.heroSub,
     metaDescription:
-      "NovaLure connects project marketing, follow-up and system-supported lead paths for real estate sales: qualified conversations instead of raw contacts.",
+      "NovaLure markets new homes in Ireland with visualisations and ad campaigns. Buyer enquiries go straight to your sales team or estate agent.",
     primaryCta: { label: "Request Project Check", target: "contact", anchor: "book-audit" },
     secondaryCta: { label: "Download playbook", target: "playbooks", variant: "subtle" },
     heroBullets: [
@@ -428,7 +218,7 @@ const homeContent: Record<Locale, HomeContent> = {
       cards: [
         {
           title: "For developers and project sales teams",
-          body: "When a project needs to sell, clicks are not enough. Sales needs buyers who match the project, budget and timing.",
+          body: "Your sales team or estate agent can see which home each buyer is interested in and how they’d like to be contacted.",
           hrefKey: "developers",
           points: ["Project funnel by unit type and target group", "Buyer questions for budget, timing and use case", "Prepared handover with next step"]
         },
@@ -464,7 +254,7 @@ const homeContent: Record<Locale, HomeContent> = {
       title: "What NovaLure actually delivers",
       items: [
         { title: "Qualify", audience: "Core block", body: "We ask the questions that make real buyer or seller intent visible." },
-        { title: "Handover", audience: "Core block", body: "Your team receives more than contact data: source, motivation, timing, budget proximity and next step." },
+        { title: "Handover", audience: "Core block", body: "Your sales team or estate agent receives the buyer’s contact details, preferences and the source of the enquiry." },
         { title: "Prioritise", audience: "Core block", body: "Enquiries are sorted by fit, timing and budget proximity so sales starts with the right conversations." },
         { title: "Optimise", audience: "Core block", body: "Lead quality improves continuously through feedback, conversations and reporting." }
       ]
@@ -495,7 +285,7 @@ const homeContent: Record<Locale, HomeContent> = {
         "Focus on qualified real estate conversations instead of raw lead count.",
         "Handover context before the first call: source, motivation, timing, budget proximity and next step.",
         "Check before proposal: scope is defined only after diagnosis.",
-        "Existing sales teams get stronger; missing sales structure can be built operationally."
+        "Your in-house sales team or appointed estate agent looks after buyers from the first call through to the sale."
       ],
       founder: "Franz Romih – Team Lead: diagnosis, systems architecture and commercial prioritisation",
       workstyle:
@@ -516,138 +306,187 @@ export const pages: Record<Locale, Record<PageKey, PageContent | HomeContent>> =
       key: "developers",
       locale: "de",
       template: "audience",
-      eyebrow: "Für Bauträger und Projektvertriebe",
-      title: "Vorqualifizierte Käufer für Ihr Neubauprojekt.",
-      seoTitle: "Projektvermarktung für qualifizierte Käufergespräche | NovaLure",
+      eyebrow: "Für Bauträger in Irland",
+      title: "Schon vor Verkaufsstart Interesse wecken.",
+      seoTitle: "Marketing für Neubauprojekte in Irland | NovaLure",
       description:
-        "Wir übernehmen Projektauftritt, Werbung und Interessentenbetreuung. Ihr Team erhält vorqualifizierte Käufer mit konkretem Besichtigungswunsch und übernimmt die Besichtigung vor Ort.",
-      primaryCta: { label: "Projekt-Check anfragen", target: "contact", anchor: "book-audit" },
-      secondaryCta: { label: "Bauträger-Playbook herunterladen", target: "playbooks" },
-      heroBullets: [
-        "Storytelling, Visualisierung und Exposé aus einer Logik",
-        "Kampagne, Formular und Nachfassen mit Qualifizierung",
-        "Übergabe mit Quelle, Interesse, Timing und nächstem Schritt"
-      ],
+        "Wir erstellen Visualisierungen aus Ihren Plänen, steuern Ihre Kampagnen und leiten Kaufanfragen direkt an Ihr Vertriebsteam oder Ihren Makler weiter.",
+      metaDescription:
+        "NovaLure vermarktet Neubauten in Irland mit Visualisierungen und Anzeigen auf Google und Meta. Anfragen gehen an Ihr Vertriebsteam oder Ihren Makler.",
+      primaryCta: { label: "Projekt besprechen", target: "contact", anchor: "formular" },
+      secondaryCta: { label: "So arbeiten wir", target: "developers", anchor: "inhalt" },
+      heroBullets: [],
       sections: [
         {
-          title: "Warum Projektvermarktung mehr braucht als gute Bilder",
-          body: "Visualisierung und Exposé schaffen Aufmerksamkeit. Entscheidend ist aber, ob der Weg danach klar weiterführt: zur passenden Anfrage, zur Qualifizierung und zu einem nächsten Schritt im Vertrieb.",
-          items: [
-            "Projektseite und Exposé setzen die Erwartung, bevor ein Interessent anfragt.",
-            "Formular und Nachfassen klären Interesse, Timing und Budgetnähe.",
-            "Der Vertrieb sieht nicht nur Kontaktdaten, sondern den Kontext zur Anfrage.",
-            "Interessenten werden nach Projektfit und Gesprächsreife eingeordnet.",
-            "Kampagnen werden nach Gesprächsqualität betrachtet, nicht nur nach Kontaktmenge."
-          ]
+          title: "Vom Plan zum Bild",
+          body: "Aus Grundrissen und Baubeschreibung entstehen Ansichten der künftigen Wohnräume. So sehen Interessenten, wie die Räume ineinander übergehen und welche Materialien vorgesehen sind."
         },
         {
-          title: "Was bei Ihrem Vertrieb ankommen sollte",
-          body: "Ein vorbereiteter Projektlead zeigt Projektbezug, Lage- oder Einheitentyp, Eigennutzung oder Investment, Timing, Budgetnähe, grobe Finanzierung, Quelle und den nächsten sinnvollen Schritt."
+          title: "Die Kampagne startet",
+          body: "Wir schalten auf Google und Meta Anzeigen für Ihre Neubauten. Sie legen das Werbebudget fest."
         },
         {
-          title: "Was NovaLure für Bauträger konkret aufsetzt",
-          body: "NovaLure erstellt Projektstory, Visualisierung, Exposé-Logik, Landingpage oder Projektweg, Kampagne, Qualifizierungsfragen, Nachfassen, Übergabe, Priorisierung und Reporting."
-        },
-        {
-          title: "Wann ein Projekt-Check sinnvoll ist",
-          body: "Sinnvoll ist der Check bei Neubauprojekten, Investmentprojekten, Projektvertrieben und Entwicklern mit Launch-, Vermarktungs- oder Abverkaufsdruck.",
-          items: ["Nicht geeignet: kein konkretes Projekt", "Nicht geeignet: kein Budget oder keine Entscheidungskompetenz", "Nicht geeignet: Lead-Garantie-Erwartung", "Nicht geeignet: reine Branding-Kampagne ohne Vertriebsziel"]
+          title: "Direkt zu Ihrem Team",
+          body: "Ihr Vertriebsteam oder Ihr Makler sieht, wer sich für welche Immobilie interessiert und ob ein Rückruf oder eine Besichtigung gewünscht ist. Sie sehen, aus welcher Kampagne die Anfrage stammt."
         }
       ],
-      faq: hardFaq.de
+      faq: [
+        {
+          question: "Wann können wir starten?",
+          answer: "Wir können beginnen, sobald Ihre Pläne vorliegen. Schicken Sie uns den Lageplan, die Grundrisse und den geplanten Termin für den Verkaufsstart."
+        },
+        {
+          question: "Können wir unsere Website behalten und den Verkauf wie bisher organisieren?",
+          answer: "Ja. Wir nutzen Ihre bestehende Website oder erstellen auf Wunsch eine eigene Projektwebsite. Ihr interner Vertrieb oder Ihr beauftragter Makler kontaktiert die Interessenten, prüft die Anfragen, organisiert Besichtigungen, verhandelt und schließt den Verkauf ab. NovaLure übernimmt ausschließlich das Marketing."
+        },
+        {
+          question: "Wie werden Kampagne und Anzeigen abgerechnet?",
+          answer: "Für die Einrichtung der Kampagne zahlen Sie einmalig. Es gibt keine Monatspauschale. Die Werbekosten rechnen Sie separat direkt mit Google und Meta ab."
+        },
+        {
+          question: "Wann zählt ein Verkauf zur Kampagne?",
+          answer: "Vor dem Start vereinbaren wir, wie wir einen abgeschlossenen Verkauf einer konkreten Anfrage aus der Kampagne zuordnen. Nach der Einrichtung fällt unser Honorar nur für abgeschlossene Verkäufe an, die diese Kriterien erfüllen."
+        }
+      ]
     },
     agents: {
       key: "agents",
       locale: "de",
       template: "audience",
-      eyebrow: "Für Maklerteams",
-      title: "Eigentümer- und Käuferanfragen sauber weiterführen.",
-      seoTitle: "Qualifizierte Eigentümer- und Käuferanfragen für Makler | NovaLure",
+      eyebrow: "Für Maklerteams in Irland",
+      title: "Ihre Kunden. Ihr Verkauf.",
+      seoTitle: "Neubau-Marketing für Maklerteams in Irland | NovaLure",
       description:
-        "NovaLure verbindet lokale Positionierung, Kampagnen, Formulare, Nachfassen und systemgestützte Übergabe, damit Ihr Team echte Chancen von bloßer Recherche trennt.",
-      primaryCta: { label: "Projekt-Check anfragen", target: "contact", anchor: "book-audit" },
-      secondaryCta: { label: "Makler-Playbook herunterladen", target: "playbooks" },
-      heroBullets: [
-        "Lokale Nachfrage mit klarer Gesprächslogik",
-        "Verkäufer- und Käuferabsicht sauber trennen",
-        "Nachfassen und Übergabe mit sichtbarem nächstem Schritt"
-      ],
+        "Sie verkaufen Neubauten im Auftrag eines Bauträgers. Wir erstellen die Visualisierungen, schalten Anzeigen und leiten Kaufanfragen direkt an Ihr Team weiter.",
+      metaDescription:
+        "NovaLure übernimmt das Marketing für Neubauprojekte in Irland. Ihr Maklerteam betreut die Käufer vom ersten Rückruf bis zum Verkauf.",
+      primaryCta: { label: "Projekt besprechen", target: "contact", anchor: "formular" },
+      secondaryCta: { label: "Beispielanfrage ansehen", target: "handover" },
+      heroBullets: [],
       sections: [
         {
-          title: "Warum viele Makler-Anfragen nicht sofort gesprächsreif sind",
-          body: "Bewertungsanfragen, Käuferkontakte und Portal-Leads können wertvoll sein. Sie brauchen aber eine klare Trennung zwischen echter Verkaufsabsicht, Käuferreife und bloßer Recherche.",
-          items: [
-            "Verkäufer-Leads ohne echte Verkaufsabsicht.",
-            "Käufer-Leads ohne Budget- oder Suchprofil.",
-            "Website-Anfragen landen ohne Priorität oder nächsten Schritt im Postfach.",
-            "Portalabhängigkeit bleibt ungebrochen.",
-            "Follow-up hängt an Einzelpersonen statt System."
-          ]
+          title: "Ansichten der Wohnräume",
+          body: "Aus den Plänen des Bauträgers erstellen wir Visualisierungen. Damit können Sie den Käufern schon vor der Fertigstellung zeigen, wie die Wohnungen aussehen werden."
         },
         {
-          title: "Verkäufer-Leads und Käufer-Leads sauber trennen",
-          body: "Verkäufer brauchen Felder zu Immobilientyp, Lage, Verkaufszeitpunkt, Motivation und Bewertungserwartung. Käufer brauchen Suchgebiet, Objektart, Budgetnähe, Finanzierung, Timing und Must-haves."
+          title: "Anzeigen zum Verkaufsstart",
+          body: "Sie stimmen mit dem Bauträger ab, welche Wohnungen in den Verkauf gehen. Wir bewerben diese Wohnungen auf Google und Meta."
         },
         {
-          title: "Was ein vorbereiteter Maklerlead enthalten sollte",
-          body: "Ein Maklerlead sollte Quelle, Segment, Timing, Budgetnähe, Gesprächsnotiz und nächsten Schritt so übergeben, dass Nachfassen sofort möglich ist."
-        },
-        {
-          title: "Wann ein Makler-System einen Check braucht",
-          body: "Ein Check lohnt sich, wenn lokale Spezialisierung, Nachfass-Bereitschaft und Budget für Aufbau plus laufende Verbesserung vorhanden sind.",
-          items: ["Nicht geeignet: keine lokale Spezialisierung", "Nicht geeignet: keine Bereitschaft zu strukturiertem Follow-up", "Nicht geeignet: reine Leadzahl-Erwartung", "Nicht geeignet: kein Budget für Aufbau und Optimierung"]
+          title: "Direkt zu Ihrem Team",
+          body: "Wir leiten die Kaufanfragen an Sie weiter. Sie sprechen persönlich mit den Interessenten, führen Besichtigungen durch, verhandeln und schließen den Verkauf ab."
         }
       ],
-      faq: hardFaq.de
+      faq: [
+        {
+          question: "Was brauchen Sie für den Start?",
+          answer: "Wir brauchen den Lageplan, die Grundrisse, die Baubeschreibung und den geplanten Verkaufsstart. Gemeinsam legen wir fest, wer in Ihrem Team die Anfragen erhält."
+        },
+        {
+          question: "Können wir die Website des Bauträgers nutzen?",
+          answer: "Ja. Wir können die Anzeigen mit der bestehenden Projektseite verknüpfen oder bei Bedarf eine eigene Seite für das Projekt erstellen."
+        },
+        {
+          question: "Welche Angaben bekommen wir zu einer Anfrage?",
+          answer: "Sie erhalten die Angaben der Interessenten, etwa zur gewünschten Wohnung, zum Kaufzeitraum und zur besten Zeit für einen Rückruf."
+        },
+        {
+          question: "Wer vereinbart die Besichtigung?",
+          answer: "Ihr Team nimmt den ersten persönlichen Kontakt auf, beantwortet Fragen zur Wohnung und vereinbart mit den Interessenten einen Besichtigungstermin."
+        }
+      ]
     },
     playbooks: {
       key: "playbooks",
       locale: "de",
       template: "playbooks",
       eyebrow: "Playbook",
-      title: "Drei kostenlose Playbooks mit nutzbaren Arbeitsvorlagen.",
-      seoTitle: "Kostenlose Immobilien-Playbooks mit Vorlagen | NovaLure",
+      title: "Kostenlose Playbooks für Bauträger und Maklerteams",
+      seoTitle: "Playbooks für Bauträger und Maklerteams | NovaLure",
       description:
-        "Projekt-Nachfrage, Eigene Nachfrage und Internationale Käufer: drei kostenlose Field Guides mit ausfüllbaren Vorlagen, Mustern und 7-Tage-Schritten.",
-      primaryCta: { label: labels.de.playbook, target: "playbooks", anchor: "playbook-download" },
+        "Drei Leitfäden mit Beispielen aus Irland zeigen, wie Sie Kampagnen und Verkäufe zuordnen, Besichtigungen vorbereiten und internationale Käufer erreichen.",
+      metaDescription:
+        "Kostenlose PDF-Vorlagen für Neubauprojekte in Irland. Vom Kampagnenstart über das Käufergespräch bis zur Zuordnung eines abgeschlossenen Verkaufs.",
+      primaryCta: { label: labels.de.playbook, target: "playbooks", anchor: "anfrage" },
       secondaryCta: { label: labels.de.audit, target: "contact", anchor: "book-audit" },
       heroBullets: [
-        "Lücken erkennen, ohne die ganze Maschine offenzulegen",
-        "Mini-Scorecard für Projekt- und Lead-Reife",
-        "Klarer Übergang zum 30-Minuten-Check"
-      ],
-      faq: hardFaq.de
+        "Verkauf zur Kampagne zurückverfolgen",
+        "Erstgespräch und Besichtigung vorbereiten",
+        "Rückrufe über Zeitzonen hinweg planen"
+      ]
     },
     contact: {
       key: "contact",
       locale: "de",
       template: "contact",
       eyebrow: "Projekt-Check",
-      title: "Projekt-Check: Prüfen Sie den Weg vom Auftritt bis zum Gespräch.",
-      seoTitle: "Projekt-Check für Immobilienvertrieb | NovaLure",
+      title: "Neubauprojekt in Irland besprechen",
+      seoTitle: "Neubauprojekt in Irland besprechen | NovaLure",
       description:
-        "In 30 Minuten prüfen wir Projektauftritt, Kampagne, Formular, Qualifizierung, Nachfassen, Übergabe und Reporting. Danach wissen Sie, ob der Aufbau eines sauberen Lead-Wegs sinnvoll ist.",
+        "Erzählen Sie uns von Ihrem Neubauprojekt in Irland. Wir besprechen Visualisierungen, Kampagnen und die Übergabe an Ihr Vertriebsteam oder Ihren Makler.",
+      metaDescription:
+        "Planen Sie den Verkaufsstart eines Neubauprojekts in Irland? Sprechen Sie mit NovaLure über Visualisierungen, Anzeigen und die Übergabe von Kaufanfragen.",
       primaryCta: { label: "Projekt-Check anfragen", target: "contact", anchor: "book-audit" },
       secondaryCta: { label: labels.de.playbook, target: "playbooks" },
-      heroBullets: ["Projektweg einschätzen", "Schwachstellen identifizieren", "Nächsten Schritt klären"],
-      faq: hardFaq.de
+      heroBullets: ["Projektweg einschätzen", "Schwachstellen identifizieren", "Nächsten Schritt klären"]
     },
     handover: {
       key: "handover",
       locale: "de",
       template: "handover",
-      eyebrow: "Systembeispiel",
-      title: "Was beim Vertrieb ankommt, wenn eine Anfrage vorbereitet ist.",
-      seoTitle: "Systembeispiel für qualifizierte Immobilien-Leads | NovaLure",
+      eyebrow: "Beispiel einer Kaufanfrage",
+      title: "Vom Klick zum Rückruf.",
+      seoTitle: "So leiten wir Kaufanfragen weiter | NovaLure",
       description:
-        "Eine Anfrage wird erst dann wertvoll, wenn Ihr Team Quelle, Interesse, Timing, Budgetnähe, Zuständigkeit und nächsten Schritt sieht.",
-      primaryCta: { label: labels.de.handover, target: "home", anchor: "proof" },
-      secondaryCta: { label: labels.de.audit, target: "contact", anchor: "book-audit" },
-      heroBullets: ["Quelle", "Interesse", "Timing", "Budgetnähe", "Nächster Schritt"],
-      faq: hardFaq.de.slice(0, 8)
+        "Eine Interessentin möchte eine Wohnung mit Terrasse besichtigen. So gelangt ihre Anfrage von der Projektseite zu Ihrem Vertriebsteam oder Ihrem Makler.",
+      metaDescription:
+        "Ein fiktives Beispiel zeigt, wie NovaLure eine Kaufanfrage an Ihr Vertriebsteam oder Ihren Makler weiterleitet und welche Angaben beim Rückruf helfen.",
+      primaryCta: { label: "Projekt besprechen", target: "contact", anchor: "formular" },
+      secondaryCta: { label: "Für Maklerteams", target: "agents" },
+      heroBullets: [],
+      sections: [
+        {
+          title: "Die Anfrage",
+          body: "Über eine Anzeige gelangt die Interessentin zur Projektseite. Sie sucht eine Dreizimmerwohnung mit Terrasse und möchte in den nächsten drei Monaten kaufen."
+        },
+        {
+          title: "Die Übergabe",
+          body: "Wir leiten ihre Angaben direkt an Ihr Vertriebsteam oder Ihren Makler weiter. Ihr Team sieht den Besichtigungswunsch und die bevorzugte Rückrufzeit."
+        },
+        {
+          title: "Der Rückruf",
+          body: "Ihr Team ruft am Nachmittag an, beantwortet die Fragen der Interessentin und vereinbart mit ihr einen Besichtigungstermin."
+        }
+      ]
     },
-    playbookThanks: thankYou("de", "playbookThanks"),
-    auditThanks: thankYou("de", "auditThanks"),
+    playbookThanks: {
+      key: "playbookThanks",
+      locale: "de",
+      template: "thank-you",
+      eyebrow: "Playbook",
+      title: "Ihr Playbook ist bereit.",
+      seoTitle: "Playbook angefordert | NovaLure",
+      description:
+        "Wir haben Ihnen den Downloadlink per E-Mail geschickt. Falls Sie auch E-Mail-Updates angefordert haben, erhalten Sie dafür eine separate Bestätigungsmail.",
+      metaDescription: "Den Link zum PDF erhalten Sie per E-Mail. Für den Download ist keine weitere Bestätigung nötig.",
+      primaryCta: { label: "Alle Playbooks ansehen", target: "playbooks" },
+      secondaryCta: { label: "Zur Startseite", target: "home" },
+      heroBullets: []
+    },
+    auditThanks: {
+      key: "auditThanks",
+      locale: "de",
+      template: "thank-you",
+      eyebrow: "Projektanfrage",
+      title: "Ihre Anfrage ist eingegangen.",
+      seoTitle: "Projektanfrage erhalten | NovaLure",
+      description: "Wir melden uns per E-Mail mit dem nächsten Schritt. Ein Termin ist noch nicht gebucht.",
+      metaDescription:
+        "NovaLure hat Ihre Projektanfrage erhalten. Wir melden uns per E-Mail mit dem nächsten Schritt. Ein Termin ist noch nicht gebucht.",
+      primaryCta: { label: "Zur Startseite", target: "home" },
+      secondaryCta: { label: "Playbooks ansehen", target: "playbooks" },
+      heroBullets: []
+    },
     imprint: legal("de", "imprint"),
     privacy: legal("de", "privacy"),
     cookies: legal("de", "cookies"),
@@ -660,118 +499,184 @@ export const pages: Record<Locale, Record<PageKey, PageContent | HomeContent>> =
       key: "developers",
       locale: "en",
       template: "audience",
-      eyebrow: "For developers and project sales teams",
-      title: "Qualified buyers for your new development.",
-      seoTitle: "Project Marketing for Qualified Buyer Conversations | NovaLure",
+      eyebrow: "For property developers in Ireland",
+      title: "Build demand before launch.",
+      seoTitle: "Marketing for New Homes in Ireland | NovaLure",
       description:
-        "We handle your project launch, advertising and buyer follow-up. We hand over qualified prospects who have asked to view, and your team handles the viewing.",
-      primaryCta: { label: "Request Project Check", target: "contact", anchor: "book-audit" },
-      secondaryCta: { label: "Download developer playbook", target: "playbooks" },
-      heroBullets: [
-        "Storytelling, visualisation and sales brochure in one logic",
-        "Campaign, form and follow-up with qualification",
-        "Handover with source, interest, timing and next step"
-      ],
+        "We create visualisations from your plans, run your ad campaigns and send buyer enquiries straight to your sales team or estate agent.",
+      metaDescription:
+        "NovaLure markets new homes in Ireland with visuals and ads on Google and Meta. Buyer enquiries go straight to your sales team or estate agent.",
+      primaryCta: { label: "Discuss your development", target: "contact", anchor: "formular" },
+      secondaryCta: { label: "How we work", target: "developers", anchor: "inhalt" },
+      heroBullets: [],
       sections: [
         {
-          title: "Why project marketing needs more than strong visuals",
-          body: "Visuals and sales brochures create attention. What matters next is whether the path continues cleanly: to the right enquiry, qualification and a useful next step for sales.",
-          items: ["Project page and sales brochure set the expectation before someone enquires.", "Form and follow-up clarify interest, timing and budget proximity.", "Sales receives context, not only contact details.", "Enquiries are sorted by project fit and conversation readiness.", "Campaigns are reviewed by conversation quality, not just contact volume."]
+          title: "From plans to visuals",
+          body: "We use your floor plans and specifications to show buyers how the rooms connect and what the finishes will look like."
         },
         {
-          title: "What should reach your sales team",
-          body: "A prepared project lead shows project context, location or unit type, own-use or investment intent, timing, budget proximity, rough financing, source and the next sensible step."
+          title: "The campaign goes live",
+          body: "We advertise the homes in your next release on Google and Meta. You set the budget."
         },
         {
-          title: "What NovaLure sets up for developers",
-          body: "NovaLure creates project story, visual logic, sales brochure logic, landing page or project path, campaign, qualification questions, follow-up, handover, prioritisation and reporting."
-        },
-        {
-          title: "When a Project Check makes sense",
-          body: "The check is suitable for new-build projects, investment projects, project sales teams and launches with real sales or go-to-market pressure.",
-          items: ["Not a fit: no concrete project", "Not a fit: no budget or decision authority", "Not a fit: lead-guarantee expectation", "Not a fit: pure branding campaign without a sales goal"]
+          title: "Straight to your team",
+          body: "Your sales team or estate agent sees who enquired about which home and whether they’d like a call or a viewing. You can see which campaign prompted each enquiry."
         }
       ],
-      faq: hardFaq.en
+      faq: [
+        {
+          question: "When can we get started?",
+          answer: "We can start before your show home is ready. Send us your site plan, floor plans and proposed launch date."
+        },
+        {
+          question: "Can we keep our website and choose who handles sales?",
+          answer: "Yes. We can use your existing website or build a dedicated site for the development if you need one. Your in-house sales team or appointed estate agent contacts and qualifies buyers, arranges viewings, negotiates offers and handles the sale. NovaLure provides marketing only."
+        },
+        {
+          question: "How do fees and ad spend work?",
+          answer: "You pay a one-off setup fee with no monthly retainer. Ad spend is separate. You pay the platforms directly."
+        },
+        {
+          question: "How do you link a sale to a campaign?",
+          answer: "Before launch, we agree how to match a completed sale to a specific campaign enquiry. After setup, we earn a fee only on completed sales that meet those criteria."
+        }
+      ]
     },
     agents: {
       key: "agents",
       locale: "en",
       template: "audience",
-      eyebrow: "For real estate teams",
-      title: "Seller and buyer enquiries followed through cleanly.",
-      seoTitle: "Qualified Seller and Buyer Enquiries for Agents | NovaLure",
+      eyebrow: "For estate agents in Ireland",
+      title: "Your clients. Your sale.",
+      seoTitle: "New Homes Marketing for Estate Agents in Ireland | NovaLure",
       description:
-        "NovaLure connects local positioning, campaigns, forms, follow-up and system-supported handover so your team separates real opportunities from casual research.",
-      primaryCta: { label: "Request Project Check", target: "contact", anchor: "book-audit" },
-      secondaryCta: { label: "Download agent playbook", target: "playbooks" },
-      heroBullets: ["Local demand with clear conversation logic", "Separate seller and buyer intent", "Follow-up and handover with a visible next step"],
+        "Selling new homes on behalf of a developer? We create the visuals, run the campaigns and send buyer enquiries straight to your team.",
+      metaDescription:
+        "NovaLure markets new homes in Ireland for developers and their estate agents. Your team looks after buyers from the first call through to the sale.",
+      primaryCta: { label: "Discuss your development", target: "contact", anchor: "formular" },
+      secondaryCta: { label: "See a sample enquiry", target: "handover" },
+      heroBullets: [],
       sections: [
         {
-          title: "Why many agent enquiries are not conversation-ready",
-          body: "Valuation requests, buyer contacts and portal leads can be valuable. They need a clear separation between real seller intent, buyer readiness and casual research.",
-          items: ["Seller leads without real selling intent.", "Buyer leads without budget or search profile.", "Website enquiries land in the inbox without priority or next step.", "Portal dependency stays untouched.", "Follow-up depends on individuals instead of a system."]
+          title: "A first look inside",
+          body: "We create architectural visualisations from the developer’s plans. You can show buyers the layout and finishes before the homes are complete."
         },
         {
-          title: "Separate seller and buyer leads cleanly",
-          body: "Seller leads need property type, location, selling timeline, motivation and valuation expectation. Buyer leads need search area, property type, budget proximity, financing, timing and must-haves."
+          title: "Ads for each release",
+          body: "You and the developer decide which homes to release and when. We run ads for those homes on Google and Meta."
         },
         {
-          title: "What a prepared agent lead should contain",
-          body: "An agent lead should hand over source, segment, timing, budget proximity, call note and next step so follow-up can start immediately."
-        },
-        {
-          title: "When an agent system needs a check",
-          body: "A check makes sense when local specialisation, follow-up discipline and budget for setup plus ongoing improvement exist.",
-          items: ["Not a fit: no local specialisation", "Not a fit: no willingness for structured follow-up", "Not a fit: raw lead-volume expectation", "Not a fit: no budget for build and optimisation"]
+          title: "Straight to your team",
+          body: "We pass buyer enquiries directly to you. You call buyers, arrange viewings, negotiate offers and handle the sale."
         }
       ],
-      faq: hardFaq.en
+      faq: [
+        {
+          question: "What do you need to get started?",
+          answer: "We need the site plan, floor plans, specifications and proposed launch date. We’ll agree who on your team should receive the enquiries."
+        },
+        {
+          question: "Can we use the developer’s website?",
+          answer: "Yes. We can link the ads to the existing development page or build a dedicated site if you need one."
+        },
+        {
+          question: "What details come with an enquiry?",
+          answer: "You receive the details the buyer shares, such as which home they like, when they hope to buy and the best time to call."
+        },
+        {
+          question: "Who books the viewing?",
+          answer: "Your team makes the first call, answers the buyer’s questions about the home and agrees a time for the viewing."
+        }
+      ]
     },
     playbooks: {
       key: "playbooks",
       locale: "en",
       template: "playbooks",
       eyebrow: "Playbook",
-      title: "Three free playbooks with practical real estate worksheets.",
-      seoTitle: "Free real estate playbooks and worksheets | NovaLure",
+      title: "Free playbooks for developers and estate agents",
+      seoTitle: "Playbooks for Developers and Estate Agents | NovaLure",
       description:
-        "Project Demand, Owned Demand and International Buyers: three free field guides with fillable worksheets, completed examples and seven-day actions.",
-      primaryCta: { label: labels.en.playbook, target: "playbooks", anchor: "playbook-download" },
+        "Three guides to marketing new homes in Ireland, preparing for viewings and planning calls with international buyers.",
+      metaDescription:
+        "Free guides for new homes in Ireland. Trace a completed sale to a campaign, plan a viewing or prepare for a call with a buyer abroad.",
+      primaryCta: { label: labels.en.playbook, target: "playbooks", anchor: "anfrage" },
       secondaryCta: { label: labels.en.audit, target: "contact", anchor: "book-audit" },
-      heroBullets: ["Spot the gaps without exposing the whole machine", "Mini scorecard for project and lead readiness", "Clear path to a 30-minute check"],
-      faq: hardFaq.en
+      heroBullets: ["Trace a sale to a campaign", "Plan a viewing", "Arrange an international call"]
     },
     contact: {
       key: "contact",
       locale: "en",
       template: "contact",
       eyebrow: "Project Check",
-      title: "Project Check: review the path from project presence to conversation.",
-      seoTitle: "Project Check for Real Estate Sales | NovaLure",
+      title: "Discuss your development in Ireland",
+      seoTitle: "Discuss Your Development in Ireland | NovaLure",
       description:
-        "In 30 minutes, we review project presence, campaign, form, qualification, follow-up, handover and reporting. After that, you know whether a clean lead path makes sense.",
+        "Tell us about your new homes in Ireland. We’ll discuss the visuals, the campaign and how enquiries reach your sales team or estate agent.",
+      metaDescription:
+        "Launching new homes in Ireland? Talk to NovaLure about visuals, ad campaigns and getting buyer enquiries to your sales team or estate agent.",
       primaryCta: { label: "Request Project Check", target: "contact", anchor: "book-audit" },
       secondaryCta: { label: labels.en.playbook, target: "playbooks" },
-      heroBullets: ["Assess the project path", "Identify weak points", "Clarify the next step"],
-      faq: hardFaq.en
+      heroBullets: ["Assess the project path", "Identify weak points", "Clarify the next step"]
     },
     handover: {
       key: "handover",
       locale: "en",
       template: "handover",
-      eyebrow: "System example",
-      title: "What reaches sales when an enquiry is properly prepared.",
-      seoTitle: "System Example for Qualified Real Estate Leads | NovaLure",
+      eyebrow: "Sample buyer enquiry",
+      title: "From click to call.",
+      seoTitle: "How We Pass On Buyer Enquiries | NovaLure",
       description:
-        "An enquiry becomes valuable when your team can see source, interest, timing, budget proximity, ownership and next step.",
-      primaryCta: { label: labels.en.handover, target: "home", anchor: "proof" },
-      secondaryCta: { label: labels.en.audit, target: "contact", anchor: "book-audit" },
-      heroBullets: ["Source", "Interest", "Timing", "Budget proximity", "Next step"],
-      faq: hardFaq.en.slice(0, 8)
+        "A buyer wants to view an apartment with a terrace. Follow her enquiry from the development website to your sales team or estate agent.",
+      metaDescription:
+        "This fictional example shows how NovaLure sends a buyer enquiry to your sales team or estate agent and which details help with the first call.",
+      primaryCta: { label: "Discuss your development", target: "contact", anchor: "formular" },
+      secondaryCta: { label: "For estate agents", target: "agents" },
+      heroBullets: [],
+      sections: [
+        {
+          title: "The enquiry",
+          body: "A buyer clicks an ad for the development. She’s looking for a two-bedroom apartment with a terrace and hopes to buy within the next three months."
+        },
+        {
+          title: "The handover",
+          body: "We send her details straight to your sales team or estate agent. Your team can see she’d like a viewing and prefers a call in the afternoon."
+        },
+        {
+          title: "The call",
+          body: "Your team calls in the afternoon, answers her questions about the apartment and arranges a time for the viewing."
+        }
+      ]
     },
-    playbookThanks: thankYou("en", "playbookThanks"),
-    auditThanks: thankYou("en", "auditThanks"),
+    playbookThanks: {
+      key: "playbookThanks",
+      locale: "en",
+      template: "thank-you",
+      eyebrow: "Playbook",
+      title: "Your playbook is ready.",
+      seoTitle: "Playbook Requested | NovaLure",
+      description:
+        "We’ve emailed you the download link. If you also requested email updates, you’ll receive a separate message to confirm your subscription.",
+      metaDescription:
+        "Check your email for the link to your PDF. You can download it without any further confirmation.",
+      primaryCta: { label: "Explore all playbooks", target: "playbooks" },
+      secondaryCta: { label: "Back to homepage", target: "home" },
+      heroBullets: []
+    },
+    auditThanks: {
+      key: "auditThanks",
+      locale: "en",
+      template: "thank-you",
+      eyebrow: "Project enquiry",
+      title: "We received your enquiry.",
+      seoTitle: "Project Enquiry Received | NovaLure",
+      description: "We’ll email you about the next step. No appointment has been booked yet.",
+      metaDescription:
+        "NovaLure has received your project enquiry. We’ll email you about the next step. No appointment has been booked yet.",
+      primaryCta: { label: "Back to homepage", target: "home" },
+      secondaryCta: { label: "Explore playbooks", target: "playbooks" },
+      heroBullets: []
+    },
     imprint: legal("en", "imprint"),
     privacy: legal("en", "privacy"),
     cookies: legal("en", "cookies"),
@@ -780,63 +685,6 @@ export const pages: Record<Locale, Record<PageKey, PageContent | HomeContent>> =
   },
   es: pagesEs
 };
-
-function thankYou(locale: Locale, key: "playbookThanks" | "auditThanks"): PageContent {
-  const isPlaybook = key === "playbookThanks";
-  const de = locale === "de";
-
-  return {
-    key,
-    locale,
-    template: "thank-you",
-    eyebrow: isPlaybook ? (de ? "Playbook" : "Playbook") : (de ? "Projekt-Check" : "Project Check"),
-    title: isPlaybook
-      ? de ? "Ihr Playbook ist unterwegs." : "Your playbook is on its way."
-      : de ? "Ihre Projekt-Check-Anfrage ist eingegangen." : "Your Project Check request has been received.",
-    seoTitle: isPlaybook
-      ? de ? "Playbook angefordert | NovaLure" : "Playbook requested | NovaLure"
-      : de ? "Projekt-Check-Anfrage eingegangen | NovaLure" : "Project Check request received | NovaLure",
-    description: isPlaybook
-      ? de
-        ? "Lesen Sie zuerst die Abschnitte zu Übergabe und Intent-Filter. Wenn Sie ein konkretes Projekt, Marktgebiet oder Leadproblem haben, können Sie direkt einen Projekt-Check anfragen."
-        : "Read the handover and intent-filter sections first. If you have a concrete project, market area or lead-quality problem, you can request a Project Check."
-      : de
-        ? "Wir prüfen Ihre Angaben. Der Check ist eine Diagnose, kein kostenloses Gutachten. Bitte bereiten Sie Projekt, Leadquellen, Leadmanagement und größten Vertriebsengpass vor."
-        : "We will review your details. The check is a diagnosis, not a free consulting report. Please prepare your project, lead sources, lead-management process and biggest sales bottleneck.",
-    primaryCta: isPlaybook
-      ? { label: de ? "Projekt-Check anfragen" : "Request Project Check", target: "contact", anchor: "book-audit" }
-      : { label: de ? "Beispiel-Handover ansehen" : "View example handover", target: "home", anchor: "proof" },
-    secondaryCta: isPlaybook
-      ? { label: de ? "Beispiel-Handover ansehen" : "View example handover", target: "home", anchor: "proof" }
-      : { label: de ? "Playbook herunterladen" : "Download playbook", target: "playbooks" },
-    heroBullets: isPlaybook
-      ? de
-        ? ["Wo verliert Ihr Vertrieb aktuell Zeit?", "Welche Leadquellen liefern zu wenig Kontext?", "Ist Budget für Aufbau und laufende Verbesserung vorhanden?"]
-        : ["Where does sales currently lose time?", "Which lead sources work but lack context?", "Is budget for setup and ongoing improvement available?"]
-      : de
-        ? ["aktuelles Projekt / Marktgebiet", "bestehende Leadquellen", "CRM oder Leadmanagement", "größter Engpass", "Budgetfähigkeit", "Entscheiderstatus"]
-        : ["current project / market area", "existing lead sources", "CRM or lead management", "biggest bottleneck", "budget readiness", "decision status"],
-    sections: isPlaybook
-      ? [
-          {
-            title: de ? "3 Fragen vor dem Projekt-Check" : "3 questions before the Project Check",
-            body: de ? "Wenn diese Fragen konkret beantwortbar sind, ist ein Projekt-Check sinnvoller als weitere allgemeine Marketingideen." : "If these questions can be answered concretely, a Project Check is more useful than more general marketing ideas.",
-            items: de
-              ? ["Wo verliert Ihr Vertrieb aktuell Zeit?", "Welche Leadquellen funktionieren, aber liefern zu wenig Kontext?", "Ist Budget für Aufbau und laufende Verbesserung grundsätzlich vorhanden?"]
-              : ["Where does your sales team currently lose time?", "Which lead sources work but provide too little context?", "Is budget for setup and ongoing improvement basically available?"]
-          }
-        ]
-      : [
-          {
-            title: de ? "Bitte vorbereiten" : "Please prepare",
-            body: de ? "So wird aus der Anfrage eine klare Diagnose statt eines allgemeinen Erstgesprächs." : "This turns the request into a clear diagnosis instead of a generic first call.",
-            items: de
-              ? ["aktuelles Projekt / Marktgebiet", "bestehende Leadquellen", "CRM oder Leadmanagement", "aktuelle Landingpages / Kampagnen", "größter Engpass", "Budgetfähigkeit", "Entscheiderstatus"]
-              : ["current project / market area", "existing lead sources", "CRM or lead management", "current landing pages / campaigns", "biggest bottleneck", "budget readiness", "decision status"]
-          }
-        ]
-  };
-}
 
 function imprintSections(locale: Locale): PageSection[] {
   const de = locale === "de";

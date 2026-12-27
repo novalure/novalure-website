@@ -1,3 +1,4 @@
+import { primaryPlaybooks } from "@/content/playbook-catalog";
 import { relaunchCopy } from "@/content/relaunch-copy";
 import { cookieSectionsEs, imprintSectionsEs, privacySectionsEs } from "@/content/legal-es";
 import { createEulaPage } from "@/content/eula";
@@ -5,28 +6,7 @@ import { createVercelIntegrationEulaPage } from "@/content/vercel-integration-eu
 import type { FaqItem, HomeContent, PageContent, Playbook } from "@/content/pages";
 import type { PageKey } from "@/lib/i18n";
 
-export const playbooksEs: Playbook[] = [
-  {
-    key: "developer",
-    title: "Playbook para promotores inmobiliarios",
-    subtitle: "Un mapa práctico para convertir el interés por una promoción en conversaciones cualificadas con compradores.",
-    learns: [
-      "Cómo estructurar el recorrido comercial antes de aumentar la inversión en medios",
-      "Dónde filtrar la intención de compra antes del traspaso al equipo comercial",
-      "Qué contexto necesita su equipo antes de la primera llamada"
-    ]
-  },
-  {
-    key: "agent",
-    title: "Playbook de captación para agencias inmobiliarias",
-    subtitle: "Una guía para agencias que quieren generar demanda propia de vendedores y compradores más allá de los portales.",
-    learns: [
-      "Cómo reducir la dependencia de portales mediante demanda propia",
-      "Qué filtros permiten cualificar la intención de vendedores y compradores",
-      "Cómo un seguimiento estructurado protege las oportunidades reales"
-    ]
-  }
-];
+export const playbooksEs: Playbook[] = primaryPlaybooks("es");
 
 const hardFaqEs: FaqItem[] = [
   {
@@ -43,7 +23,7 @@ const hardFaqEs: FaqItem[] = [
   },
   {
     question: "¿NovaLure es una agencia de marketing?",
-    answer: "No en el sentido clásico. Las campañas pueden formar parte del sistema, pero el objetivo no es la publicidad por sí sola. El objetivo es conectar la presencia de la promoción, la demanda, el seguimiento y el traspaso preparado al equipo comercial."
+    answer: "Nos ocupamos del marketing de la promoción y enviamos las consultas de los compradores directamente a su equipo comercial o a su agente inmobiliario."
   },
   {
     question: "¿Garantiza NovaLure un número concreto de oportunidades?",
@@ -63,7 +43,7 @@ const hardFaqEs: FaqItem[] = [
   },
   {
     question: "¿Necesitamos un equipo comercial propio?",
-    answer: "No necesariamente. Si ya existe, NovaLure ayuda a que clasifique menos contactos sin filtrar y converse antes con oportunidades cualificadas. Si aún no hay una estructura clara, podemos ayudar a implantar el proceso, la cualificación, el seguimiento y el traspaso."
+    answer: "No. Su equipo comercial o el agente inmobiliario que usted designe puede atender las consultas, organizar visitas, negociar las ofertas y cerrar la venta."
   },
   {
     question: "¿Qué necesitamos antes de empezar?",
@@ -115,7 +95,7 @@ const homeEs: HomeContent = {
   title: relaunchCopy.es.heroH1,
   seoTitle: "NovaLure | Comercialización de promociones inmobiliarias",
   description: relaunchCopy.es.heroSub,
-  metaDescription: "NovaLure conecta la comercialización inmobiliaria, el seguimiento y el traspaso preparado: conversaciones cualificadas en lugar de contactos sin filtrar.",
+  metaDescription: "NovaLure promociona obra nueva en Irlanda con imágenes y campañas. Las consultas llegan directamente a su equipo comercial o a su agente inmobiliario.",
   primaryCta: { label: "Solicitar un análisis del proyecto", target: "contact", anchor: "book-audit" },
   secondaryCta: { label: "Descargar el Playbook", target: "playbooks", variant: "subtle" },
   heroBullets: [
@@ -129,7 +109,7 @@ const homeEs: HomeContent = {
     cards: [
       {
         title: "Para promotores y equipos comerciales",
-        body: "Cuando una promoción debe venderse, los clics no bastan. El equipo necesita compradores que encajen con el proyecto, el presupuesto y el calendario.",
+        body: "Su equipo comercial o su agente inmobiliario ve qué vivienda interesa a cada comprador y cómo prefiere que se pongan en contacto con él.",
         hrefKey: "developers",
         points: ["Recorrido según tipología y público", "Preguntas sobre presupuesto, plazo y uso", "Traspaso preparado con siguiente paso"]
       },
@@ -164,14 +144,14 @@ const homeEs: HomeContent = {
     title: "Qué aporta NovaLure",
     items: [
       { title: "Cualificar", audience: "Módulo esencial", body: "Planteamos las preguntas que hacen visible la intención real de compra o venta." },
-      { title: "Traspasar", audience: "Módulo esencial", body: "El equipo recibe origen, motivación, plazo, encaje presupuestario y siguiente paso." },
+      { title: "Traspasar", audience: "Módulo esencial", body: "Su equipo comercial o su agente inmobiliario recibe los datos de contacto, el origen de la consulta y las preferencias del comprador." },
       { title: "Priorizar", audience: "Módulo esencial", body: "Las solicitudes se ordenan por encaje, plazo y presupuesto para empezar por las conversaciones correctas." },
       { title: "Mejorar", audience: "Módulo esencial", body: "La calidad se optimiza de forma continua mediante feedback comercial e informes." }
     ]
   },
   playbookSection: {
     title: "El Playbook es el segundo paso, no la venta principal.",
-    body: "Si todavía no está preparado para un análisis, el Playbook muestra dónde se pierde contexto antes de llegar al equipo comercial. La vía directa sigue siendo el análisis de 30 minutos."
+    body: "Si todavía no está preparado para un análisis, el Playbook muestra dónde se pierde contexto antes de que la consulta llegue a su equipo comercial o a su agente inmobiliario. La vía directa sigue siendo el análisis de 30 minutos."
   },
   beforeAfter: {
     beforeTitle: "Antes de NovaLure",
@@ -194,7 +174,7 @@ const homeEs: HomeContent = {
       "Conversaciones inmobiliarias cualificadas en lugar de un simple recuento de contactos.",
       "Contexto antes de la primera llamada: origen, motivación, plazo, presupuesto y siguiente paso.",
       "Análisis antes de la propuesta: el alcance se define tras el diagnóstico.",
-      "Reforzamos equipos existentes y ayudamos a implantar estructuras cuando faltan."
+      "Su equipo comercial o el agente inmobiliario que designe atiende a los compradores desde la primera llamada hasta la venta."
     ],
     founder: "Franz Romih — Dirección de equipo: diagnóstico, arquitectura del sistema y priorización comercial",
     workstyle: "Franz dirige el diagnóstico, la arquitectura y la lógica comercial. Según el alcance participan especialistas en páginas, medición, CRM, campañas y contenidos. La responsabilidad por el sistema, la calidad y el traspaso permanece centralizada.",
@@ -203,37 +183,6 @@ const homeEs: HomeContent = {
   faq: hardFaqEs,
   finalCtaTitle: "Analicemos dónde pierde tiempo comercial su recorrido actual."
 };
-
-function thankYouEs(key: "playbookThanks" | "auditThanks"): PageContent {
-  const playbook = key === "playbookThanks";
-  return {
-    key,
-    locale: "es",
-    template: "thank-you",
-    eyebrow: playbook ? "Playbook" : "Análisis del proyecto",
-    title: playbook ? "Revise su bandeja de entrada." : "Hemos recibido su solicitud de análisis.",
-    seoTitle: playbook ? "Playbook solicitado | NovaLure" : "Análisis solicitado | NovaLure",
-    description: playbook
-      ? "Su Playbook está de camino. Revise también la carpeta de correo no deseado si no lo recibe en los próximos minutos."
-      : "Revisaremos sus datos. El análisis es un diagnóstico, no un informe gratuito. Prepare el proyecto, las fuentes, el CRM y el principal cuello de botella.",
-    primaryCta: playbook
-      ? { label: "Solicitar un análisis del proyecto", target: "contact", anchor: "book-audit" }
-      : { label: "Ver un ejemplo de traspaso", target: "home", anchor: "proof" },
-    secondaryCta: playbook
-      ? { label: "Ver un ejemplo de traspaso", target: "home", anchor: "proof" }
-      : { label: "Descargar el Playbook", target: "playbooks" },
-    heroBullets: playbook
-      ? ["¿Dónde pierde tiempo el equipo?", "¿Qué fuentes aportan poco contexto?", "¿Existe presupuesto para implantar y mejorar?"]
-      : ["promoción o mercado", "fuentes actuales", "CRM", "principal cuello de botella", "presupuesto", "capacidad de decisión"],
-    sections: [{
-      title: playbook ? "Tres preguntas antes del análisis" : "Información que conviene preparar",
-      body: playbook ? "Si puede responderlas de forma concreta, un análisis será más útil que nuevas ideas generales." : "Así la reunión se convierte en un diagnóstico claro.",
-      items: playbook
-        ? ["¿Dónde pierde tiempo su equipo?", "¿Qué fuentes funcionan pero aportan poco contexto?", "¿Existe presupuesto para implantar y mejorar?"]
-        : ["promoción o mercado", "fuentes de oportunidades", "CRM o gestión actual", "páginas y campañas", "principal cuello de botella", "presupuesto", "capacidad de decisión"]
-    }]
-  };
-}
 
 function legalEs(key: "imprint" | "privacy" | "cookies"): PageContent {
   const titles = { imprint: "Aviso legal", privacy: "Política de privacidad", cookies: "Política de cookies" };
@@ -264,85 +213,185 @@ export const pagesEs: Record<PageKey, PageContent | HomeContent> = {
     key: "developers",
     locale: "es",
     template: "audience",
-    eyebrow: "Para promotores y equipos comerciales",
-    title: "Comercialización de promociones que no termina en la solicitud.",
-    seoTitle: "Comercialización de promociones y compradores cualificados | NovaLure",
-    description: "NovaLure conecta relato, visualización, dossier, campaña, seguimiento y traspaso para que su equipo converse con compradores preparados.",
-    primaryCta: { label: "Solicitar un análisis del proyecto", target: "contact", anchor: "book-audit" },
-    secondaryCta: { label: "Descargar el Playbook para promotores", target: "playbooks" },
-    heroBullets: ["Relato, visualización y dossier con una misma lógica", "Campaña, formulario y seguimiento con cualificación", "Traspaso con origen, interés, plazo y siguiente paso"],
+    eyebrow: "Para promotores en Irlanda",
+    title: "Despierte interés antes del lanzamiento.",
+    seoTitle: "Marketing de obra nueva en Irlanda | NovaLure",
+    description:
+      "Creamos imágenes a partir de sus planos, gestionamos las campañas y enviamos las consultas directamente a su equipo comercial o a su agente inmobiliario.",
+    metaDescription:
+      "NovaLure promociona obra nueva en Irlanda con imágenes y anuncios en Google y Meta. Las consultas llegan a su equipo comercial o a su agente inmobiliario.",
+    primaryCta: { label: "Hablemos de su proyecto", target: "contact", anchor: "formular" },
+    secondaryCta: { label: "Cómo trabajamos", target: "developers", anchor: "inhalt" },
+    heroBullets: [],
     sections: [
       {
-        title: "Por qué una promoción necesita más que buenas imágenes",
-        body: "La visualización y el dossier atraen la atención. Lo decisivo es que el recorrido continúe hacia la solicitud adecuada, la cualificación y un siguiente paso útil para el equipo comercial.",
-        items: ["La página y el dossier definen la expectativa antes de la solicitud.", "El formulario y el seguimiento aclaran interés, plazo y presupuesto.", "El equipo recibe contexto, no solo datos de contacto.", "Las solicitudes se ordenan por encaje y madurez.", "Las campañas se evalúan por la calidad de las conversaciones."]
+        title: "Del plano a la imagen",
+        body: "A partir de los planos y la memoria de calidades, mostramos a los compradores cómo se distribuyen las estancias y qué aspecto tendrán los acabados."
       },
-      { title: "Qué debería recibir su equipo comercial", body: "Una oportunidad preparada muestra la promoción o tipología de interés, uso propio o inversión, plazo, encaje presupuestario, situación de financiación, origen y siguiente paso." },
-      { title: "Qué implanta NovaLure para promotores", body: "Relato de proyecto, lógica visual y de dossier, página o recorrido, campaña, preguntas de cualificación, seguimiento, traspaso, priorización e informes." },
-      { title: "Cuándo tiene sentido un análisis", body: "Es adecuado para obra nueva, proyectos de inversión, equipos comerciales y lanzamientos con una necesidad real de comercialización.", items: ["No adecuado: no existe una promoción concreta", "No adecuado: no hay presupuesto ni capacidad de decisión", "No adecuado: se exige una garantía de volumen", "No adecuado: campaña de marca sin objetivo comercial"] }
+      {
+        title: "Lanzamos la campaña",
+        body: "Anunciamos en Google y Meta las viviendas que va a sacar a la venta. Usted fija el presupuesto."
+      },
+      {
+        title: "Directamente a su equipo",
+        body: "Su equipo comercial o su agente inmobiliario ve quién se interesa por cada vivienda y si prefiere una llamada o una visita. Usted puede ver de qué campaña procede cada consulta."
+      }
     ],
-    faq: hardFaqEs
+    faq: [
+      {
+        question: "¿Cuándo podemos empezar?",
+        answer: "Podemos empezar antes de que esté lista la vivienda piloto. Envíenos el plano de situación, los planos de las viviendas y la fecha prevista de lanzamiento."
+      },
+      {
+        question: "¿Podemos mantener nuestra web y seguir vendiendo como hasta ahora?",
+        answer: "Sí. Podemos usar su web actual o crear una web específica para la promoción si lo desea. Su equipo comercial o su agente inmobiliario contacta con los interesados, evalúa su perfil, organiza las visitas, negocia las ofertas y se encarga de la venta. NovaLure se dedica exclusivamente al marketing."
+      },
+      {
+        question: "¿Cómo se pagan los honorarios y la publicidad?",
+        answer: "La puesta en marcha de la campaña se paga una sola vez. No hay cuota mensual. La publicidad se paga aparte, directamente a las plataformas."
+      },
+      {
+        question: "¿Cómo se atribuye una venta a una campaña?",
+        answer: "Antes del lanzamiento acordamos los criterios para vincular una venta cerrada con una consulta concreta de la campaña. Tras la puesta en marcha, solo cobramos honorarios por las ventas cerradas que cumplan esos criterios."
+      }
+    ]
   },
   agents: {
     key: "agents",
     locale: "es",
     template: "audience",
-    eyebrow: "Para agencias inmobiliarias",
-    title: "Solicitudes de vendedores y compradores con un seguimiento claro.",
-    seoTitle: "Captación cualificada para agencias inmobiliarias | NovaLure",
-    description: "NovaLure conecta posicionamiento local, campañas, formularios, seguimiento y traspaso para separar oportunidades reales de simples consultas.",
-    primaryCta: { label: "Solicitar un análisis del proyecto", target: "contact", anchor: "book-audit" },
-    secondaryCta: { label: "Descargar el Playbook para agencias", target: "playbooks" },
-    heroBullets: ["Demanda local con una lógica de conversación", "Separación de vendedores y compradores", "Seguimiento y traspaso con siguiente paso visible"],
+    eyebrow: "Para agencias inmobiliarias en Irlanda",
+    title: "Sus clientes. Su venta.",
+    seoTitle: "Marketing de obra nueva para agencias en Irlanda | NovaLure",
+    description:
+      "¿Vende obra nueva por encargo de un promotor? Creamos las imágenes, gestionamos las campañas y enviamos las consultas de los compradores a su equipo.",
+    metaDescription:
+      "NovaLure promociona obra nueva en Irlanda para promotores y agencias. Su equipo atiende a los compradores desde la primera llamada hasta la venta.",
+    primaryCta: { label: "Hablemos de su proyecto", target: "contact", anchor: "formular" },
+    secondaryCta: { label: "Ver un ejemplo de consulta", target: "handover" },
+    heroBullets: [],
     sections: [
-      { title: "Por qué muchas solicitudes aún no están preparadas", body: "Las valoraciones, contactos de compradores y oportunidades de portales pueden ser valiosos. Necesitan una separación clara entre intención real, madurez y simple investigación.", items: ["Vendedores sin intención concreta.", "Compradores sin presupuesto ni perfil de búsqueda.", "Solicitudes web sin prioridad ni siguiente paso.", "Dependencia intacta de portales.", "Seguimiento basado en memoria individual."] },
-      { title: "Separar correctamente vendedores y compradores", body: "Los vendedores necesitan campos sobre tipo de inmueble, ubicación, plazo, motivación y expectativa. Los compradores necesitan zona, tipología, presupuesto, financiación, plazo y requisitos esenciales." },
-      { title: "Qué debe incluir una oportunidad preparada", body: "Origen, segmento, plazo, encaje presupuestario, nota de conversación y siguiente paso para iniciar el seguimiento sin reconstruir el contexto." },
-      { title: "Cuándo debe revisarse el sistema", body: "Conviene analizarlo cuando existe especialización local, disciplina de seguimiento y presupuesto para implantación y mejora.", items: ["No adecuado: sin especialización local", "No adecuado: sin seguimiento estructurado", "No adecuado: solo se persigue volumen", "No adecuado: sin presupuesto de implantación"] }
+      {
+        title: "Un primer vistazo al interior",
+        body: "Creamos imágenes a partir de los planos del promotor. Así puede mostrar a los compradores la distribución y los acabados antes de que termine la obra."
+      },
+      {
+        title: "Anuncios para cada fase",
+        body: "Su agencia y el promotor deciden qué viviendas salen a la venta y cuándo. Nosotros las anunciamos en Google y Meta."
+      },
+      {
+        title: "Directamente a su equipo",
+        body: "Le enviamos las consultas de los compradores. Su equipo los atiende personalmente, organiza las visitas, negocia las ofertas y cierra la venta."
+      }
     ],
-    faq: hardFaqEs
+    faq: [
+      {
+        question: "¿Qué necesitan para empezar?",
+        answer: "Necesitamos el plano de situación, los planos de las viviendas, la memoria de calidades y la fecha prevista de lanzamiento. Acordamos con su agencia quién recibirá las consultas."
+      },
+      {
+        question: "¿Podemos usar la web del promotor?",
+        answer: "Sí. Podemos dirigir los anuncios a la página de la promoción o crear una web específica si la necesitan."
+      },
+      {
+        question: "¿Qué datos recibimos con cada consulta?",
+        answer: "Reciben los datos que facilita el comprador, como la vivienda que le interesa, cuándo espera comprar y a qué hora prefiere que le llamen."
+      },
+      {
+        question: "¿Quién concierta la visita?",
+        answer: "Su equipo hace la primera llamada, resuelve las dudas del comprador sobre la vivienda y acuerda con él una fecha para la visita."
+      }
+    ]
   },
   playbooks: {
     key: "playbooks",
     locale: "es",
     template: "playbooks",
     eyebrow: "Playbook",
-    title: "Tres playbooks gratuitos con plantillas inmobiliarias útiles.",
-    seoTitle: "Playbooks de captación inmobiliaria | NovaLure",
-    description: "Demanda de proyectos, Demanda propia y Compradores internacionales: tres guías gratuitas con hojas rellenables, ejemplos completos y acciones para siete días.",
-    primaryCta: { label: "Descargar el Playbook", target: "playbooks", anchor: "playbook-download" },
+    title: "Guías gratuitas para promotores y agencias inmobiliarias",
+    seoTitle: "Guías para promotores y agencias inmobiliarias | NovaLure",
+    description:
+      "Tres guías prácticas para el lanzamiento de obra nueva en Irlanda, la primera visita y la atención a compradores internacionales.",
+    metaDescription:
+      "Descargue las guías de obra nueva en Irlanda. Identifique la campaña que originó una venta, prepare una visita o planifique una llamada internacional.",
+    primaryCta: { label: "Descargar el Playbook", target: "playbooks", anchor: "anfrage" },
     secondaryCta: { label: "Solicitar un análisis", target: "contact", anchor: "book-audit" },
-    heroBullets: ["Detectar carencias sin exponer todo el sistema", "Mini evaluación de madurez", "Paso claro hacia un análisis de 30 minutos"],
-    faq: hardFaqEs
+    heroBullets: ["Vincular una venta a su campaña", "Preparar una visita", "Planificar una llamada internacional"]
   },
   contact: {
     key: "contact",
     locale: "es",
     template: "contact",
     eyebrow: "Análisis del proyecto",
-    title: "Analice el recorrido desde la presentación hasta la conversación.",
-    seoTitle: "Análisis del proyecto para equipos inmobiliarios | NovaLure",
-    description: "En 30 minutos revisamos presentación, campaña, formulario, cualificación, seguimiento, traspaso e informes para determinar si conviene estructurar el recorrido.",
+    title: "Hablemos de su promoción en Irlanda",
+    seoTitle: "Hablemos de su promoción en Irlanda | NovaLure",
+    description:
+      "Cuéntenos qué viviendas va a lanzar en Irlanda. Hablaremos de imágenes, campañas y cómo enviar las consultas a su equipo comercial o a su agente inmobiliario.",
+    metaDescription:
+      "¿Prepara una promoción en Irlanda? Hable con NovaLure sobre imágenes, campañas y el envío de consultas a su equipo comercial o a su agente inmobiliario.",
     primaryCta: { label: "Solicitar un análisis del proyecto", target: "contact", anchor: "book-audit" },
     secondaryCta: { label: "Descargar el Playbook", target: "playbooks" },
-    heroBullets: ["Valorar el recorrido", "Identificar puntos débiles", "Aclarar el siguiente paso"],
-    faq: hardFaqEs
+    heroBullets: ["Valorar el recorrido", "Identificar puntos débiles", "Aclarar el siguiente paso"]
   },
   handover: {
     key: "handover",
     locale: "es",
     template: "handover",
-    eyebrow: "Ejemplo del sistema",
-    title: "Qué recibe el equipo comercial cuando una solicitud está preparada.",
-    seoTitle: "Ejemplo de sistema para oportunidades inmobiliarias | NovaLure",
-    description: "Una solicitud cobra valor cuando el equipo ve origen, interés, plazo, presupuesto, responsable y siguiente paso.",
-    primaryCta: { label: "Ver un ejemplo de traspaso", target: "home", anchor: "proof" },
-    secondaryCta: { label: "Solicitar un análisis", target: "contact", anchor: "book-audit" },
-    heroBullets: ["Origen", "Interés", "Plazo", "Encaje presupuestario", "Siguiente paso"],
-    faq: hardFaqEs.slice(0, 8)
+    eyebrow: "Ejemplo de consulta",
+    title: "Del clic a la llamada.",
+    seoTitle: "Cómo enviamos las consultas de compradores | NovaLure",
+    description:
+      "Una compradora quiere visitar un piso con terraza. Vea cómo llega su consulta desde la web de la promoción a su equipo comercial o a su agente inmobiliario.",
+    metaDescription:
+      "Vea en este ejemplo ficticio cómo enviamos una consulta a su equipo comercial o a su agente inmobiliario y qué datos ayudan a preparar la primera llamada.",
+    primaryCta: { label: "Hablemos de su proyecto", target: "contact", anchor: "formular" },
+    secondaryCta: { label: "Para agencias inmobiliarias", target: "agents" },
+    heroBullets: [],
+    sections: [
+      {
+        title: "La consulta",
+        body: "Una compradora llega a la web de la promoción a través de un anuncio. Busca un piso de dos dormitorios con terraza y quiere comprar en los próximos tres meses."
+      },
+      {
+        title: "El envío de la consulta",
+        body: "Enviamos los datos a su equipo comercial o a su agente inmobiliario. Su equipo ve que la compradora desea visitar el piso y prefiere que la llamen por la tarde."
+      },
+      {
+        title: "La llamada",
+        body: "Su equipo llama por la tarde, resuelve las dudas de la compradora y acuerda con ella una fecha para visitar el piso."
+      }
+    ]
   },
-  playbookThanks: thankYouEs("playbookThanks"),
-  auditThanks: thankYouEs("auditThanks"),
+  playbookThanks: {
+    key: "playbookThanks",
+    locale: "es",
+    template: "thank-you",
+    eyebrow: "Playbook",
+    title: "Su guía está lista.",
+    seoTitle: "Guía solicitada | NovaLure",
+    description:
+      "Le hemos enviado el enlace de descarga por correo electrónico. Si también ha solicitado recibir novedades, recibirá otro correo para confirmar la suscripción.",
+    metaDescription:
+      "Busque en su correo el enlace al PDF. Puede descargar la guía sin ninguna confirmación adicional.",
+    primaryCta: { label: "Ver todas las guías", target: "playbooks" },
+    secondaryCta: { label: "Volver al inicio", target: "home" },
+    heroBullets: []
+  },
+  auditThanks: {
+    key: "auditThanks",
+    locale: "es",
+    template: "thank-you",
+    eyebrow: "Consulta sobre su proyecto",
+    title: "Hemos recibido su consulta.",
+    seoTitle: "Consulta recibida | NovaLure",
+    description:
+      "Le escribiremos por correo electrónico para indicarle el siguiente paso. Aún no se ha reservado ninguna cita.",
+    metaDescription:
+      "NovaLure ha recibido su consulta. Le indicaremos por correo electrónico el siguiente paso. Aún no se ha reservado ninguna cita.",
+    primaryCta: { label: "Volver al inicio", target: "home" },
+    secondaryCta: { label: "Ver las guías", target: "playbooks" },
+    heroBullets: []
+  },
   imprint: legalEs("imprint"),
   privacy: legalEs("privacy"),
   cookies: legalEs("cookies"),

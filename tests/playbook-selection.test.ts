@@ -6,6 +6,7 @@ import {
   playbooks,
   type PlaybookKey
 } from "@/lib/playbooks-meta";
+import guides from "@/content/playbooks-v3.json";
 import { playbookCatalog } from "@/content/playbook-catalog";
 
 const root = process.cwd();
@@ -34,6 +35,17 @@ describe("playbook selection and delivery", () => {
         "agent",
         "international"
       ]);
+    }
+  });
+
+  it("keeps the PDF titles, catalogue and delivery options aligned", () => {
+    const topics = { developer: "project", agent: "owned", international: "international" } as const;
+    for (const locale of ["de", "en", "es"] as const) {
+      for (const guide of playbookCatalog[locale]) {
+        const source = guides[locale][topics[guide.key]];
+        expect(guide.title).toBe(source.title);
+        expect(playbooks[`${locale}-${guide.key}`].title).toBe(source.title);
+      }
     }
   });
 

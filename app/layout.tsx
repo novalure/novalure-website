@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Instrument_Serif, Schibsted_Grotesk, Source_Serif_4 } from "next/font/google";
+import { Instrument_Serif, Montserrat, Source_Serif_4 } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 import "./relaunch.css";
 
 const siteUrl = getSiteUrl();
-const schibsted = Schibsted_Grotesk({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-schibsted",
+  variable: "--font-montserrat",
   display: "swap"
 });
 const sourceSerif = Source_Serif_4({
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
     default: "NovaLure",
     template: "%s"
   },
-  description: "Project marketing, follow-up and prepared handover for real estate teams that turn enquiries into qualified conversations.",
+  description: "New homes marketing for developers and estate agents in Ireland.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "NovaLure",
-    images: [{ url: "/og-default.svg", width: 1200, height: 630, alt: "NovaLure turns real estate enquiries into qualified conversations" }]
+    images: [{ url: "/og-default.svg", width: 1200, height: 630, alt: "NovaLure markets new homes for developers and estate agents" }]
   },
   twitter: {
     card: "summary_large_image"
@@ -61,7 +60,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const documentLanguage = requestedLanguage === "de-DE" || requestedLanguage === "es-ES" ? requestedLanguage : "en-GB";
 
   return (
-    <html className={`${schibsted.variable} ${sourceSerif.variable} ${instrumentSerif.variable}`} lang={documentLanguage} suppressHydrationWarning>
+    <html className={`${montserrat.variable} ${sourceSerif.variable} ${instrumentSerif.variable}`} lang={documentLanguage} suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );

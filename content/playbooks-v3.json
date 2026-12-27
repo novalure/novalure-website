@@ -1,61 +1,1223 @@
 {
   "de": {
     "common": {
-      "free": "KOSTENLOSES PLAYBOOK", "edition": "Ausgabe 01 · Oktober 2026 · Deutsch", "minute": "IN 60 SEKUNDEN", "scenario": "ENTSCHEIDUNGSSITUATION · ILLUSTRATIV", "map": "WO DER WEG STOCKT", "tool": "ARBEITSBLATT", "sample": "VOLLSTÄNDIGES MUSTER · ILLUSTRATIV", "score": "PRIORISIEREN", "week": "EIN SCHRITT IN SIEBEN TAGEN", "summary": "FÜR DIE TEAMRUNDE", "next": "NÄCHSTER SCHRITT", "yes": "Ja", "part": "Teils", "no": "Nein", "scoreRule": "Ja = 2 · Teils = 1 · Nein = 0. Addieren Sie alle fünf Antworten (0–10 Punkte).", "scoreBands": ["0–3: zuerst den fehlenden Übergang klären", "4–7: einen Engpass testen und nachmessen", "8–10: Ablauf beibehalten, Einzelfälle prüfen"], "cta": "30-Minuten-Projekt-Check anfragen", "ctaIntro": "Bringen Sie eine Projektseite oder eine anonymisierte Anfrage und den aktuellen Übergabeweg mit. Im Gespräch betrachten wir einen konkreten Übergang. Sie erhalten eine priorisierte nächste Maßnahme; ein Verkaufsergebnis wird nicht versprochen.", "privacy": "Nur intern verwenden. Personenbezogene Beispiele vor dem Teilen anonymisieren. Keine Rechts-, Steuer- oder Finanzberatung.", "further": "Die Vorlage funktioniert ohne NovaLure. Wenn Sie die gesamte Strecke prüfen möchten, ist der Projekt-Check eine freiwillige Vertiefung.", "blank": "Zum Ausfüllen · nur notwendige Angaben erfassen", "warning": "Warnsignal", "evidence": "Beleg aus fünf aktuellen Fällen", "result": "Ergebnis nach zehn Minuten", "note": "Notiz / Entscheidung", "contact": "https://novalure.eu/de/kontakt#book-audit"
+      "free": "PLAYBOOK  /  IRLAND",
+      "edition": "Ausgabe 02   ·   Deutsch",
+      "minute": "IN 60 SEKUNDEN",
+      "scenario": "FIKTIVES BEISPIEL",
+      "map": "MÖGLICHE FEHLER",
+      "tool": "ARBEITSBLATT",
+      "sample": "AUSGEFÜLLTES BEISPIEL",
+      "score": "PRIORISIEREN",
+      "week": "SIEBEN TAGE IM PRAXISTEST",
+      "summary": "FÜR DIE TEAMRUNDE",
+      "next": "SO ARBEITEN WIR",
+      "scoreRule": "Ja = 2 · Teils = 1 · Nein = 0. Addieren Sie alle fünf Antworten (0–10 Punkte).",
+      "scoreBands": [
+        "0–3 Punkte   Klären Sie zuerst, wer die Anfragen erhält.",
+        "4–7 Punkte   Beheben Sie die häufigste Lücke und testen Sie erneut.",
+        "8–10 Punkte   Prüfen Sie die verbleibenden Einzelfälle."
+      ],
+      "cta": "Projekt besprechen",
+      "ctaIntro": "Wo bauen Sie, welche Wohnungen kommen auf den Markt und wer übernimmt die Anfragen? Im ersten Gespräch planen wir mit Ihnen den Kampagnenstart.",
+      "privacy": "Nur intern verwenden. Personenbezogene Beispiele vor dem Teilen anonymisieren. Keine Rechts-, Steuer- oder Finanzberatung.",
+      "blank": "Zum Ausfüllen · nur notwendige Angaben erfassen",
+      "evidence": "Notizen zu fünf anonymisierten Anfragen",
+      "contact": "https://www.novalure.eu/de/kontakt#formular",
+      "role": "Wer übernimmt welche Aufgabe?",
+      "roles": "Wir erstellen Architekturvisualisierungen und schalten Anzeigen auf Google und Meta. Ihr interner Vertrieb oder der beauftragte Makler erhält die Anfragen samt Quelle direkt von uns und betreut Käufer vom Erstkontakt bis zum Verkauf.",
+      "partnership": "So wird NovaLure vergütet.",
+      "terms": [
+        [
+          "Einmalige Einrichtung",
+          "Sie zahlen einmalig für den Kampagnenstart. Auf Wunsch erstellen wir dazu eine Projektwebsite."
+        ],
+        [
+          "Keine Monatspauschale",
+          "Sie legen Ihr Werbebudget fest und bezahlen die Werbeplattformen direkt."
+        ],
+        [
+          "Honorar bei Verkauf",
+          "Nach der Einrichtung fällt unser Honorar nur für abgeschlossene Verkäufe an, die der Kampagne nach den vereinbarten Kriterien zugeordnet sind."
+        ]
+      ],
+      "modelNote": "Einmalige Einrichtung, keine Monatspauschale. Die Konditionen finden Sie auf der letzten Seite."
     },
     "project": {
-      "title": "Projekt-Nachfrage", "promise": "Vor dem Käufergespräch wissen, worum es geht.", "subtitle": "Ein Übergabeprotokoll für Bauträger und Projektvertrieb: von Projektauftritt und Kampagne bis zum terminierten nächsten Schritt.", "who": "Bauträger, Projektentwickler und Projektvertrieb mit einem konkreten Verkaufsprojekt.", "when": "Wenn Anfragen eintreffen, der Vertrieb aber Quelle, Einheitenwunsch oder Gesprächsziel erst am Telefon erfährt.", "artifact": "Ein einseitiges Übergabeprotokoll und eine Prüfung von fünf aktuellen Anfragen.", "outcome": "Sie sehen, welches Feld vor dem ersten Gespräch regelmäßig fehlt und wer es ergänzt.",
-      "sceneTitle": "Drei Anfragen, drei Gesprächsziele", "scene": "Eine Person sieht eine Visualisierung und fragt allgemein nach dem Projekt. Eine zweite lädt das Exposé für eine 3-Zimmer-Wohnung. Eine dritte bittet um einen Besichtigungstermin für Einheit B12. Werden alle drei als „Lead“ übergeben, muss der Vertrieb den Anlass neu ermitteln.", "sceneDecision": "Entscheiden Sie vor dem Rückruf: Überblick geben, offene Fragen zum Exposé klären oder einen konkreten Termin vorbereiten. Die Formulierung im Motiv, die gezeigte Einheit und die Anfrageart gehören deshalb zusammen in die Übergabe.",
-      "mapRows": [["Auftritt → Anfrage", "Visualisierung und Formular nennen unterschiedliche Einheiten."], ["Anfrage → Einordnung", "Exposé-Download und Besichtigungswunsch erhalten denselben Status."], ["Einordnung → Follow-up", "Timing ist bekannt, aber niemand setzt ein Wiedervorlagedatum."], ["Follow-up → Übergabe", "Der Vertrieb erhält nur Name und Telefonnummer."]],
-      "decisionTitle": "Welcher Kontext ist wirklich nötig?", "decisionRows": [["Immer vor dem Gespräch", "Anfrageart, Quelle/Auslöser, Einheitenwunsch oder „offen“, offene Frage, zuständige Person und nächster Termin."], ["Nur freiwillig und zweckgebunden", "Nutzungsabsicht, Timing und grobe Budgetnähe als Selbsteinschätzung. „Keine Angabe“ ist ein zulässiger Wert."], ["Nicht für diese Vorbereitung", "Einkommensnachweise, detailliertes Vermögen, Familienumstände oder weitere sensible Angaben. Fachliche Prüfung gehört in einen späteren, passenden Prozess."]],
-      "fields": ["Quelle und Auslöser", "Anfrageart: Projekt / Exposé / Besichtigung", "Gewünschte Einheit oder Wohnungstyp", "Nutzungsabsicht (freiwillig)", "Timing (freiwillig)", "Budgetnähe: passend / offen / keine Angabe", "Offene Fragen", "Zuständige Person", "Nächster Schritt und Termin"],
-      "sampleValues": ["Projektseite · Visualisierung Gartenwohnung", "Exposé-Anfrage", "3 Zimmer, Gartenwohnung; Einheit noch offen", "Eigennutzung", "Besichtigung im nächsten Monat", "Preislage grundsätzlich passend (Selbsteinschätzung)", "Ist ein barrierearmer Zugang vorgesehen?", "Projektvertrieb · Teammitglied A", "Grundriss senden; Rückruf am 15.10., 14:00"],
-      "exerciseTitle": "Fünf Anfragen, ein fehlendes Feld", "exercise": "Nehmen Sie fünf aktuelle Anfragen, schwärzen Sie Namen und Kontaktdaten und markieren Sie pro Feld: vorhanden, unklar oder nicht nötig. Zählen Sie nur die für das erste Gespräch nötigen Lücken. Wenn bei mindestens drei Fällen dasselbe Feld fehlt, ändern Sie zuerst genau diesen Erfassungsschritt.",
-      "scoreQuestions": ["Ist die Anfrageart erkennbar?", "Sind Quelle und konkreter Auslöser dokumentiert?", "Ist der Einheitenwunsch bekannt oder ausdrücklich offen?", "Sind offene Fragen und Timing für den Rückruf sichtbar?", "Gibt es eine zuständige Person und einen terminierten nächsten Schritt?"],
-      "weekSteps": [["Tag 1", "Projektvertrieb wählt fünf anonymisierte Anfragen aus."], ["Tag 2", "Marketing ordnet Motiv, Visualisierung und Exposé dem jeweiligen Auslöser zu."], ["Tag 3–4", "Vertrieb füllt fehlende Angaben nur dort nach, wo sie für den nächsten Schritt gebraucht werden."], ["Tag 5–7", "Eine Person nutzt das Protokoll für neue Anfragen und prüft, ob Rückrufe vorbereitet beginnen."]],
-      "weekResult": "Sichtbares Ergebnis: fünf markierte Protokolle, ein benannter Engpass und eine verantwortliche Person für die Änderung.",
-      "exampleTitle": "Vom Motiv zum Gespräch", "example": "Illustrativ: Eine Kampagne zeigt eine Gartenwohnung. Die Projektseite führt zur passenden Einheit und zum Exposé. Die Anfrage nennt „Eigennutzung“ und „Besichtigung nächsten Monat“. Das Team klärt eine offene Zugangsfrage, legt den Rückruf fest und übergibt alle Angaben an den vorhandenen Projektvertrieb. So wird aus derselben Anfrage ein vorbereiteter Gesprächsanlass; ob ein Verkauf entsteht, bleibt offen.",
-      "takeaways": ["Unterscheiden Sie Projektinteresse, Exposé-Anfrage und Besichtigungswunsch.", "Übergeben Sie Anlass, offene Frage und einen terminierten Schritt zusammen.", "Erheben Sie freiwillige Angaben sparsam; dokumentieren Sie „offen“ statt zu raten."]
+      "title": "Vermarktungsstart",
+      "promise": "Welche Anfrage führte zum Verkauf?",
+      "subtitle": "So prüfen Bauträger in Irland, welche Kampagne einen Käufer auf die verkaufte Wohnung aufmerksam gemacht hat.",
+      "who": "Bauträger, die Neubauten in Irland mit eigenem Vertrieb oder einem beauftragten Makler verkaufen.",
+      "when": "Klären Sie vor Kampagnenstart, was Ihr Team für den Rückruf braucht und wie Sie später einen Verkauf belegen.",
+      "artifact": "Ein Übergabebogen auf einer Seite, ein ausgefülltes Beispiel und eine Übung mit fünf Anfragen.",
+      "outcome": "Sie können einen Verkauf einer konkreten Anfrage zuordnen und erkennen, wo dafür noch Angaben fehlen.",
+      "sceneTitle": "Eine Besichtigung bei Dublin",
+      "scene": "Rowan Reach ist ein fiktives Neubauprojekt bei Dublin. NovaLure erstellt aus den Plänen Architekturvisualisierungen und schaltet Anzeigen auf Google und Meta. Auf Wunsch des Bauträgers erstellt NovaLure auch die Projektwebsite.\n\nAm 7. April klickt eine Interessentin auf eine Meta-Anzeige, die die Terrasse der Wohnung B12 zeigt. Sie sucht eine Dreizimmerwohnung mit Terrasse und möchte innerhalb von drei Monaten kaufen. Für eine Besichtigung bittet sie um einen Rückruf am Nachmittag.",
+      "sceneDecision": "NovaLure leitet die Anfrage R-17 samt Kampagnenquelle direkt an den beauftragten Makler weiter. Er nimmt den ersten persönlichen Kontakt auf, klärt den Bedarf und übernimmt Besichtigung, Verhandlung und Verkauf.",
+      "mapRows": [
+        [
+          "Vom Plan zur Anzeige",
+          "Die Anzeige zeigt eine Terrasse, der verlinkte Grundriss gehört aber zu einer anderen Wohnung."
+        ],
+        [
+          "Von der Anzeige zur Anfrage",
+          "Im Formular bleibt der Projektname erhalten. Kanal und Kampagnenkennung fehlen."
+        ],
+        [
+          "Von der Anfrage zum Vertrieb",
+          "Ihr Team erhält die Telefonnummer, aber weder den Besichtigungswunsch noch die gewünschte Rückrufzeit."
+        ],
+        [
+          "Vom Verkauf zur Kampagne",
+          "Mehrere Interessenten haben nach B12 gefragt. Im Verkaufsbeleg steht nur die Wohnung, die Anfragenummer fehlt."
+        ]
+      ],
+      "decisionTitle": "Wann zählt ein Verkauf zur Kampagne?",
+      "decisionRows": [
+        [
+          "Belege vor dem Start vereinbaren",
+          "Für Rowan Reach vereinbaren Bauträger und NovaLure drei Nachweise. Sie prüfen die Kampagnenquelle, die erste Anfragenummer des Käufers und die Bestätigung des Verkaufs durch den Makler."
+        ],
+        [
+          "Mehrfachanfragen zusammenführen",
+          "In diesem Beispiel zählt die erste dokumentierte Anfrage derselben Person zum Projekt. Der Makler verknüpft spätere Anfragen mit ihr. Bleibt die Quelle unklar, bleibt die Zuordnung offen."
+        ],
+        [
+          "Den Abschluss getrennt prüfen",
+          "Anfrage, Besichtigung und Reservierung sind Zwischenschritte. Erst nach dem Verkauf bestätigt Ihr Vertrieb oder Makler Wohnung, Datum und Verkaufsnummer zur ursprünglichen Anfrage."
+        ]
+      ],
+      "fields": [
+        "Projekt und Wohnung",
+        "Anfragenummer und Datum",
+        "Kanal und Kampagne",
+        "Wunschwohnung",
+        "Anlass der Anfrage",
+        "Kontaktwunsch",
+        "Kaufzeitraum",
+        "Zuständigkeit und nächster Schritt",
+        "Verkaufsnummer und Abschlussdatum, falls bestätigt"
+      ],
+      "sampleValues": [
+        "Rowan Reach · B12",
+        "R-17 · 7. April",
+        "Meta · RR-Terrace",
+        "Dreizimmerwohnung mit Terrasse",
+        "Besichtigung von B12 gewünscht",
+        "Rückruf am Nachmittag",
+        "In den nächsten drei Monaten",
+        "Makler · Am 7. April anrufen und Besichtigung vereinbaren",
+        "Offen · Besichtigung angefragt"
+      ],
+      "exerciseTitle": "Prüfen Sie fünf Anfragen",
+      "exercise": "Wählen Sie mit Ihrem Team fünf anonymisierte Anfragen aus. Notieren Sie je Fall Anfragenummer, Kampagne, Kontaktwunsch und Stand. Ergänzen Sie bei einem abgeschlossenen Verkauf die Verkaufsnummer und das Datum. Markieren Sie Mehrfachanfragen und zählen Sie jeden Verkauf nur einmal. Kreisen Sie die erste Lücke je Fall ein.",
+      "scoreQuestions": [
+        "Zeigt jede Anzeige die auf der Projektseite beschriebene Wohnung?",
+        "Sieht Ihr Team bei jeder Anfrage Kanal und Kampagne?",
+        "Weiß Ihr Team, was die Person sucht und wann sie erreichbar ist?",
+        "Kann Ihr Team Mehrfachanfragen der ersten Anfrage zuordnen?",
+        "Lässt sich jeder zugeordnete Verkauf nach den vereinbarten Kriterien belegen?"
+      ],
+      "weekSteps": [
+        [
+          "Tag 1",
+          "Wählen Sie mit Ihrem Team fünf Fälle, möglichst mit einer Mehrfachanfrage und einem abgeschlossenen Verkauf."
+        ],
+        [
+          "Tag 2",
+          "Vergleichen Sie die erfasste Quelle mit der Anzeige und die abgebildete Wohnung mit dem Grundriss."
+        ],
+        [
+          "Tag 3 und 4",
+          "Ihr Team prüft den Erstkontakt, verknüpft Mehrfachanfragen und gleicht gemeldete Verkäufe mit den Belegen ab."
+        ],
+        [
+          "Tag 5 bis 7",
+          "Schließen Sie die häufigste Lücke. Senden Sie je Kanal eine Testanfrage und prüfen Sie, was bei Ihrem Team ankommt."
+        ]
+      ],
+      "weekResult": "Halten Sie zu den fünf geprüften Fällen fest, wer die Änderung getestet hat und was Ihr Team erhalten hat.",
+      "exampleTitle": "Zwei Anfragen zu B12, ein Verkauf",
+      "example": "Der Makler ruft die Interessentin aus Anfrage R-17 am Nachmittag des 7. April an und vereinbart eine Besichtigung. Am 10. April fragt eine weitere Person über Google nach B12. Ihre Anfrage erhält die Nummer R-23.\n\nAm 20. Juni kauft die erste Interessentin die Wohnung. Der Makler verknüpft den abgeschlossenen Verkauf S-04 mit R-17 und bestätigt Datum und Wohnung. Nach den vereinbarten Kriterien zählt der Verkauf zur Meta-Kampagne RR-Terrace. R-23 bleibt eine Anfrage ohne Verkauf.",
+      "takeaways": [
+        "Welche Wohnung zeigt die Anzeige und passt der Grundriss dazu?",
+        "Welche Angaben erhält Ihr Vertriebsteam oder Ihr Makler vor dem ersten Rückruf?",
+        "Welche ursprüngliche Anfrage und welcher Verkaufsbeleg stützen die Zuordnung zur Kampagne?"
+      ],
+      "resultFacts": [
+        [
+          "Anfrage",
+          "R-17"
+        ],
+        [
+          "Wohnung",
+          "B12"
+        ],
+        [
+          "Verkauf",
+          "S-04"
+        ]
+      ]
     },
     "owned": {
-      "title": "Eigene Nachfrage", "promise": "Eigentümer- und Käuferanfragen richtig weiterführen.", "subtitle": "Zwei Erstkontaktkarten für Maklerteams: Gesprächsreife erkennen und für jede Anfrage einen passenden nächsten Schritt setzen.", "who": "Immobilienbüros und Maklerteams mit eigenen Kanälen neben Portalen.", "when": "Wenn Bewertungsanfragen wie Verkaufsaufträge oder Portal-Klicks wie Besichtigungswünsche behandelt werden.", "artifact": "Eine Eigentümer- und eine Käuferkarte mit je einem vollständig ausgefüllten Muster.", "outcome": "Sie trennen zwei Pfade und legen für jede Anfrage Gespräch, Information oder Wiedervorlage fest.",
-      "sceneTitle": "Zwei Signale, zwei Aufgaben", "scene": "Ein Eigentümer fragt nach dem Wert seines Hauses, ohne Verkaufszeitpunkt. Eine Käuferin klickt auf ein Portalexposé, sucht aber zuerst eine andere Lage. Beide Kontakte können wertvoll sein. Ein sofortiger Abschlusstermin wäre in beiden Fällen schlecht vorbereitet.", "sceneDecision": "Eigene Nachfrage ist ein dauerhaft betreuter Kanal über eigene Inhalte, Website, Empfehlungen und Follow-up. Portale können daneben Reichweite bringen. Entscheidend ist, dass jedes Signal seinen eigenen nächsten Schritt bekommt.",
-      "mapRows": [["Auftritt → Anfrage", "Eine Bewertungsseite verspricht Beratung, das Formular fragt nur Kontaktdaten."], ["Anfrage → Einordnung", "Eigentümer- und Käuferanfragen landen im selben Topf."], ["Einordnung → Follow-up", "Recherchekontakte erhalten denselben Rückruf wie konkrete Termine."], ["Follow-up → Übergabe", "Der zuständige Makler kennt Anlass und vereinbarten Schritt nicht."]],
-      "decisionTitle": "Welcher Pfad passt?", "decisionRows": [["Eigentümer", "Anlass und Zeithorizont klären. Eine Bewertung kann Orientierung sein, ohne dass ein Verkauf geplant ist."], ["Käufer", "Suchprofil, konkretes Objekt und Zeitfenster abgleichen. Ein Klick zeigt Interesse, aber noch keine Besichtigungsreife."], ["Beide", "Nur Angaben erfragen, die den nächsten Schritt ändern. Finanzierung lediglich als grobe freiwillige Selbsteinschätzung, falls für eine Besichtigung relevant."]],
-      "ownerFields": ["Anlass der Anfrage", "Zeithorizont", "Objekt und Lage", "Entscheidungsbeteiligte", "Offene Frage", "Gewünschter nächster Schritt und Termin"], "ownerSample": ["Orientierung zum möglichen Marktwert", "Kein Verkaufsentscheid; Gespräch in 3 Monaten", "Reihenhaus, Stadtlage; Details im Erstgespräch", "Eigentümerin und Miteigentümer", "Welche Daten braucht eine belastbare Einschätzung?", "Unterlagenliste senden am 15.10.; Wiedervorlage 15.01."],
-      "buyerFields": ["Suchprofil", "Budgetrahmen (freiwillige Selbsteinschätzung)", "Finanzierungsstand (nur falls sinnvoll)", "Zeitfenster", "Konkretes Objekt", "Offene Frage", "Nächster Schritt und Termin"], "buyerSample": ["3 Zimmer, Balkon, südliche Stadtteile", "Bis ca. 550.000 € selbst eingeschätzt", "Noch nicht besprochen; für Informationsversand unnötig", "Suche dieses Quartal", "Portalobjekt A; Lage passt nicht ganz", "Gibt es ähnliche Objekte näher am ÖPNV?", "Zwei passende Exposés senden am 15.10.; Rückfrage 17.10."],
-      "exerciseTitle": "Sortieren Sie sechs Kontakte", "exercise": "Nehmen Sie drei Eigentümer- und drei Käuferanfragen. Füllen Sie je die passende Karte aus. Markieren Sie pro Fall: jetzt ein Gespräch, zuerst eine Information oder Wiedervorlage. Prüfen Sie nach sieben Tagen, ob der vereinbarte Schritt erfolgt ist.",
-      "scoreQuestions": ["Ist Eigentümer- oder Käuferpfad eindeutig?", "Ist der Anlass über Klick oder Formulartitel hinaus bekannt?", "Ist ein Zeitfenster bekannt oder als offen markiert?", "Ist die für den nächsten Schritt nötige Objektinformation da?", "Sind Zuständigkeit und nächster Termin vereinbart?"],
-      "weekSteps": [["Tag 1", "Teamleitung wählt je drei anonymisierte Anfragen pro Pfad."], ["Tag 2", "Makler tragen Anlass, Zeitfenster und offenen Punkt in die Karten ein."], ["Tag 3–4", "Für jeden Fall wird Gespräch, Information oder Wiedervorlage gewählt."], ["Tag 5–7", "Eine zuständige Person prüft die sechs Termine und korrigiert genau eine Frage im Erstkontakt."]],
-      "weekResult": "Sichtbares Ergebnis: sechs Karten, zwei getrennte Gesprächsregeln und ein verbesserter Erstkontakt.",
-      "exampleTitle": "Warum derselbe Kontakt später wertvoll sein kann", "example": "Illustrativ: Eine Eigentümerin möchte nur den Wert einschätzen. Statt einen Verkaufsauftrag zu unterstellen, sendet das Team eine Liste nötiger Objektdaten und vereinbart eine Wiedervorlage. Die Käuferin aus einem Portal erhält zwei passendere Angebote und eine Rückfrage zum Zeitfenster. Beide Wege bleiben betreut; keiner wird künstlich als sofortiger Termin gezählt.",
-      "takeaways": ["Eine Bewertung ist ein Anlass, keine bestätigte Verkaufsabsicht.", "Ein Portal-Klick ist ein Signal, keine bestätigte Besichtigungsreife.", "Eigene Kanäle und Portale können nebeneinander sinnvoll sein; der nächste Schritt entscheidet."]
+      "title": "Neubau für Makler",
+      "promise": "Von der Kaufanfrage zur Besichtigung.",
+      "subtitle": "Zwei Arbeitsblätter für den Projektstart und den ersten Anruf. Das Beispiel zeigt einen Neubau bei Dublin.",
+      "who": "Maklerteams, die den Verkauf von Neubauwohnungen betreuen.",
+      "when": "Vor dem Start der Kampagne und sobald eine Anfrage zur Besichtigung eingeht.",
+      "artifact": "Ein Projektbriefing und eine Gesprächsvorlage mit je einem ausgefüllten Beispiel.",
+      "outcome": "Ihr Team kennt die Anzeige, findet die passende Wohnung und vereinbart mit der Käuferin einen Besichtigungstermin.",
+      "sceneTitle": "Welche Wohnung hat die Käuferin gesehen?",
+      "scene": "Eine Käuferin möchte eine Dreizimmerwohnung mit Terrasse bei Dublin besichtigen. Sie plant den Kauf in den nächsten drei Monaten und bittet um einen Rückruf am Nachmittag. Zwei Wohnungen haben denselben Grundriss. Nur B2 hat eine Terrasse.",
+      "sceneDecision": "Prüfen Sie, aus welcher Kampagne die Anfrage stammt. Legen Sie den aktuellen Grundriss und freie Termine für B2 bereit. Fragen Sie beim Rückruf, wie die Käuferin die Terrasse nutzen möchte.",
+      "mapRows": [
+        [
+          "Projektbriefing → Anzeige",
+          "Das Bild zeigt eine Terrasse, der Grundriss gehört zu einer Wohnung mit Balkon."
+        ],
+        [
+          "Anzeige → Anfrage",
+          "Ihr Team sieht die Nachricht, kann sie aber keiner Kampagne zuordnen."
+        ],
+        [
+          "Anfrage → Rückruf",
+          "Zwei Makler planen den Rückruf. Beide haben den Zeitwunsch übersehen."
+        ],
+        [
+          "Rückruf → Besichtigung",
+          "Im Kalender steht die Uhrzeit. Wohnungsnummer und Treffpunkt fehlen."
+        ]
+      ],
+      "decisionTitle": "Wer übernimmt welchen Schritt?",
+      "decisionRows": [
+        [
+          "Vor dem Start",
+          "Das Maklerteam bestätigt freie Wohnungen, aktuelle Pläne und die Zuständigkeit für Anfragen. NovaLure erstellt Visualisierungen und auf Wunsch eine Projektwebsite."
+        ],
+        [
+          "Während der Kampagne",
+          "NovaLure betreut die Anzeigen auf Google und Meta und leitet jede Anfrage mit der Kampagnenquelle und den Angaben der Interessenten direkt an den Makler weiter."
+        ],
+        [
+          "Vom Erstkontakt bis zum Verkauf",
+          "Der Makler klärt Wünsche und Kaufzeitraum, beantwortet Fragen, organisiert Besichtigungen, verhandelt und betreut den Verkauf."
+        ]
+      ],
+      "buyerFields": [
+        "Kampagnenquelle",
+        "Wunschwohnung",
+        "Kontaktwunsch",
+        "Kaufzeitraum",
+        "Frage an den Makler",
+        "Antwort des Maklers",
+        "Vereinbarter Termin"
+      ],
+      "buyerSample": [
+        "Meta-Anzeige für B2 im Projekt A",
+        "Dreizimmerwohnung mit Terrasse",
+        "Rückruf am Nachmittag",
+        "In den nächsten drei Monaten",
+        "Passt ein Tisch für vier auf die Terrasse?",
+        "Am 15. Oktober angerufen und Grundriss mit Maßen geschickt.",
+        "B2 am 17. Oktober um 15 Uhr besichtigen. Treffpunkt am Haupteingang."
+      ],
+      "exerciseTitle": "Prüfen Sie fünf Kaufanfragen",
+      "exercise": "Wählen Sie fünf anonymisierte Anfragen zu einem Projekt. Vergleichen Sie Kampagne, Wohnung und Kontaktwunsch mit den Gesprächsnotizen. Halten Sie je Fall in einer Zeile fest, was der Makler bis wann zugesagt hat.",
+      "scoreQuestions": [
+        "Ist erkennbar, welche Kampagne die Anfrage ausgelöst hat?",
+        "Passt der aktuelle Grundriss zur beworbenen Wohnung?",
+        "Hat der Makler den gewünschten Kontaktweg und die Uhrzeit beachtet?",
+        "Hat der Makler den geplanten Kaufzeitraum geklärt?",
+        "Wissen beide Seiten, wer bis wann welche Aufgabe übernimmt?"
+      ],
+      "weekSteps": [
+        [
+          "Tag 1",
+          "Wählen Sie fünf anonymisierte Anfragen und suchen Sie die zugehörigen Anzeigen heraus."
+        ],
+        [
+          "Tag 2",
+          "Vergleichen Sie die gezeigten Wohnungen mit den Wünschen der Interessenten."
+        ],
+        [
+          "Tag 3–4",
+          "Prüfen Sie, was häufig unklar bleibt. Fragen Sie beim Rückruf, was die Käufer vor Ort prüfen möchten."
+        ],
+        [
+          "Tag 5–7",
+          "Lesen Sie die Gesprächsnotizen. Hat die neue Frage bei der Vorbereitung der Besichtigung geholfen?"
+        ]
+      ],
+      "weekResult": "Sie haben fünf Fälle dokumentiert und eine Frage für den nächsten Rückruf erprobt.",
+      "exampleTitle": "Platz für vier auf der Terrasse?",
+      "example": "Der Makler ruft am Nachmittag des 15. Oktober an. Die Käuferin möchte draußen zu viert essen können. Er schickt ihr den Grundriss mit den Maßen der Terrasse. Sie treffen sich am 17. Oktober um 15 Uhr am Haupteingang. Die Käuferin bringt die Maße ihres Tisches mit. So können beide vor Ort prüfen, wie viel Platz für die Stühle bleibt.",
+      "takeaways": [
+        "Welche Anzeige und welchen Grundriss brauchen Sie beim Rückruf?",
+        "Was möchte die Käuferin vor Ort prüfen?",
+        "Wer bestätigt den Termin, nennt den Treffpunkt und bringt die Unterlagen mit?"
+      ],
+      "projectFields": [
+        "Projekt und Lage",
+        "Beworbene Wohnung",
+        "Freigegebene Unterlagen",
+        "Kampagnen",
+        "Wer erhält die Anfragen?",
+        "Test vor dem Start"
+      ],
+      "projectSample": [
+        "Fiktives Projekt A bei Dublin",
+        "B2, drei Zimmer und Terrasse",
+        "Grundriss von B2 und Visualisierung der Terrasse",
+        "Google und Meta für Projekt A",
+        "Zuständiger Makler für Projekt A",
+        "Je Kampagne eine Testanfrage auf Quelle und Wohnung prüfen."
+      ],
+      "resultFacts": [
+        [
+          "Wohnung",
+          "B2"
+        ],
+        [
+          "Besichtigung",
+          "17. Oktober"
+        ],
+        [
+          "Treffpunkt",
+          "Haupteingang"
+        ]
+      ]
     },
     "international": {
-      "title": "Internationale Käufer", "promise": "Eine Käuferreise für genau einen Zielmarkt prüfen.", "subtitle": "Eine Zielmarkt-Matrix als Spezialergänzung für Teams mit konkreter grenzüberschreitender Nachfrage.", "who": "Projekt- oder Maklerteams, die einen bestimmten Zielmarkt bereits gewählt haben.", "when": "Wenn Anzeigen übersetzt sind, aber Sprache, Zeitzone, Besuche und Prozessfragen ungeklärt bleiben.", "artifact": "Eine Zielmarkt-Matrix mit Verantwortlichkeit und offenem Fragenkatalog.", "outcome": "Sie erkennen, welche Station der Käuferreise vor einer Kampagne geklärt werden muss.",
-      "sceneTitle": "Übersetzt ist noch nicht betreubar", "scene": "Ein Team schaltet eine englische Anzeige für ein österreichisches Projekt. Eine Interessentin aus einem gewählten Zielmarkt fragt am Abend nach Besuchsfenster, Unterlagen und Ablauf. Die Anzeige ist verständlich, aber es gibt keinen zuständigen Antwortweg und keine geprüfte Prozessinformation.", "sceneDecision": "Wählen Sie genau einen Zielmarkt. Klären Sie zuerst, wer in welcher Sprache antwortet, wann Besuche möglich sind und welche Fragen Fachleute beantworten müssen. Dieses Playbook verspricht keine NovaLure-Betreuung in einem bestimmten Markt oder einer bestimmten Sprache.",
-      "mapRows": [["Auftritt → Anfrage", "Anzeige ist übersetzt, Projektunterlagen oder Preise aber nicht erklärt."], ["Anfrage → Einordnung", "Nutzungsabsicht und Besuchsfenster fehlen."], ["Einordnung → Follow-up", "Antwortzeiten passen nicht zur Zeitzone oder zum bevorzugten Kanal."], ["Follow-up → Übergabe", "Fachliche Prozessfragen sind niemandem zugeordnet."]],
-      "decisionTitle": "Eine Zielmarktprüfung statt Länderversprechen", "decisionRows": [["Sprache und Kanal", "Arbeitssprache und tatsächlich verfügbare Betreuung schriftlich bestätigen; PDF-Sprache allein ist kein Leistungsversprechen."], ["Besuch und Entscheidung", "Zeitverschiebung, Reiseplanung und Entscheidungspersonen als praktische Fragen aufnehmen."], ["Fachfragen", "Finanzierung, Steuern, Recht und Fernabwicklung als offene Fragen an zuständige Fachleute geben; nicht pauschal beantworten."]],
-      "fields": ["Konkreter Zielmarkt", "Arbeitssprache und bestätigte Betreuung", "Bevorzugter Kommunikationskanal", "Zeitzone und Antwortfenster", "Nutzungsabsicht", "Besuchs- und Entscheidungsfenster", "Offene Prozessfragen / Fachzuständige", "Benötigte Unterlagen", "Verantwortliche Person", "Nächster Schritt und Termin"],
-      "sampleValues": ["Deutschland → Projekt in Österreich", "Deutsch; Betreuung durch internes Verkaufsteam bestätigt", "E-Mail für Unterlagen, Telefon für Termin", "Gleiche Zeitzone; Antwort am nächsten Werktag", "Eigennutzung", "Besuch in der zweiten Novemberhälfte; Entscheidung danach", "Finanzierung im Käuferland? An Finanzierungspartner verweisen; Steuer-/Rechtsfragen an lokale Fachleute", "Grundriss, Preisübersicht, Baubeschreibung, Ablaufskizze", "Projektvertrieb · Teammitglied B", "Unterlagen am 15.10. senden; Terminoptionen am 17.10."],
-      "exerciseTitle": "Eine Reise, fünf Testfragen", "exercise": "Nehmen Sie den tatsächlich angestrebten Zielmarkt. Spielen Sie eine Anfrage von Anzeige bis Übergabe durch. Lassen Sie eine zweite Person nur mit der Matrix beantworten: Wer antwortet wann? Welche Unterlagen gehen raus? Wer klärt Fachfragen? Welcher Termin ist möglich? Was bleibt offen?",
-      "scoreQuestions": ["Ist genau ein Zielmarkt benannt?", "Ist die operative Arbeitssprache bestätigt?", "Sind Kanal, Zeitzone und Antwortfenster festgelegt?", "Sind Besuchsfenster und Unterlagen vorbereitet?", "Sind Fachfragen, Zuständigkeit und nächster Termin dokumentiert?"],
-      "weekSteps": [["Tag 1", "Teamleitung benennt einen Zielmarkt und einen realen Anfrageweg."], ["Tag 2", "Vertrieb bestätigt Sprache, Kanal und Antwortfenster mit den Zuständigen."], ["Tag 3–4", "Projektteam prüft Unterlagen und sammelt offene Fachfragen."], ["Tag 5–7", "Eine Testanfrage wird durchgespielt und eine fehlende Station korrigiert."]],
-      "weekResult": "Sichtbares Ergebnis: eine ausgefüllte Matrix, ein getesteter Antwortweg und eine Liste ungeklärter Fachfragen.",
-      "exampleTitle": "Anzeige versus Käuferreise", "example": "Illustrativ: Eine übersetzte Anzeige nennt Lage und Preis. Eine lokalisierte Reise ergänzt ein verständliches Exposé, eine bestätigte Arbeitssprache, erreichbare Antwortzeiten, mögliche Besuchstermine und einen Weg für Finanzierungs-, Steuer- und Rechtsfragen. Die fachlichen Antworten stammen von jeweils zuständigen Profis und hängen von Käufer- und Objektland ab.",
-      "takeaways": ["Wählen Sie einen konkreten Zielmarkt statt „international“ als Sammelbegriff.", "Bestätigen Sie Sprachbetreuung und Zuständigkeit vor einer Kampagne.", "Leiten Sie Fachfragen weiter und halten Sie den nächsten Termin fest."]
+      "title": "Internationale Käufer",
+      "promise": "Den ersten Anruf über Zeitzonen hinweg planen.",
+      "subtitle": "Ein Arbeitsblatt für Vertriebsteams und Makler in Irland, die Kaufanfragen aus dem Ausland erhalten.",
+      "who": "Bauträger in Irland, ihre internen Vertriebsteams und beauftragte Makler.",
+      "when": "Vor einer Kampagne im Ausland klären Sie, wer zu welcher Uhrzeit in der gewünschten Sprache anrufen kann.",
+      "artifact": "Ein Arbeitsblatt mit einer Beispielanfrage aus Berlin zu einem Neubau bei Cork.",
+      "outcome": "Sie sehen, wer wann anruft und was vor der Anreise zur Besichtigung noch zu klären ist.",
+      "sceneTitle": "18 Uhr in Berlin oder in Cork?",
+      "scene": "Eine Interessentin aus Berlin klickt auf eine Google-Anzeige für ein fiktives Neubauprojekt bei Cork. Sie bittet für den 14. Januar zwischen 18 und 19 Uhr um einen Rückruf auf Deutsch. Am 22. Januar möchte sie Haus A2 besichtigen. Im Formular fehlt die Zeitzone.",
+      "sceneDecision": "Fragen Sie nach Ort und Ortszeit. Die beauftragte Maklerin prüft, wer auf Deutsch anrufen kann. Klären Sie mit NovaLure, welche Länder und Sprachen wir für Ihr Projekt abdecken können.",
+      "mapRows": [
+        [
+          "Anzeige → Projektseite",
+          "Die Anzeige zeigt Haus A2. Im Formular lässt sich das Haus nicht auswählen."
+        ],
+        [
+          "Projektseite → Vertrieb",
+          "Ihr Team erhält die Anfrage ohne Angabe der Kampagne."
+        ],
+        [
+          "Vertrieb → Rückruf",
+          "Die Interessentin wünscht ein Gespräch auf Deutsch. Wer es führen kann, ist offen."
+        ],
+        [
+          "Rückruf → Besichtigung",
+          "Die Reisedaten stehen fest. Ihr Team muss den Zugang zu Haus A2 noch klären."
+        ]
+      ],
+      "decisionTitle": "Vor dem Kampagnenstart",
+      "decisionRows": [
+        [
+          "Marketing und Übergabe",
+          "NovaLure erstellt Visualisierungen und auf Wunsch die Website. Wir schalten Google- und Meta-Anzeigen und senden Anfragen samt Quelle direkt an Ihren Vertrieb oder den beauftragten Makler."
+        ],
+        [
+          "Sprache und Uhrzeit",
+          "Erfragen Sie Sprache und Rückrufzeit am Wohnort. Prüfen Sie beide Ortszeiten für den Tag des Anrufs und klären Sie, wer verfügbar ist."
+        ],
+        [
+          "Vom Rückruf bis zum Verkauf",
+          "Ihr Team führt das Erstgespräch, plant Besichtigungen, verhandelt und schließt den Verkauf ab. Fachleute klären Rechts-, Steuer- und Finanzierungsfragen."
+        ]
+      ],
+      "fields": [
+        "Wohnort und Projektstandort",
+        "Kampagne und gewünschtes Objekt",
+        "Gesprächssprache und Verfügbarkeit",
+        "Gewünschter Kontaktweg",
+        "Datum und Rückrufzeit am Wohnort",
+        "Derselbe Rückruf in Irland",
+        "Besichtigungswunsch und Zugang",
+        "Unterlagen und offene Fragen",
+        "Zuständige Person im Vertrieb oder Maklerbüro",
+        "Nächster Schritt und Datum"
+      ],
+      "sampleValues": [
+        "Berlin, Deutschland → Neubauten bei Cork, Irland",
+        "Google-Anzeige zum Verkaufsstart im Januar · Haus A2",
+        "Die Maklerin hat Deutsch für diesen Anruf bestätigt.",
+        "Rückruf per Telefon, Grundriss per E-Mail",
+        "14. Januar · 18–19 Uhr in Berlin",
+        "14. Januar · 17–18 Uhr in Cork",
+        "22. Januar gewünscht. Zugang zu Haus A2 noch offen.",
+        "Grundriss von A2. Ist das Haus selbst zugänglich?",
+        "Anna, die vom Bauträger beauftragte Maklerin",
+        "14. Januar · Interessentin anrufen und Zugang mit dem Bauträger klären"
+      ],
+      "exerciseTitle": "Fünf Anfragen aus dem Ausland prüfen",
+      "exercise": "Wählen Sie fünf aktuelle, anonymisierte Anfragen. Lassen Sie ein Teammitglied jeweils Objekt, Quelle, Ansprechperson, Sprache und beide Ortszeiten nennen. Notieren Sie pro Fall eine Lücke oder markieren Sie ihn als vollständig. Welche Angabe fehlt am häufigsten?",
+      "scoreQuestions": [
+        "Erkennt Ihr Team Objekt und Kampagne?",
+        "Kann Ihr Team in der gewünschten Sprache anrufen?",
+        "Bezeichnen beide Ortszeiten denselben Anruf?",
+        "Sind Kontaktweg und nächster Schritt klar?",
+        "Ist ersichtlich, ob die Besichtigung bestätigt ist?"
+      ],
+      "weekSteps": [
+        [
+          "Tag 1",
+          "Wählen Sie fünf anonymisierte Anfragen aus einem Zielmarkt im Ausland."
+        ],
+        [
+          "Tag 2",
+          "Das Team prüft je Anfrage Quelle, Objekt, Sprache und beide Ortszeiten."
+        ],
+        [
+          "Tag 3–4",
+          "Ändern Sie eine Frage, um die häufigste Lücke zu schließen. Fragen Sie etwa neben der Uhrzeit auch nach dem Ort."
+        ],
+        [
+          "Tag 5–7",
+          "Testen Sie die neue Frage mit einer fiktiven Anfrage. Prüfen Sie, was bei Ihrem Team ankommt, und vergleichen Sie die Ortszeiten."
+        ]
+      ],
+      "weekResult": "Sie haben fünf Fälle geprüft, eine Frage überarbeitet und eine Beispielanfrage für Ihr Team vorbereitet.",
+      "exampleTitle": "Ein Rückruf, zwei Ortszeiten",
+      "example": "Das Formular fragt jetzt nach dem Ort. Die Interessentin wählt Berlin und bittet für den 14. Januar zwischen 18 und 19 Uhr um einen Anruf. Anna ruft um 17 Uhr in Cork auf Deutsch an. In Berlin ist es 18 Uhr. Sie schickt den Grundriss und klärt den Zugang zu A2 mit dem Bauträger, bevor sie die Besichtigung am 22. Januar bestätigt.",
+      "takeaways": [
+        "Weiß Ihr Team, welche Kampagne und welches Haus die Anfrage ausgelöst haben?",
+        "Wer kann in der gewünschten Sprache anrufen und wie spät ist es dann an beiden Orten?",
+        "Hat Ihr Vertrieb oder Makler vor der Reisebuchung den Zugang zum gewünschten Haus bestätigt?"
+      ],
+      "resultFacts": [
+        [
+          "Rückruf in Cork",
+          "17 Uhr"
+        ],
+        [
+          "Ortszeit in Berlin",
+          "18 Uhr"
+        ],
+        [
+          "Besichtigung",
+          "22. Januar"
+        ]
+      ]
     }
   },
   "en": {
-    "common": {"free":"FREE PLAYBOOK","edition":"Edition 01 · October 2026 · English","minute":"THE 60-SECOND BRIEF","scenario":"DECISION SCENE · ILLUSTRATIVE","map":"WHERE THE JOURNEY BREAKS","tool":"WORKSHEET","sample":"COMPLETED EXAMPLE · ILLUSTRATIVE","score":"SET PRIORITIES","week":"ONE SEVEN-DAY IMPROVEMENT","summary":"FOR YOUR NEXT TEAM MEETING","next":"NEXT STEP","yes":"Yes","part":"Partly","no":"No","scoreRule":"Yes = 2 · Partly = 1 · No = 0. Add all five answers (0–10 points).","scoreBands":["0–3: fix the missing handoff first","4–7: test one bottleneck and measure again","8–10: keep the process; inspect exceptions"],"cta":"Request a 30-minute Project Check","ctaIntro":"Bring a project page or anonymised enquiry and your current handoff route. We will examine one transition and give you a prioritised next action. No sales result is promised.","privacy":"For internal use. Anonymise personal examples before sharing. This is not legal, tax or financial advice.","further":"The worksheet works without NovaLure. A Project Check is an optional way to review the full journey.","blank":"Fill in only what the next step needs","warning":"Warning sign","evidence":"Evidence from five recent cases","result":"Your ten-minute result","note":"Note / decision","contact":"https://novalure.eu/en/contact#book-audit"},
-    "project": {"title":"Project Demand","promise":"Give sales the context before the first buyer call.","subtitle":"A handoff record for developers and project sales, connecting the story and campaign to a scheduled next step.","who":"Developers and project sales teams with a specific scheme on sale.","when":"Enquiries arrive, but sales has to discover the source, unit preference or purpose of the call from scratch.","artifact":"A one-page handoff record and a review of five current enquiries.","outcome":"Identify the field that is repeatedly missing before the first conversation and assign an owner.","sceneTitle":"Three enquiries need three different calls","scene":"One person responds to a project visual and asks for an overview. Another downloads the brochure for a three-bedroom unit. A third asks to view unit B12. If all three arrive as identical leads, sales must rediscover the reason for contact.","sceneDecision":"Choose the call objective first: explain the scheme, clarify brochure questions or prepare a viewing. The campaign message, pictured unit and enquiry type need to travel together.","mapRows":[["Presentation → enquiry","The visual and form describe different units."],["Enquiry → triage","A brochure request and viewing request get the same status."],["Triage → follow-up","Timing is known but no follow-up date is set."],["Follow-up → handoff","Sales receives a name and number, with no context."]],"decisionTitle":"What belongs in the first-call brief?","decisionRows":[["Needed before the call","Enquiry type, source and trigger, unit preference or 'open', outstanding question, owner and next scheduled action."],["Voluntary and relevant","Intended use, timing and broad price fit as self-assessments. 'Not provided' is a valid answer."],["Leave out at this stage","Income evidence, detailed assets, family circumstances and other sensitive material. Specialist checks belong later in a suitable process."]],"fields":["Source and trigger","Enquiry type: project / brochure / viewing","Preferred unit or property type","Intended use (optional)","Timing (optional)","Price fit: suitable / open / not provided","Outstanding questions","Responsible person","Next action and date"],"sampleValues":["Project page · garden apartment visual","Brochure request","Three-bedroom garden apartment; unit open","Own use","Would like to view next month","Price range broadly suitable (self-assessed)","Is step-free access planned?","Project sales · team member A","Send plan; call on 15 Oct at 14:00"],"exerciseTitle":"Five enquiries, one recurring gap","exercise":"Anonymise five current enquiries. Mark each field present, unclear or unnecessary. Count only gaps that matter to the first call. If the same field is absent in at least three cases, change that collection step first.","scoreQuestions":["Is the enquiry type clear?","Are source and specific trigger recorded?","Is the unit preference known or explicitly open?","Are questions and timing visible for the call?","Is there an owner and a scheduled next action?"],"weekSteps":[["Day 1","Sales selects five anonymised enquiries."],["Day 2","Marketing matches each trigger with the visual and brochure."],["Days 3–4","Sales obtains missing information only where it changes the next action."],["Days 5–7","One owner uses the record on new enquiries and checks call preparation."]],"weekResult":"Visible output: five marked records, one named gap and one person responsible for fixing it.","exampleTitle":"From campaign image to sales call","example":"Illustrative: A campaign features a garden apartment. Its project page links to the matching unit and brochure. The enquiry notes own use and a viewing next month. The team resolves an access question, books a call and passes the record to the existing sales team. The conversation is better prepared; a sale is not assumed.","takeaways":["Separate general project interest, brochure requests and viewing requests.","Pass the trigger, open question and scheduled action together.","Collect optional details sparingly; record 'open' instead of guessing."]},
-    "owned": {"title":"Owned Demand","promise":"Give seller and buyer enquiries the right next step.","subtitle":"Two first-contact cards for agency teams to distinguish a useful conversation from an enquiry that needs information or later follow-up.","who":"Estate agencies and brokerage teams developing channels alongside portals.","when":"A valuation enquiry is treated as a listing instruction, or a portal click as a viewing request.","artifact":"Separate seller and buyer cards, each with a fully completed example.","outcome":"Route each contact to a conversation, useful information or a scheduled follow-up.","sceneTitle":"Two signals, two jobs","scene":"A homeowner asks what their house might be worth but gives no sale date. A buyer clicks a portal listing, yet is looking in another area. Both could become worthwhile contacts; neither is ready for an assumed closing meeting.","sceneDecision":"Owned demand is a maintained channel through your content, site, referrals and follow-up, alongside portals. The value lies in choosing the next action for each signal.","mapRows":[["Presentation → enquiry","The valuation page promises advice; the form captures only contact details."],["Enquiry → triage","Seller and buyer enquiries enter one queue."],["Triage → follow-up","Early research gets the same call as a concrete appointment."],["Follow-up → handoff","The assigned agent cannot see the reason or agreed action."]],"decisionTitle":"Choose the correct route","decisionRows":[["Seller","Ask why they made contact and when a decision might happen. Valuation interest need not mean an intention to sell."],["Buyer","Check search profile, actual property and time window. A click alone does not establish viewing readiness."],["Both","Ask only what changes the next action. Financing status is a broad voluntary indication, only when relevant."]],"ownerFields":["Reason for enquiry","Time horizon","Property and area","Decision makers","Open question","Preferred next action and date"],"ownerSample":["Exploring current market value","No sale decision; revisit in three months","Terraced house in town; details at first call","Owner and co-owner","What information supports a reliable estimate?","Send document list on 15 Oct; follow up 15 Jan"],"buyerFields":["Search profile","Budget range (voluntary self-assessment)","Finance status (only if relevant)","Time window","Specific property","Open question","Next action and date"],"buyerSample":["Three bedrooms, balcony, southern districts","Up to about €550,000, self-assessed","Not discussed; unnecessary for sending details","Searching this quarter","Portal listing A; location is not ideal","Anything similar nearer public transport?","Send two suitable listings on 15 Oct; check back 17 Oct"],"exerciseTitle":"Sort six contacts","exercise":"Take three seller and three buyer enquiries. Complete the relevant card. Choose a conversation now, information first or a follow-up date. After seven days, check whether each agreed action happened.","scoreQuestions":["Is the seller or buyer route clear?","Is the reason known beyond a click or form title?","Is timing known or explicitly open?","Do you have the property details needed for the next action?","Are ownership and the next date agreed?"],"weekSteps":[["Day 1","Team lead selects three anonymised enquiries per route."],["Day 2","Agents add reason, timing and open point to each card."],["Days 3–4","Choose a call, information or follow-up for each case."],["Days 5–7","One owner checks all six actions and improves one intake question."]],"weekResult":"Visible output: six cards, two route rules and one improved first-contact question.","exampleTitle":"A later conversation can still be valuable","example":"Illustrative: A homeowner wants a valuation for orientation. The team sends a short list of needed property details and agrees a later check-in without assuming a sale. A portal buyer receives two better-matched listings and a question about timing. Both contacts remain supported without being counted as immediate appointments.","takeaways":["Valuation interest is a reason to talk, not confirmed selling intent.","A portal click is a signal, not confirmed viewing readiness.","Owned channels and portals can work together; the next action matters."]},
-    "international": {"title":"International Buyers","promise":"Test one cross-border buyer journey before launch.","subtitle":"A target-market matrix for teams already considering a specific overseas buyer market.","who":"Project or agency teams with a defined cross-border target market.","when":"The ad is translated but language support, time zones, visits and process questions are unresolved.","artifact":"A target-market matrix with owners and a list of questions for specialists.","outcome":"See which step must be resolved before promoting the offer.","sceneTitle":"Translation does not make a journey serviceable","scene":"A team runs an English ad for an Austrian development. A buyer in its chosen market asks in the evening about visits, documents and the purchase process. The ad reads well, but nobody owns the reply and the process information has not been checked.","sceneDecision":"Select one market. Confirm who will reply in which language, when visits can happen and which questions need professional advice. This guide does not promise NovaLure operational support in any market or language.","mapRows":[["Presentation → enquiry","The ad is translated; documents or pricing remain unexplained."],["Enquiry → triage","Intended use and travel window are missing."],["Triage → follow-up","Response hours ignore the time zone or preferred channel."],["Follow-up → handoff","Specialist process questions have no owner."]],"decisionTitle":"Review a market, not a vague international segment","decisionRows":[["Language and channel","Confirm working language and available support in writing. A PDF language is not a service promise."],["Visits and decisions","Record time difference, travel planning and decision participants as practical questions."],["Specialist matters","Route finance, tax, legal and remote completion questions to qualified people; avoid universal answers."]],"fields":["Specific target market","Working language and confirmed support","Preferred communication channel","Time zone and response window","Intended use","Visit and decision window","Open process questions / specialist owners","Documents needed","Responsible person","Next action and date"],"sampleValues":["Germany → property in Austria","German; support confirmed with internal sales","Email for documents, phone for appointment","Same time zone; reply next business day","Own use","Visit in second half of November; decision later","Buyer-country finance? Refer to finance adviser; tax and legal points to local specialists","Floor plan, price list, specification, process outline","Project sales · team member B","Send pack 15 Oct; visit options 17 Oct"],"exerciseTitle":"One journey, five test questions","exercise":"Use your actual target market. Walk through one enquiry from ad to handoff. Ask a colleague to use only the matrix to answer: who replies and when, what goes out, who handles specialist questions, when can a visit happen and what remains open?","scoreQuestions":["Is one target market specified?","Is operational language support confirmed?","Are channel, time zone and reply window defined?","Are visit options and documents ready?","Are specialist questions, owner and next date recorded?"],"weekSteps":[["Day 1","Team lead names one market and a real enquiry route."],["Day 2","Sales confirms language, channel and reply hours with its owners."],["Days 3–4","Project team checks documents and lists specialist questions."],["Days 5–7","Run a test enquiry and fix one missing step."]],"weekResult":"Visible output: a completed matrix, a tested reply route and a list of unresolved specialist questions.","exampleTitle":"Ad versus buyer journey","example":"Illustrative: A translated ad names location and price. A localised journey adds a clear brochure, confirmed working language, reachable reply hours, visit options and a route for finance, tax and legal questions. Qualified specialists provide those answers according to the buyer and property jurisdictions.","takeaways":["Choose one specific market instead of an undefined 'international' audience.","Confirm language support and ownership before running a campaign.","Route specialist questions and record the next appointment."]}
+    "common": {
+      "free": "PLAYBOOK  /  IRELAND",
+      "edition": "Edition 02   ·   English",
+      "minute": "THE 60-SECOND BRIEF",
+      "scenario": "ILLUSTRATIVE EXAMPLE",
+      "map": "WHAT CAN GO WRONG",
+      "tool": "WORKSHEET",
+      "sample": "COMPLETED EXAMPLE",
+      "score": "SET PRIORITIES",
+      "week": "SEVEN DAYS IN PRACTICE",
+      "summary": "FOR YOUR NEXT TEAM MEETING",
+      "next": "WORKING WITH NOVALURE",
+      "scoreRule": "Yes = 2 · Partly = 1 · No = 0. Add all five answers (0–10 points).",
+      "scoreBands": [
+        "0–3 points   First, agree who will receive enquiries.",
+        "4–7 points   Fix the most common gap and test again.",
+        "8–10 points   Review the remaining exceptions."
+      ],
+      "cta": "Discuss your project",
+      "ctaIntro": "Tell us where you’re building, which homes you plan to release and who will handle enquiries. We’ll use that first conversation to plan your campaign launch.",
+      "privacy": "For internal use. Anonymise personal examples before sharing. This is not legal, tax or financial advice.",
+      "blank": "Fill in only what the next step needs",
+      "evidence": "Notes on five anonymised enquiries",
+      "contact": "https://www.novalure.eu/en/contact#formular",
+      "role": "Who does what?",
+      "roles": "We create architectural visuals and run Google and Meta ads. Your in-house sales team or appointed estate agent receives each enquiry and its source directly from us and looks after buyers from first contact to sale.",
+      "partnership": "One setup. Shared success.",
+      "terms": [
+        [
+          "One-off setup fee",
+          "You pay once to launch your campaign. We can include a dedicated project website if you need one."
+        ],
+        [
+          "No monthly retainer",
+          "You control your advertising budget and pay the platforms directly."
+        ],
+        [
+          "Paid on completion",
+          "After setup, we earn a fee only on completed sales attributed to your campaign under the terms we agree upfront."
+        ]
+      ],
+      "modelNote": "One-off setup, no monthly retainer. See the last page for how payment on completion works."
+    },
+    "project": {
+      "title": "New Homes Launch",
+      "promise": "Which enquiry led to the sale?",
+      "subtitle": "A checklist for developers in Ireland to trace a completed sale back to the original campaign enquiry.",
+      "who": "Developers launching new homes in Ireland through an in-house sales team or an appointed estate agent.",
+      "when": "Before the ads go live, agree what your team needs for the first call and how you will verify a completed sale.",
+      "artifact": "A one-page enquiry record, a worked example and a check you can run on five cases.",
+      "outcome": "You can trace a sale back to a specific enquiry and spot cases where the evidence is missing.",
+      "sceneTitle": "A viewing request near Dublin",
+      "scene": "Rowan Reach is a fictional development near Dublin. NovaLure creates architectural visualisations from the plans and runs ads on Google and Meta. The developer also asks NovaLure to build a project website.\n\nOn 7 April, a buyer follows a Meta ad showing the terrace of apartment B12. She wants a two-bedroom apartment with a terrace, hopes to buy within three months and asks for an afternoon call to arrange a viewing.",
+      "sceneDecision": "NovaLure sends enquiry R-17 and its campaign source directly to the developer’s appointed estate agent. The agent makes the first call, checks what the buyer needs and handles the viewing, negotiations and sale.",
+      "mapRows": [
+        [
+          "Plans to ad",
+          "The ad shows a terrace, but the floor plan linked from the ad belongs to a different apartment."
+        ],
+        [
+          "Ad to enquiry",
+          "The form records the project name but loses the channel and campaign reference."
+        ],
+        [
+          "Enquiry to sales",
+          "Your team receives a phone number without the viewing request or preferred time to call."
+        ],
+        [
+          "Sale to campaign",
+          "The sales record names B12, but several buyers enquired about it. The original enquiry reference is missing."
+        ]
+      ],
+      "decisionTitle": "What counts as a campaign sale?",
+      "decisionRows": [
+        [
+          "Agree the evidence before launch",
+          "For Rowan Reach, the developer and NovaLure agree to check the campaign source, the buyer’s original enquiry reference and the agent’s confirmation of completion."
+        ],
+        [
+          "Keep repeat enquiries together",
+          "In this example, the first recorded enquiry for that buyer and project determines the source. The agent links later requests to it. If the source is unclear, leave it open for review."
+        ],
+        [
+          "Check completion separately",
+          "Enquiries, viewings and reservations are separate stages. After completion, your sales team or agent confirms the apartment, date and sale reference against the original enquiry."
+        ]
+      ],
+      "fields": [
+        "Project and apartment",
+        "Enquiry reference and date",
+        "Channel and campaign",
+        "Preferred home",
+        "Reason for contact",
+        "Preferred contact time",
+        "Purchase timeframe",
+        "Person responsible and next step",
+        "Sale reference and completion date, if confirmed"
+      ],
+      "sampleValues": [
+        "Rowan Reach · B12",
+        "R-17 · 7 April",
+        "Meta · RR-Terrace",
+        "Two-bedroom apartment with a terrace",
+        "Request to view B12",
+        "Afternoon phone call",
+        "Within the next three months",
+        "Estate agent · Call on 7 April to arrange a viewing",
+        "Open · Viewing requested"
+      ],
+      "exerciseTitle": "Can you trace five enquiries?",
+      "exercise": "Choose five anonymised enquiries with your team. For each one, note the reference, campaign, requested action and latest status. For a completed sale, add the sale reference and date. Mark repeat enquiries and count each sale once. Circle the first missing detail in each case.",
+      "scoreQuestions": [
+        "Does each ad show the home described on the project page?",
+        "Can your team see the channel and campaign for each enquiry?",
+        "Does your team know what the buyer wants and when to call?",
+        "Can your team link repeat enquiries to the original record?",
+        "Can you verify each attributed sale under the agreed criteria?"
+      ],
+      "weekSteps": [
+        [
+          "Day 1",
+          "Pick five cases with your team. Include a repeat enquiry and a completed sale if available."
+        ],
+        [
+          "Day 2",
+          "Match the recorded source to the ad and check the apartment against the floor plan."
+        ],
+        [
+          "Days 3–4",
+          "Ask your team to check the first call, link repeat requests and verify any completions."
+        ],
+        [
+          "Days 5–7",
+          "Fix the most common gap. Send a test enquiry from each channel and check what reaches your team."
+        ]
+      ],
+      "weekResult": "Keep the five reviewed records and note who checked the change and what your team received.",
+      "exampleTitle": "Two enquiries about B12, one sale",
+      "example": "On the afternoon of 7 April, the agent calls the buyer who submitted R-17 and arranges a viewing. On 10 April, another buyer asks about B12 through Google. That enquiry is R-23.\n\nOn 20 June, the first buyer completes the purchase. The agent links sale S-04 to R-17 and confirms the date and apartment. Under the agreed criteria, the completed sale is attributed to the RR-Terrace campaign on Meta. R-23 remains a separate enquiry with no sale.",
+      "takeaways": [
+        "Which apartment does the ad show, and does the floor plan match?",
+        "What does your sales team or estate agent receive before the first call?",
+        "Which original enquiry and completion record support the campaign attribution?"
+      ],
+      "resultFacts": [
+        [
+          "Enquiry",
+          "R-17"
+        ],
+        [
+          "Apartment",
+          "B12"
+        ],
+        [
+          "Completed sale",
+          "S-04"
+        ]
+      ]
+    },
+    "owned": {
+      "title": "New Homes for Agents",
+      "promise": "From a buyer’s enquiry to a viewing.",
+      "subtitle": "Two worksheets for the launch and the first call, with a worked example from a development near Dublin.",
+      "who": "Estate agents managing sales for a new development.",
+      "when": "Before the first ads go live and as soon as a buyer asks to view a home.",
+      "artifact": "A project brief and a first-call worksheet, each with a completed example.",
+      "outcome": "Your team can trace the enquiry to an ad, identify the right home and agree a viewing with the buyer.",
+      "sceneTitle": "Which apartment did the buyer see?",
+      "scene": "A buyer asks to view a two-bedroom apartment with a terrace near Dublin. She wants to buy within the next three months and prefers an afternoon call. Two apartments have the same layout. Only B2 has a terrace.",
+      "sceneDecision": "Check which campaign prompted the enquiry. Have the current plan and viewing times for B2 ready when you call. Ask how the buyer hopes to use the terrace.",
+      "mapRows": [
+        [
+          "Project brief → ad",
+          "The image shows a terrace, but the floor plan belongs to an apartment with a balcony."
+        ],
+        [
+          "Ad → enquiry",
+          "The team can see the buyer’s message but cannot tell which campaign she saw."
+        ],
+        [
+          "Enquiry → call",
+          "Two agents intend to call. Neither has checked the requested time."
+        ],
+        [
+          "Call → viewing",
+          "The diary shows a time but gives no apartment number or meeting point."
+        ]
+      ],
+      "decisionTitle": "Who takes the next step?",
+      "decisionRows": [
+        [
+          "Before launch",
+          "The agency confirms available homes, current plans and who will take calls. NovaLure creates the visuals and, if requested, a project website."
+        ],
+        [
+          "Once ads go live",
+          "NovaLure runs Google and Meta campaigns and sends each enquiry directly to the agent with the campaign source and the details the buyer provided."
+        ],
+        [
+          "From first contact to sale",
+          "The agent checks what the buyer needs and when, answers questions, arranges viewings and handles negotiations and the sale."
+        ]
+      ],
+      "buyerFields": [
+        "Campaign source",
+        "Preferred home",
+        "Contact preference",
+        "Purchase timeframe",
+        "Question for the agent",
+        "Agent’s response",
+        "Agreed next step"
+      ],
+      "buyerSample": [
+        "Meta ad for B2, project A",
+        "Two-bedroom apartment with a terrace",
+        "Afternoon phone call",
+        "Within the next three months",
+        "Will a table for four fit on the terrace?",
+        "Called on 15 October and sent the plan with dimensions.",
+        "View B2 on 17 October at 3 pm. Meet at the main entrance."
+      ],
+      "exerciseTitle": "Check five buyer enquiries",
+      "exercise": "Take five anonymised enquiries from one development. For each, record the campaign, home and contact preference. Compare these with the call notes. Use one line per case to note what the agent agreed to do and by when.",
+      "scoreQuestions": [
+        "Can you identify the campaign that prompted the enquiry?",
+        "Does the advertised home match the current plan?",
+        "Did the agent use the buyer’s preferred contact method and time?",
+        "Did the agent check when the buyer plans to purchase?",
+        "Do the buyer and agent know who will do what and when?"
+      ],
+      "weekSteps": [
+        [
+          "Day 1",
+          "Choose five anonymised enquiries and find the corresponding ads."
+        ],
+        [
+          "Day 2",
+          "Compare the homes shown in the ads with the buyers’ requests."
+        ],
+        [
+          "Days 3–4",
+          "Find a recurring gap. Try asking what the buyer wants to check during the viewing."
+        ],
+        [
+          "Days 5–7",
+          "Review the call notes. Did the revised question help the agent prepare for the visit?"
+        ]
+      ],
+      "weekResult": "You have five case notes and one tested question for the next call.",
+      "exampleTitle": "Will a table for four fit?",
+      "example": "On 15 October the agent calls in the afternoon. The buyer wants space for four people to eat outside. The agent sends the plan showing the terrace dimensions. They agree to meet at the main entrance on 17 October at 3 pm. The buyer will bring the measurements of her table so they can check the space together.",
+      "takeaways": [
+        "Which ad and floor plan should you have open when you call?",
+        "What does the buyer want to check in person?",
+        "Who confirms the time, meeting point and documents for the viewing?"
+      ],
+      "projectFields": [
+        "Development and location",
+        "Home to advertise",
+        "Approved material",
+        "Campaigns",
+        "Who receives enquiries?",
+        "Test before launch"
+      ],
+      "projectSample": [
+        "Fictional development A near Dublin",
+        "B2, two bedrooms and a terrace",
+        "B2 floor plan and terrace visual",
+        "Google and Meta for project A",
+        "New homes agent for project A",
+        "Check a test enquiry from each campaign for source and home."
+      ],
+      "resultFacts": [
+        [
+          "Apartment",
+          "B2"
+        ],
+        [
+          "Viewing",
+          "17 October"
+        ],
+        [
+          "Meeting point",
+          "Main entrance"
+        ]
+      ]
+    },
+    "international": {
+      "title": "International Buyers",
+      "promise": "Plan the first call across time zones.",
+      "subtitle": "A worksheet for sales teams and estate agents in Ireland handling enquiries from buyers abroad.",
+      "who": "Developers launching new homes in Ireland, their in-house sales teams and appointed estate agents.",
+      "when": "Before a campaign abroad, check who can call buyers in their preferred language and at what time.",
+      "artifact": "A worksheet for one enquiry, with an example from Berlin about a new home near Cork.",
+      "outcome": "You can see who will call, when to call and what to confirm before the buyer travels.",
+      "sceneTitle": "Six o’clock in Berlin or Cork?",
+      "scene": "A buyer in Berlin clicks a Google ad for a fictional development near Cork. She asks for a call in German between six and seven on 14 January. She wants to view house A2 on 22 January. The form gives no time zone.",
+      "sceneDecision": "Ask buyers to give local times and name their city. The appointed estate agent checks who can call in German. Check with NovaLure which markets and languages we can support for your project.",
+      "mapRows": [
+        [
+          "Ad → website",
+          "The ad shows house A2 but the enquiry form gives no way to select it."
+        ],
+        [
+          "Website → sales",
+          "Your team receives the enquiry without the campaign source."
+        ],
+        [
+          "Sales → first call",
+          "The buyer requests German but nobody has confirmed who can speak it."
+        ],
+        [
+          "Call → viewing",
+          "The buyer has travel dates but your team has yet to confirm access to A2."
+        ]
+      ],
+      "decisionTitle": "Before the campaign goes live",
+      "decisionRows": [
+        [
+          "Marketing and handover",
+          "NovaLure creates visuals, runs Google and Meta ads and can build a project website. We send each enquiry and its source straight to your sales team or appointed estate agent."
+        ],
+        [
+          "Language and time",
+          "Ask for the buyer’s preferred language and local call window. Check both cities for the date of the call and confirm who can call."
+        ],
+        [
+          "From first call to sale",
+          "Your team contacts the buyer, arranges viewings, negotiates offers and handles the sale. Refer legal, tax and finance questions to specialists."
+        ]
+      ],
+      "fields": [
+        "Buyer location and development",
+        "Campaign source and home",
+        "Preferred language and availability",
+        "Contact method",
+        "Call date and time for the buyer",
+        "Same call in Ireland",
+        "Requested viewing and access",
+        "Documents and open questions",
+        "Sales contact or estate agent",
+        "Next action and date"
+      ],
+      "sampleValues": [
+        "Berlin, Germany → new homes near Cork, Ireland",
+        "Google ad for the January release · house A2",
+        "German confirmed by the agent for this call",
+        "Phone for the call, email for the floor plan",
+        "14 January · 6–7 pm in Berlin",
+        "14 January · 5–6 pm in Cork",
+        "22 January requested. Access to A2 still to be confirmed.",
+        "Floor plan for A2. Can the buyer view the actual house?",
+        "Anna, the developer’s appointed estate agent",
+        "14 January · call the buyer and check access with the developer"
+      ],
+      "exerciseTitle": "Check five enquiries from abroad",
+      "exercise": "Choose five recent anonymised enquiries. For each, ask a colleague to identify the home, source, sales contact, language and call window in both locations. Write down one gap per case or mark it complete. Which gap appears most often?",
+      "scoreQuestions": [
+        "Can your team identify the home and campaign?",
+        "Can someone on your team call in the requested language?",
+        "Do both local times refer to the same call?",
+        "Are the contact method and next action clear?",
+        "Can the buyer tell if the viewing is confirmed?"
+      ],
+      "weekSteps": [
+        [
+          "Day 1",
+          "Your team selects five anonymised enquiries from one overseas market."
+        ],
+        [
+          "Day 2",
+          "The team checks the source, home, language and local call times in each case."
+        ],
+        [
+          "Days 3–4",
+          "Rewrite one question to address the most common gap. Ask for the city alongside the time, for example."
+        ],
+        [
+          "Days 5–7",
+          "Test the new question with a fictional enquiry. Check what your team receives and compare both local times."
+        ]
+      ],
+      "weekResult": "You now have five reviewed cases, one revised question and a sample enquiry for your team to check.",
+      "exampleTitle": "One call, two local times",
+      "example": "The form now asks for a city. The buyer selects Berlin and requests a call between 6 and 7 pm on 14 January. Anna calls in German at 5 pm in Cork, when it is 6 pm in Berlin. She sends the floor plan and checks access to A2 with the developer before confirming the viewing for 22 January.",
+      "takeaways": [
+        "Does your team know which campaign and home prompted the enquiry?",
+        "Who can call in the buyer’s preferred language, and what time is that in each city?",
+        "Has your sales team or agent confirmed access to the home before the buyer books travel?"
+      ],
+      "resultFacts": [
+        [
+          "Call from Cork",
+          "5 pm"
+        ],
+        [
+          "Berlin time",
+          "6 pm"
+        ],
+        [
+          "Viewing",
+          "22 January"
+        ]
+      ]
+    }
   },
   "es": {
-    "common": {"free":"PLAYBOOK GRATUITO","edition":"Edición 01 · octubre de 2026 · Español","minute":"EN 60 SEGUNDOS","scenario":"SITUACIÓN DE DECISIÓN · ILUSTRATIVA","map":"DÓNDE SE INTERRUMPE EL RECORRIDO","tool":"HOJA DE TRABAJO","sample":"EJEMPLO COMPLETO · ILUSTRATIVO","score":"ESTABLECER PRIORIDADES","week":"UNA MEJORA EN SIETE DÍAS","summary":"PARA LA PRÓXIMA REUNIÓN","next":"SIGUIENTE PASO","yes":"Sí","part":"En parte","no":"No","scoreRule":"Sí = 2 · En parte = 1 · No = 0. Sume las cinco respuestas (0–10 puntos).","scoreBands":["0–3: aclare primero el traspaso que falta","4–7: pruebe un cuello de botella y vuelva a medir","8–10: mantenga el proceso y revise las excepciones"],"cta":"Solicitar un análisis de 30 minutos","ctaIntro":"Traiga una página de proyecto o una consulta anonimizada y el recorrido actual de traspaso. Revisaremos una transición concreta y le daremos una próxima medida priorizada. No prometemos un resultado comercial.","privacy":"Uso interno. Anonimice los datos personales antes de compartir ejemplos. Este material no ofrece asesoramiento jurídico, fiscal ni financiero.","further":"Puede usar la plantilla sin NovaLure. El análisis del proyecto es una ampliación voluntaria.","blank":"Rellene solo los datos necesarios para el siguiente paso","warning":"Señal observable","evidence":"Prueba en cinco casos recientes","result":"Resultado en diez minutos","note":"Nota / decisión","contact":"https://novalure.eu/es/analisis-del-proyecto#book-audit"},
-    "project": {"title":"Demanda de proyectos","promise":"Prepare la conversación antes de hablar con el comprador.","subtitle":"Un protocolo de traspaso para promotores y equipos comerciales, desde la presentación y la campaña hasta el siguiente paso acordado.","who":"Promotores y equipos de venta con una promoción concreta en comercialización.","when":"Llegan consultas, pero ventas debe averiguar por teléfono el origen, la vivienda deseada o el objetivo de la conversación.","artifact":"Un protocolo de una página y la revisión de cinco consultas actuales.","outcome":"Detectará qué dato falta repetidamente antes de la primera conversación y quién debe incorporarlo.","sceneTitle":"Tres consultas, tres objetivos","scene":"Una persona ve la visualización y pide información general. Otra descarga el dossier de una vivienda de tres dormitorios. Una tercera solicita visitar la unidad B12. Si las tres llegan como simples contactos, ventas debe volver a averiguar el motivo.","sceneDecision":"Defina el objetivo de la llamada: explicar la promoción, resolver dudas del dossier o preparar la visita. El mensaje de campaña, la unidad mostrada y el tipo de consulta deben llegar juntos al equipo.","mapRows":[["Presentación → consulta","La imagen y el formulario describen viviendas distintas."],["Consulta → clasificación","Una descarga y una solicitud de visita tienen el mismo estado."],["Clasificación → seguimiento","Se conoce el plazo, pero nadie fija una fecha de contacto."],["Seguimiento → traspaso","Ventas recibe un nombre y un teléfono sin contexto."]],"decisionTitle":"¿Qué datos necesita la primera llamada?","decisionRows":[["Antes de llamar","Tipo de consulta, origen y detonante, vivienda deseada o 'abierto', pregunta pendiente, responsable y siguiente acción fechada."],["Voluntarios y pertinentes","Uso previsto, plazos y encaje aproximado del precio según la persona interesada. 'Sin indicar' es una respuesta válida."],["Prescindibles ahora","Justificantes de ingresos, patrimonio detallado, circunstancias familiares u otros datos sensibles. Las comprobaciones especializadas corresponden a una fase posterior."]],"fields":["Origen y detonante","Tipo: promoción / dossier / visita","Vivienda o tipología deseada","Uso previsto (opcional)","Plazo (opcional)","Encaje del precio: sí / abierto / sin indicar","Preguntas pendientes","Persona responsable","Siguiente acción y fecha"],"sampleValues":["Página del proyecto · imagen de vivienda con jardín","Solicitud de dossier","Tres dormitorios con jardín; unidad abierta","Uso propio","Visita el mes próximo","Precio orientativamente adecuado (autoevaluación)","¿Está previsto un acceso sin escalones?","Equipo comercial · persona A","Enviar plano; llamada el 15/10 a las 14:00"],"exerciseTitle":"Cinco consultas, una carencia recurrente","exercise":"Anonimice cinco consultas actuales. Marque cada campo como presente, poco claro o innecesario. Cuente solo las carencias que afectan a la primera llamada. Si el mismo dato falta en al menos tres casos, cambie primero esa pregunta.","scoreQuestions":["¿Se distingue el tipo de consulta?","¿Constan el origen y el detonante concreto?","¿Se conoce la vivienda deseada o consta como abierta?","¿Se ven las preguntas y el plazo para la llamada?","¿Hay responsable y próxima acción fechada?"],"weekSteps":[["Día 1","Ventas elige cinco consultas anonimizadas."],["Día 2","Marketing vincula cada detonante con la imagen y el dossier."],["Días 3–4","Ventas completa solo los datos que cambian la próxima acción."],["Días 5–7","Una persona usa el protocolo y comprueba la preparación de las llamadas."]],"weekResult":"Resultado visible: cinco protocolos marcados, una carencia definida y una persona encargada de corregirla.","exampleTitle":"De la imagen a la conversación","example":"Ilustrativo: Una campaña muestra una vivienda con jardín. La página enlaza la unidad y su dossier. La consulta indica uso propio y una visita el mes próximo. El equipo aclara una duda de accesibilidad, fija una llamada y traspasa el contexto al equipo comercial existente. La conversación queda preparada; no se presume una venta.","takeaways":["Distinga interés general, solicitud de dossier y deseo de visita.","Traspase juntos el detonante, la pregunta abierta y la acción fechada.","Solicite pocos datos voluntarios y anote 'abierto' antes que suponer."]},
-    "owned": {"title":"Demanda propia","promise":"Dé a cada consulta de propietario o comprador su próximo paso.","subtitle":"Dos fichas de primer contacto para agencias inmobiliarias: decidir cuándo conversar, informar o hacer seguimiento.","who":"Agencias inmobiliarias con canales propios junto a los portales.","when":"Se interpreta una solicitud de valoración como intención de vender o un clic en un portal como deseo de visita.","artifact":"Una ficha para propietarios y otra para compradores, con ejemplos completos.","outcome":"Asignará a cada contacto una conversación, información útil o una fecha de seguimiento.","sceneTitle":"Dos señales, dos tareas","scene":"Una propietaria pregunta por el valor de su casa sin fecha de venta. Una compradora abre un anuncio de portal, pero busca otra zona. Ambos contactos pueden ser útiles; ninguno justifica por sí solo una cita comercial inmediata.","sceneDecision":"La demanda propia es un canal atendido de forma continuada mediante contenidos, web, recomendaciones y seguimiento, junto a los portales. Lo importante es elegir la próxima acción según la señal.","mapRows":[["Presentación → consulta","La página de valoración promete orientación, pero solo recoge contacto."],["Consulta → clasificación","Propietarios y compradores entran en la misma lista."],["Clasificación → seguimiento","La investigación inicial recibe el mismo trato que una cita concreta."],["Seguimiento → traspaso","El agente asignado desconoce el motivo y la acción acordada."]],"decisionTitle":"Separe los dos recorridos","decisionRows":[["Propietario","Aclare el motivo y el horizonte temporal. Consultar un valor no implica haber decidido vender."],["Comprador","Contraste búsqueda, inmueble concreto y plazo. Un clic no demuestra disponibilidad para visitar."],["Ambos","Pregunte solo lo que cambia la próxima acción. La financiación, si procede, se recoge como orientación voluntaria."]],"ownerFields":["Motivo de la consulta","Horizonte temporal","Inmueble y zona","Personas que deciden","Pregunta pendiente","Próxima acción deseada y fecha"],"ownerSample":["Orientación sobre el valor actual","Sin decisión de venta; revisar en tres meses","Casa adosada urbana; detalles en la llamada","Propietaria y copropietario","¿Qué datos requiere una estimación fiable?","Enviar lista de documentos el 15/10; retomar el 15/01"],"buyerFields":["Perfil de búsqueda","Presupuesto (autoevaluación voluntaria)","Financiación (solo si aporta valor)","Plazo","Inmueble concreto","Pregunta pendiente","Próxima acción y fecha"],"buyerSample":["Tres dormitorios, balcón, distritos del sur","Hasta unos 550.000 €, estimación propia","Sin tratar; no hace falta para enviar información","Búsqueda este trimestre","Anuncio de portal A; zona poco adecuada","¿Hay algo similar cerca del transporte público?","Enviar dos opciones el 15/10; consultar el 17/10"],"exerciseTitle":"Clasifique seis contactos","exercise":"Tome tres consultas de propietarios y tres de compradores. Complete la ficha correspondiente. Elija conversación ahora, información primero o seguimiento fechado. A los siete días, compruebe si se cumplió cada paso.","scoreQuestions":["¿Está claro si es propietario o comprador?","¿Se conoce el motivo más allá del clic o del formulario?","¿Se conoce el plazo o consta como abierto?","¿Hay datos del inmueble necesarios para el próximo paso?","¿Existe responsable y fecha acordada?"],"weekSteps":[["Día 1","La persona responsable elige tres consultas anónimas por recorrido."],["Día 2","El equipo anota motivo, plazo y duda en cada ficha."],["Días 3–4","Elige llamada, información o seguimiento para cada caso."],["Días 5–7","Una persona comprueba las seis acciones y mejora una pregunta inicial."]],"weekResult":"Resultado visible: seis fichas, dos reglas de clasificación y una pregunta inicial mejorada.","exampleTitle":"Una conversación posterior también puede valer","example":"Ilustrativo: Una propietaria quiere conocer el valor para orientarse. El equipo envía los datos necesarios y acuerda retomar el asunto más adelante sin presumir una venta. La compradora de un portal recibe dos opciones más adecuadas y una pregunta sobre plazos. Se atienden ambos contactos sin contarlos como citas inmediatas.","takeaways":["Una valoración es un motivo de consulta, no intención de vender confirmada.","Un clic de portal es una señal, no disponibilidad confirmada para visitar.","Canales propios y portales pueden convivir; lo decisivo es la próxima acción."]},
-    "international": {"title":"Compradores internacionales","promise":"Compruebe el recorrido de un mercado comprador concreto.","subtitle":"Una matriz de mercado como complemento especializado para equipos con demanda transfronteriza definida.","who":"Equipos de promociones o agencias con un mercado extranjero concreto.","when":"La publicidad está traducida, pero idioma de atención, huso horario, visitas y preguntas de proceso siguen sin resolver.","artifact":"Una matriz de mercado con responsables y cuestiones para especialistas.","outcome":"Identificará qué estación falta antes de lanzar una campaña.","sceneTitle":"Traducir no garantiza poder atender","scene":"Un equipo publica un anuncio en inglés de una promoción en Austria. Una persona del mercado elegido pregunta por la tarde sobre visitas, documentos y trámites. El anuncio se entiende, pero no hay responsable de respuesta ni información de proceso verificada.","sceneDecision":"Elija un mercado. Confirme quién responde, en qué idioma, cuándo se puede visitar y qué dudas requieren asesoramiento profesional. Este documento no promete atención operativa de NovaLure en ningún idioma o mercado.","mapRows":[["Presentación → consulta","Anuncio traducido, pero documentación o precios poco claros."],["Consulta → clasificación","Faltan uso previsto y ventana de viaje."],["Clasificación → seguimiento","El horario de respuesta ignora huso horario o canal preferido."],["Seguimiento → traspaso","Nadie asume las preguntas de proceso especializadas."]],"decisionTitle":"Un mercado específico, no una promesa genérica","decisionRows":[["Idioma y canal","Confirme por escrito el idioma de trabajo y la atención disponible. El idioma de este PDF no implica disponibilidad del servicio."],["Visita y decisión","Anote diferencia horaria, viaje y participantes en la decisión como cuestiones prácticas."],["Asuntos especializados","Remita financiación, impuestos, derecho y cierre a distancia a profesionales competentes; evite respuestas universales."]],"fields":["Mercado objetivo concreto","Idioma de trabajo y atención confirmada","Canal de comunicación preferido","Huso horario y horario de respuesta","Uso previsto","Ventana de visita y decisión","Dudas de proceso / especialistas","Documentos necesarios","Persona responsable","Próxima acción y fecha"],"sampleValues":["Alemania → inmueble en Austria","Alemán; atención confirmada por ventas internas","Correo para documentos, teléfono para la cita","Mismo huso; respuesta siguiente día laborable","Uso propio","Visita segunda mitad de noviembre; decisión posterior","¿Financiación en país comprador? Derivar a especialista; fiscalidad y derecho a profesionales locales","Plano, precios, memoria de calidades, esquema del proceso","Equipo comercial · persona B","Enviar documentación el 15/10; opciones de visita el 17/10"],"exerciseTitle":"Un recorrido, cinco preguntas de prueba","exercise":"Use su mercado objetivo real. Recorra una consulta desde el anuncio hasta el traspaso. Pida a otra persona que responda solo con la matriz: ¿quién contesta y cuándo?, ¿qué se envía?, ¿quién trata las dudas especializadas?, ¿cuándo se visita?, ¿qué queda abierto?","scoreQuestions":["¿Se ha definido un mercado concreto?","¿Está confirmada la atención en el idioma de trabajo?","¿Constan canal, huso y horario de respuesta?","¿Están listos visitas y documentos?","¿Constan especialistas, responsable y próxima fecha?"],"weekSteps":[["Día 1","La dirección elige un mercado y una ruta real de consulta."],["Día 2","Ventas confirma idioma, canal y horario con los responsables."],["Días 3–4","El equipo revisa documentos y enumera dudas especializadas."],["Días 5–7","Simule una consulta y corrija una estación ausente."]],"weekResult":"Resultado visible: matriz completa, ruta de respuesta probada y lista de dudas por resolver.","exampleTitle":"Anuncio frente a recorrido comprador","example":"Ilustrativo: Un anuncio traducido informa de ubicación y precio. Un recorrido localizado añade dossier comprensible, idioma de atención confirmado, horario accesible, opciones de visita y derivación de dudas financieras, fiscales y jurídicas. Las respuestas dependen de los países del comprador y del inmueble y corresponden a profesionales competentes.","takeaways":["Elija un mercado concreto, no una audiencia 'internacional' indefinida.","Confirme atención lingüística y responsables antes de lanzar una campaña.","Derive las dudas especializadas y fije la próxima cita."]}
+    "common": {
+      "free": "PLAYBOOK  /  IRLANDA",
+      "edition": "Edición 02   ·   Español",
+      "minute": "EN 60 SEGUNDOS",
+      "scenario": "EJEMPLO FICTICIO",
+      "map": "POSIBLES ERRORES",
+      "tool": "HOJA DE TRABAJO",
+      "sample": "EJEMPLO COMPLETO",
+      "score": "ESTABLECER PRIORIDADES",
+      "week": "SIETE DÍAS DE PRUEBA",
+      "summary": "PARA LA PRÓXIMA REUNIÓN",
+      "next": "CÓMO TRABAJAMOS",
+      "scoreRule": "Sí = 2 · En parte = 1 · No = 0. Sume las cinco respuestas (0–10 puntos).",
+      "scoreBands": [
+        "0–3 puntos   Aclare primero quién recibe las consultas.",
+        "4–7 puntos   Corrija el fallo más frecuente y repita la prueba.",
+        "8–10 puntos   Revise las excepciones pendientes."
+      ],
+      "cta": "Hablemos de su proyecto",
+      "ctaIntro": "Cuéntenos dónde va a construir, qué viviendas saldrán a la venta y quién atenderá las consultas. En la primera conversación planificaremos el lanzamiento de la campaña.",
+      "privacy": "Uso interno. Anonimice los datos personales antes de compartir ejemplos. Este material no ofrece asesoramiento jurídico, fiscal ni financiero.",
+      "blank": "Rellene solo los datos necesarios para el siguiente paso",
+      "evidence": "Notas sobre cinco consultas anonimizadas",
+      "contact": "https://www.novalure.eu/es/analisis-del-proyecto#formular",
+      "role": "¿Quién se encarga de cada tarea?",
+      "roles": "Creamos visualizaciones y gestionamos anuncios en Google y Meta. Su equipo comercial interno o el agente designado recibe directamente cada consulta con su origen y atiende al comprador desde la primera llamada hasta la venta.",
+      "partnership": "Un pago inicial y un éxito compartido.",
+      "terms": [
+        [
+          "Pago inicial único",
+          "Paga una sola vez por el lanzamiento de la campaña. Si lo desea, incluimos una web para su promoción."
+        ],
+        [
+          "Sin cuota mensual",
+          "Usted controla el presupuesto publicitario y paga directamente a las plataformas."
+        ],
+        [
+          "Honorarios al cerrar la venta",
+          "Tras el lanzamiento, solo cobramos por las ventas cerradas que se atribuyan a la campaña según los criterios acordados de antemano."
+        ]
+      ],
+      "modelNote": "Un pago inicial sin cuota mensual. La última página explica cuándo se cobran los honorarios."
+    },
+    "project": {
+      "title": "Lanzamiento de obra nueva",
+      "promise": "¿Qué consulta dio lugar a la venta?",
+      "subtitle": "Una guía para promotores en Irlanda, desde el primer anuncio hasta la confirmación de la venta de una vivienda.",
+      "who": "Promotores que lanzan obra nueva en Irlanda con un equipo comercial propio o un agente inmobiliario designado.",
+      "when": "Antes de publicar los anuncios, acuerde qué necesita su equipo para llamar y cómo comprobarán cada venta.",
+      "artifact": "Una ficha de consulta de una página, un ejemplo completo y un ejercicio con cinco consultas.",
+      "outcome": "Podrá vincular una venta a una consulta concreta y detectar qué datos faltan para comprobarlo.",
+      "sceneTitle": "Una visita cerca de Dublín",
+      "scene": "Rowan Reach es una promoción ficticia cerca de Dublín. NovaLure crea visualizaciones a partir de los planos y publica anuncios en Google y Meta. A petición del promotor, también prepara la web de la promoción.\n\nEl 7 de abril, una interesada pulsa en un anuncio de Meta que muestra la terraza del piso B12. Busca un piso de dos dormitorios con terraza y quiere comprar en los próximos tres meses. Pide que la llamen por la tarde para concertar una visita.",
+      "sceneDecision": "NovaLure envía la consulta R-17 y la campaña de origen directamente al agente designado por el promotor. El agente realiza la primera llamada, aclara qué busca la interesada y se encarga de la visita, la negociación y la venta.",
+      "mapRows": [
+        [
+          "Del plano al anuncio",
+          "El anuncio muestra una terraza, pero el enlace lleva al plano de otra vivienda."
+        ],
+        [
+          "Del anuncio a la consulta",
+          "El formulario conserva el nombre de la promoción, pero pierde el canal y el código de campaña."
+        ],
+        [
+          "De la consulta al equipo comercial",
+          "Su equipo recibe el teléfono, pero desconoce la petición de visita y el horario de llamada."
+        ],
+        [
+          "De la venta a la campaña",
+          "Varias personas preguntaron por el piso B12. El registro de venta indica el piso, pero falta la referencia de la consulta."
+        ]
+      ],
+      "decisionTitle": "¿Cuándo se atribuye una venta a la campaña?",
+      "decisionRows": [
+        [
+          "Acordar los criterios antes del lanzamiento",
+          "Para Rowan Reach, el promotor y NovaLure acuerdan comprobar la campaña de origen, la referencia de la primera consulta del comprador y la confirmación de la venta por parte del agente."
+        ],
+        [
+          "Vincular las consultas repetidas",
+          "En este ejemplo cuenta la primera consulta registrada de cada persona sobre la promoción. El agente la toma como referencia para las consultas posteriores. Si el origen no está claro, la atribución queda pendiente."
+        ],
+        [
+          "Comprobar el cierre por separado",
+          "La consulta, la visita y la reserva son pasos previos. Al cerrar la venta, el equipo comercial o el agente confirma la vivienda, la fecha y la referencia de venta y las vincula a la consulta original."
+        ]
+      ],
+      "fields": [
+        "Promoción y vivienda",
+        "Referencia y fecha de la consulta",
+        "Canal y campaña",
+        "Vivienda de interés",
+        "Motivo de la consulta",
+        "Contacto preferido",
+        "Plazo de compra",
+        "Responsable y próximo paso",
+        "Referencia y fecha de la venta, si se ha confirmado"
+      ],
+      "sampleValues": [
+        "Rowan Reach · B12",
+        "R-17 · 7 de abril",
+        "Meta · RR-Terrace",
+        "Piso de dos dormitorios con terraza",
+        "Solicitud de visita al piso B12",
+        "Llamada por la tarde",
+        "En los próximos tres meses",
+        "Agente · Llamar el 7 de abril para concertar la visita",
+        "Pendiente · Visita solicitada"
+      ],
+      "exerciseTitle": "Revise cinco consultas",
+      "exercise": "Elija con su equipo cinco consultas anonimizadas. Anote la referencia, la campaña, la petición y el estado de cada caso. Si la venta se ha cerrado, añada su referencia y la fecha. Marque las consultas repetidas y cuente cada venta una sola vez. Señale el primer dato que falta en cada caso.",
+      "scoreQuestions": [
+        "¿Muestra cada anuncio la vivienda descrita en la web?",
+        "¿Ve su equipo el canal y la campaña de cada consulta?",
+        "¿Sabe su equipo qué busca la persona y cuándo llamarla?",
+        "¿Puede su equipo vincular las consultas repetidas a la primera?",
+        "¿Se puede justificar cada venta atribuida según los criterios acordados?"
+      ],
+      "weekSteps": [
+        [
+          "Día 1",
+          "Elija cinco casos con su equipo. Incluya una consulta repetida y una venta cerrada si dispone de ellas."
+        ],
+        [
+          "Día 2",
+          "Compare el origen registrado con el anuncio y compruebe que la vivienda anunciada coincide con el plano."
+        ],
+        [
+          "Días 3 y 4",
+          "Su equipo revisa el primer contacto, vincula las consultas repetidas y comprueba los justificantes de las ventas."
+        ],
+        [
+          "Días 5 a 7",
+          "Corrija el fallo más frecuente. Envíe una consulta de prueba por cada canal y compruebe qué recibe su equipo."
+        ]
+      ],
+      "weekResult": "Conserve las cinco fichas y anote quién comprobó el cambio y qué recibió su equipo.",
+      "exampleTitle": "Dos consultas por el piso B12 y una venta",
+      "example": "El agente llama a la interesada de la consulta R-17 la tarde del 7 de abril y concierta una visita. El 10 de abril, otra persona pregunta por el piso B12 a través de Google. Su consulta recibe la referencia R-23.\n\nEl 20 de junio se cierra la venta a la primera interesada. El agente vincula la venta S-04 a la consulta R-17 y confirma la fecha y la vivienda. Según los criterios acordados, la venta corresponde a la campaña RR-Terrace de Meta. La consulta R-23 queda sin venta.",
+      "takeaways": [
+        "¿Qué vivienda muestra el anuncio y coincide con el plano?",
+        "¿Qué información recibe su equipo comercial o su agente antes de llamar?",
+        "¿Qué consulta original y qué justificante de venta respaldan la atribución a la campaña?"
+      ],
+      "resultFacts": [
+        [
+          "Consulta",
+          "R-17"
+        ],
+        [
+          "Vivienda",
+          "B12"
+        ],
+        [
+          "Venta cerrada",
+          "S-04"
+        ]
+      ]
+    },
+    "owned": {
+      "title": "Obra nueva para agencias",
+      "promise": "De la consulta a la visita.",
+      "subtitle": "Dos fichas para preparar la campaña y la primera llamada, con un ejemplo de una promoción cerca de Dublín.",
+      "who": "Agencias inmobiliarias que gestionan la venta de viviendas de obra nueva.",
+      "when": "Antes de lanzar la campaña y cuando un comprador solicita una visita.",
+      "artifact": "Una ficha de la promoción y otra para la primera llamada, ambas con un ejemplo completo.",
+      "outcome": "Su equipo puede identificar el anuncio, localizar la vivienda y acordar una visita con la compradora.",
+      "sceneTitle": "¿Qué vivienda vio la compradora?",
+      "scene": "Una compradora quiere visitar un piso de dos dormitorios con terraza cerca de Dublín. Tiene previsto comprar en los próximos tres meses y pide que la llamen por la tarde. Dos pisos tienen la misma distribución. Solo el B2 tiene terraza.",
+      "sceneDecision": "Compruebe de qué campaña procede la consulta. Tenga a mano el plano actualizado del B2 y las horas disponibles para la visita. Al llamar, pregunte cómo le gustaría usar la terraza.",
+      "mapRows": [
+        [
+          "Promoción → anuncio",
+          "La imagen muestra una terraza, pero el plano corresponde a un piso con balcón."
+        ],
+        [
+          "Anuncio → consulta",
+          "El equipo recibe el mensaje sin saber de qué campaña procede."
+        ],
+        [
+          "Consulta → llamada",
+          "Dos agentes piensan llamar. Ambos han pasado por alto el horario solicitado."
+        ],
+        [
+          "Llamada → visita",
+          "En la agenda figura la hora, pero faltan el número del piso y el punto de encuentro."
+        ]
+      ],
+      "decisionTitle": "¿Quién se ocupa de cada paso?",
+      "decisionRows": [
+        [
+          "Antes del lanzamiento",
+          "La agencia confirma las viviendas disponibles, los planos y quién atenderá las consultas. NovaLure crea las imágenes y, si lo desea, la web de la promoción."
+        ],
+        [
+          "Durante la campaña",
+          "NovaLure gestiona las campañas en Google y Meta y envía cada consulta directamente al agente con la campaña de origen y los datos facilitados por el comprador."
+        ],
+        [
+          "Del primer contacto a la venta",
+          "El agente averigua qué busca el comprador y cuándo quiere comprar, resuelve sus dudas, organiza las visitas y se encarga de la negociación y la venta."
+        ]
+      ],
+      "buyerFields": [
+        "Campaña de origen",
+        "Vivienda de interés",
+        "Contacto preferido",
+        "Plazo de compra",
+        "Pregunta para el agente",
+        "Respuesta del agente",
+        "Cita acordada"
+      ],
+      "buyerSample": [
+        "Anuncio del B2 en Meta, promoción A",
+        "Piso de dos dormitorios con terraza",
+        "Llamada por la tarde",
+        "En los próximos tres meses",
+        "¿Cabe una mesa para cuatro en la terraza?",
+        "El agente llamó y envió el plano con las medidas el 15 de octubre.",
+        "Visita al B2 el 17 de octubre a las tres de la tarde. Entrada principal."
+      ],
+      "exerciseTitle": "Revise cinco consultas",
+      "exercise": "Elija cinco consultas anónimas de una misma promoción. Compare la campaña, la vivienda y las preferencias de contacto con las notas de cada llamada. Anote en una línea por caso qué se comprometió a hacer el agente y para cuándo.",
+      "scoreQuestions": [
+        "¿Se sabe qué campaña originó la consulta?",
+        "¿Coincide el plano actual con la vivienda anunciada?",
+        "¿Respetó el agente el canal y el horario de contacto indicados?",
+        "¿Averiguó el agente cuándo quiere comprar el interesado?",
+        "¿Saben ambas partes quién hará qué y para cuándo?"
+      ],
+      "weekSteps": [
+        [
+          "Día 1",
+          "Elija cinco consultas anónimas y busque los anuncios correspondientes."
+        ],
+        [
+          "Día 2",
+          "Compare las viviendas anunciadas con las preferencias de los compradores."
+        ],
+        [
+          "Días 3–4",
+          "Detecte qué dato suele faltar. Pregunte al comprador qué quiere comprobar durante la visita."
+        ],
+        [
+          "Días 5–7",
+          "Revise las notas de las llamadas. ¿Ayudó la nueva pregunta a preparar mejor la visita?"
+        ]
+      ],
+      "weekResult": "Su equipo ha documentado cinco casos y ha probado una pregunta para la próxima llamada.",
+      "exampleTitle": "¿Cabe una mesa para cuatro?",
+      "example": "El agente llama el 15 de octubre por la tarde. La compradora quiere que cuatro personas puedan comer en la terraza. El agente le envía el plano con las medidas. Acuerdan verse en la entrada principal el 17 de octubre a las tres de la tarde. Ella llevará las medidas de la mesa para comprobar juntos cuánto sitio queda para las sillas.",
+      "takeaways": [
+        "¿Qué anuncio y qué plano conviene tener a mano al llamar?",
+        "¿Qué quiere comprobar la compradora durante la visita?",
+        "¿Quién confirma la hora y el punto de encuentro y lleva la documentación?"
+      ],
+      "projectFields": [
+        "Promoción y ubicación",
+        "Vivienda anunciada",
+        "Material aprobado",
+        "Campañas",
+        "¿Quién recibe las consultas?",
+        "Prueba antes del lanzamiento"
+      ],
+      "projectSample": [
+        "Promoción ficticia A cerca de Dublín",
+        "B2, dos dormitorios y terraza",
+        "Plano del B2 e imagen de la terraza",
+        "Google y Meta para la promoción A",
+        "Agente responsable de la promoción A",
+        "Comprobar el origen y el piso en una consulta de prueba por campaña."
+      ],
+      "resultFacts": [
+        [
+          "Vivienda",
+          "B2"
+        ],
+        [
+          "Visita",
+          "17 de octubre"
+        ],
+        [
+          "Punto de cita",
+          "Entrada principal"
+        ]
+      ]
+    },
+    "international": {
+      "title": "Compradores internacionales",
+      "promise": "Planifique la llamada entre dos husos horarios.",
+      "subtitle": "Una ficha para equipos comerciales y agentes en Irlanda que reciben consultas de compradores del extranjero.",
+      "who": "Promotores de obra nueva en Irlanda, sus equipos comerciales internos y los agentes inmobiliarios designados.",
+      "when": "Antes de anunciarse en otro país, confirme quién puede llamar en el idioma solicitado y a qué hora.",
+      "artifact": "Una ficha con un ejemplo de consulta desde Berlín sobre una casa de obra nueva cerca de Cork.",
+      "outcome": "Sabrá quién hará la llamada, a qué hora y qué falta por confirmar antes de que viaje la compradora.",
+      "sceneTitle": "¿Las seis en Berlín o en Cork?",
+      "scene": "Una compradora de Berlín hace clic en un anuncio de Google de una promoción ficticia cerca de Cork. Pide una llamada en alemán el 14 de enero entre las seis y las siete de la tarde. Quiere visitar la casa A2 el 22 de enero. El formulario no indica el huso horario.",
+      "sceneDecision": "Pida la ciudad y la hora local. La agente designada comprueba quién puede llamar en alemán. Consulte con NovaLure qué mercados e idiomas podemos atender en cada proyecto.",
+      "mapRows": [
+        [
+          "Anuncio → web",
+          "El anuncio muestra la casa A2, pero el formulario no permite seleccionarla."
+        ],
+        [
+          "Web → equipo comercial",
+          "Su equipo recibe la consulta sin saber de qué campaña procede."
+        ],
+        [
+          "Equipo comercial → llamada",
+          "La compradora pide hablar en alemán y falta confirmar quién puede atenderla."
+        ],
+        [
+          "Llamada → visita",
+          "La compradora tiene fechas de viaje, pero su equipo aún debe confirmar el acceso a la casa A2."
+        ]
+      ],
+      "decisionTitle": "Antes de lanzar la campaña",
+      "decisionRows": [
+        [
+          "Marketing y envío de consultas",
+          "NovaLure crea las imágenes y, si lo desea, la web. Gestionamos los anuncios en Google y Meta y enviamos cada consulta con su origen directamente a su equipo comercial o al agente designado."
+        ],
+        [
+          "Idioma y horario",
+          "Pregunte en qué idioma y a qué hora local prefiere hablar el comprador. Compruebe la hora en ambas ciudades para esa fecha y quién puede llamar."
+        ],
+        [
+          "De la primera llamada a la venta",
+          "Su equipo contacta con el comprador, organiza las visitas, negocia y cierra la venta. Deriva las dudas jurídicas, fiscales y financieras a especialistas."
+        ]
+      ],
+      "fields": [
+        "Ciudad del comprador y ubicación del proyecto",
+        "Campaña y vivienda de interés",
+        "Idioma solicitado y disponibilidad",
+        "Canal de contacto preferido",
+        "Fecha y hora local del comprador",
+        "Misma llamada en Irlanda",
+        "Visita solicitada y acceso",
+        "Documentación y dudas pendientes",
+        "Responsable comercial o agente",
+        "Próximo paso y fecha"
+      ],
+      "sampleValues": [
+        "Berlín, Alemania → obra nueva cerca de Cork, Irlanda",
+        "Anuncio de Google del lanzamiento de enero · casa A2",
+        "La agente confirma que puede llamar en alemán.",
+        "Teléfono para hablar y correo electrónico para el plano",
+        "14 de enero · de 18 a 19 h en Berlín",
+        "14 de enero · de 17 a 18 h en Cork",
+        "Visita solicitada para el 22 de enero. Acceso a A2 por confirmar.",
+        "Plano de A2. ¿Se puede visitar la propia vivienda?",
+        "Anna, agente designada por el promotor",
+        "14 de enero · llamar a la compradora y consultar el acceso con el promotor"
+      ],
+      "exerciseTitle": "Revise cinco consultas del extranjero",
+      "exercise": "Elija cinco consultas recientes anonimizadas. Pida a un compañero que identifique la vivienda, el origen, la persona responsable, el idioma y la hora en ambas ciudades. Anote un dato que falte en cada caso o marque la ficha como completa. ¿Qué dato falta con más frecuencia?",
+      "scoreQuestions": [
+        "¿Puede su equipo identificar la vivienda y la campaña?",
+        "¿Puede alguien de su equipo llamar en el idioma solicitado?",
+        "¿Coinciden las horas locales para la misma llamada?",
+        "¿Quedan claros el canal y el siguiente paso?",
+        "¿Sabe el comprador si la visita está confirmada?"
+      ],
+      "weekSteps": [
+        [
+          "Día 1",
+          "Su equipo elige cinco consultas anonimizadas de un mismo mercado extranjero."
+        ],
+        [
+          "Día 2",
+          "El equipo comprueba el origen, la vivienda, el idioma y ambas horas locales en cada caso."
+        ],
+        [
+          "Días 3–4",
+          "Reformule una pregunta para obtener el dato que más suele faltar. Por ejemplo, pida la ciudad junto con la hora."
+        ],
+        [
+          "Días 5–7",
+          "Pruebe la nueva pregunta con una consulta ficticia. Revise qué recibe su equipo y compare las dos horas locales."
+        ]
+      ],
+      "weekResult": "Ha revisado cinco casos, mejorado una pregunta y preparado una consulta de prueba para su equipo.",
+      "exampleTitle": "Una llamada, dos horas locales",
+      "example": "El formulario ahora pide la ciudad. La compradora elige Berlín y pide una llamada el 14 de enero entre las 18 y las 19 h. Anna llama en alemán a las 17 h de Cork, cuando son las 18 h en Berlín. Envía el plano y comprueba con el promotor el acceso a la casa A2 antes de confirmar la visita del 22 de enero.",
+      "takeaways": [
+        "¿Sabe su equipo qué campaña y qué vivienda dieron lugar a la consulta?",
+        "¿Quién puede llamar en el idioma solicitado y qué hora será en cada ciudad?",
+        "¿Ha confirmado su equipo o su agente el acceso a la vivienda antes de que el comprador reserve el viaje?"
+      ],
+      "resultFacts": [
+        [
+          "Hora de Cork",
+          "17 h"
+        ],
+        [
+          "Hora de Berlín",
+          "18 h"
+        ],
+        [
+          "Visita",
+          "22 de enero"
+        ]
+      ]
+    }
   }
 }

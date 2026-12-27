@@ -42,11 +42,11 @@ export const playbookSelectionCopy: Record<Locale, SelectionCopy> = {
     roles: {
       developer: {
         title: "Bauträger / Projektvertrieb",
-        description: "Sie erhalten das Playbook „Projekt-Nachfrage“."
+        description: "Sie erhalten das Playbook „Vermarktungsstart“."
       },
       agent: {
         title: "Makler / Agentur",
-        description: "Sie erhalten das Playbook „Eigene Nachfrage“."
+        description: "Sie erhalten das Playbook „Neubau für Makler“."
       }
     },
     international: {
@@ -87,11 +87,11 @@ export const playbookSelectionCopy: Record<Locale, SelectionCopy> = {
     roles: {
       developer: {
         title: "Property developer / project sales",
-        description: "You will receive the Project Demand Playbook."
+        description: "You will receive the New Homes Launch Playbook."
       },
       agent: {
         title: "Estate agency / brokerage team",
-        description: "You will receive the Owned Demand Playbook."
+        description: "You will receive the New Homes for Agents Playbook."
       }
     },
     international: {
@@ -132,11 +132,11 @@ export const playbookSelectionCopy: Record<Locale, SelectionCopy> = {
     roles: {
       developer: {
         title: "Promotor inmobiliario / equipo de venta de obra nueva",
-        description: "Recibirá el Playbook sobre demanda de promociones."
+        description: "Recibirá el Playbook sobre el lanzamiento de obra nueva."
       },
       agent: {
         title: "Agencia inmobiliaria / equipo comercial",
-        description: "Recibirá el Playbook sobre demanda propia."
+        description: "Recibirá el Playbook de obra nueva para agencias."
       }
     },
     international: {

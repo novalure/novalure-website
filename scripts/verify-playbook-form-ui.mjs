@@ -11,9 +11,9 @@ const out = path.resolve("playbook-ui-report");
 await fs.mkdir(out, { recursive: true });
 const results = [];
 const locales = {
-  de: { route: "/de/playbooks", heading: "Drei Playbooks.", file: "novalure-owned-demand-de.pdf" },
-  en: { route: "/en/playbooks", heading: "Three playbooks.", file: "novalure-owned-demand-en.pdf" },
-  es: { route: "/es/playbooks", heading: "Tres playbooks.", file: "novalure-owned-demand-es.pdf" }
+  de: { route: "/de/playbooks", heading: "Playbooks für Bauträger und Makler", file: "novalure-owned-demand-de.pdf" },
+  en: { route: "/en/playbooks", heading: "Playbooks for developers and estate agents", file: "novalure-owned-demand-en.pdf" },
+  es: { route: "/es/playbooks", heading: "Playbooks para promotores y agencias", file: "novalure-owned-demand-es.pdf" }
 };
 
 async function setup(browser, width) {

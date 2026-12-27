@@ -2,95 +2,168 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { NovalureWordmark } from "@/components/NovalureWordmark";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ClipboardList, ImageIcon, MailCheck, Megaphone } from "lucide-react";
 import type { PageContent } from "@/content/pages";
+import type { Locale } from "@/lib/i18n";
+import { handoverExamples } from "./BuyerHandoverExample";
+import DeveloperPage from "./DeveloperPage";
+import { MarketingLayout } from "./MarketingSections";
+import { homeCopy } from "./DraftHomeCopy";
+import ProjectQuestions from "./ProjectQuestions";
 import { siteHome, sitePath, sitePlaybookPath, siteProjectConversationPath } from "./SiteRoutes";
-import chrome from "./DraftLegal.module.css";
+import shared from "./DraftHome.module.css";
+import project from "./DeveloperPage.module.css";
 import styles from "./DraftEditorialPage.module.css";
-import StaffLoginLink from "./StaffLoginLink";
-import ManagedServiceBrief from "./ManagedServiceBrief";
-import BuyerHandoverExample from "./BuyerHandoverExample";
 
-const ui = {
-  de: { back: "Zur Startseite", contents: "Inhalte", next: "Nächster Schritt", check: "Projektgespräch anfragen", guide: "Passendes Playbook ansehen", questions: "Häufige Fragen", legal: "Rechtliches", contact: "Kontakt", imprint: "Impressum", privacy: "Datenschutz", cookies: "Cookies", example: "Illustratives Beispiel – keine echten Kundendaten." },
-  en: { back: "Back to homepage", contents: "Explore", next: "Next step", check: "Request a project consultation", guide: "Explore the relevant playbook", questions: "Common questions", legal: "Legal", contact: "Contact", imprint: "Imprint", privacy: "Privacy", cookies: "Cookies", example: "Illustrative example – no real customer data." },
-  es: { back: "Volver al inicio", contents: "Explorar", next: "Siguiente paso", check: "Solicitar una reunión", guide: "Ver el playbook correspondiente", questions: "Preguntas frecuentes", legal: "Información legal", contact: "Contacto", imprint: "Aviso legal", privacy: "Privacidad", cookies: "Cookies", example: "Ejemplo ilustrativo – sin datos reales de clientes." }
-} as const;
+const labels = {
+  en: {
+    sampleBody: "You already know which home the buyer wants to see and when to call. You can use that first conversation to arrange a viewing.",
+    team: "Support for your next launch.", steps: "How an enquiry reaches you.",
+    guide: "Get the agent playbook", faq: "Frequently asked questions", questions: "Working with NovaLure.",
+    example: "Sample buyer enquiry", source: "Facebook campaign", next: "A call about a viewing",
+    contact: "Tell us about your next development.", about: "Share the location, the homes coming to market and your preferred launch date."
+  },
+  de: {
+    sampleBody: "Sie wissen schon vor dem Rückruf, welche Wohnung der Käufer sehen möchte und wann er erreichbar ist. So können Sie direkt einen Besichtigungstermin besprechen.",
+    team: "So unterstützen wir Ihr Maklerteam.", steps: "So kommt die Anfrage zu Ihnen.",
+    guide: "Leitfaden für Makler anfordern", faq: "Häufige Fragen", questions: "Zusammenarbeit mit NovaLure.",
+    example: "Beispiel einer Kaufanfrage", source: "Facebook-Kampagne", next: "Rückruf zur Besichtigung",
+    contact: "Was planen Sie als Nächstes?", about: "Nennen Sie uns den Standort, die geplanten Wohneinheiten und Ihren gewünschten Vermarktungsstart."
+  },
+  es: {
+    sampleBody: "Ya sabe qué vivienda quiere ver el comprador y cuándo puede llamarle. En esa primera conversación puede proponerle una fecha para la visita.",
+    team: "Apoyo para su próximo lanzamiento.", steps: "Cómo llega la consulta a su equipo.",
+    guide: "Solicitar la guía para agencias", faq: "Preguntas frecuentes", questions: "Trabajar con NovaLure.",
+    example: "Ejemplo de consulta", source: "Campaña de Facebook", next: "Llamada para concertar una visita",
+    contact: "Háblenos de su próxima promoción.", about: "Indique la ubicación, las viviendas disponibles y la fecha prevista de lanzamiento."
+  }
+};
 
-const covers = {
-  developer: "project-demand",
-  agent: "owned-demand"
-} as const;
+const serviceIcons = [ImageIcon, Megaphone, ClipboardList];
+
+function EnquiryCard({ locale }: { locale: Locale }) {
+  const example = handoverExamples[locale];
+  const t = labels[locale];
+  return (
+    <figure className={styles.sample} aria-labelledby="sample-title">
+      <div className={styles.sampleHead}>
+        <Image src="/images/project-material-poster.jpg" alt="" width={100} height={80} />
+        <div><p>{t.source}</p><h2 id="sample-title">{t.example}</h2></div>
+      </div>
+      <dl>
+        {example.facts.map(([field, value]) => (
+          <div key={field}><dt>{field}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+      <figcaption>{example.note}</figcaption>
+    </figure>
+  );
+}
+
+function Confirmation({ content, preview }: { content: PageContent; preview: boolean }) {
+  const { locale } = content;
+  const guide = content.key === "playbookThanks";
+  const home = siteHome(locale, preview);
+  const books = sitePlaybookPath(locale, preview);
+  const Icon = guide ? MailCheck : Check;
+  return (
+    <section className={styles.thanks} aria-labelledby="confirmation-title">
+      <div className={styles.wrap}>
+        <span className={styles.confirmIcon}><Icon size={34} aria-hidden="true" /></span>
+        <p className={shared.kicker}>{content.eyebrow}</p>
+        <h1 id="confirmation-title">{content.title}</h1>
+        <p className={styles.lead}>{content.description}</p>
+        <div className={shared.heroActions}>
+          <Link className={shared.heroCta} href={guide ? books : home}>{content.primaryCta.label}<ArrowRight size={20} aria-hidden="true" /></Link>
+          <Link className={shared.exampleLink} href={guide ? home : books}>{content.secondaryCta.label}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AgentMarketing({ content, preview }: { content: PageContent; preview: boolean }) {
+  const { locale } = content;
+  const example = content.key === "handover";
+  const t = labels[locale];
+  const home = homeCopy[locale];
+  const contactHref = siteProjectConversationPath(locale, preview);
+  const moreHref = sitePath(locale, example ? "agents" : "handover", preview);
+  return (
+    <>
+      <section className={example ? styles.handover : styles.agents} aria-labelledby="agent-title">
+        {!example && <Image src="/images/agent-viewing.webp" className={styles.agentImage} alt="" fill sizes="100vw" preload />}
+        <div className={styles.wrap}>
+          <div className={styles.pitch}>
+            <p className={shared.kicker}>{content.eyebrow}</p>
+            <h1 id="agent-title">{content.title}</h1>
+            <p className={styles.lead}>{content.description}</p>
+            <div className={shared.heroActions}>
+              <Link className={shared.heroCta} href={contactHref}>{content.primaryCta.label}<ArrowRight size={20} aria-hidden="true" /></Link>
+              <a className={shared.exampleLink} href="#inhalt">{home.process}<ArrowDown size={17} aria-hidden="true" /></a>
+            </div>
+          </div>
+          {example && <EnquiryCard locale={locale} />}
+        </div>
+      </section>
+      <section className={shared.partnership} id="inhalt" aria-labelledby="service-title">
+        <div className={shared.partnershipInner}>
+          <div>
+            <p className={shared.kicker}>{home.process}</p>
+            <h2 id="service-title">{example ? t.steps : t.team}</h2>
+            {example && <Link href={moreHref} className={styles.secondary}>{content.secondaryCta.label}<ArrowUpRight size={18} aria-hidden="true" /></Link>}
+          </div>
+          <ol className={shared.terms}>
+            {content.sections?.map((step, index) => {
+              const Icon = serviceIcons[index];
+              return (
+                <li key={step.title}>
+                  {example
+                    ? <span className={styles.index} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    : <Icon size={28} strokeWidth={1.7} aria-hidden="true" />}
+                  <div><h3>{step.title}</h3><p>{step.body}</p></div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+      {!example && (
+        <section className={styles.strip} aria-labelledby="sample-action-title">
+          <div className={styles.wrap}>
+            <EnquiryCard locale={locale} />
+            <div>
+              <p className={shared.kicker}>{t.next}</p>
+              <h2 id="sample-action-title">{home.systemTitle} {home.systemAccent}</h2>
+              <p className={styles.stripBody}>{t.sampleBody}</p>
+              <Link className={styles.secondary} href={moreHref}>{content.secondaryCta.label}<ArrowRight size={18} aria-hidden="true" /></Link>
+            </div>
+          </div>
+        </section>
+      )}
+      <ProjectQuestions items={content.faq} label={t.faq} title={t.questions} />
+      <section className={project.contact} aria-labelledby="team-contact">
+        <div className={project.wrap}>
+          <p className={shared.kicker}>{home.contact}</p>
+          <h2 id="team-contact">{t.contact}</h2>
+          <p className={project.brief}>{t.about}</p>
+          <div className={shared.heroActions}>
+            <Link href={contactHref} className={shared.heroCta}>{content.primaryCta.label}<ArrowRight size={20} aria-hidden="true" /></Link>
+            <Link href={`${sitePlaybookPath(locale, preview, "agent")}#anfrage`} className={shared.exampleLink}>{t.guide}<ArrowUpRight size={17} aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
 
 export default function DraftEditorialPage({ content, preview = true }: { content: PageContent; preview?: boolean }) {
-  const locale = content.locale;
-  const t = ui[locale];
-  const [scrolled, setScrolled] = useState(false);
-  const homeHref = siteHome(locale, preview);
-  const contactHref = siteProjectConversationPath(locale, preview, content.key === "developers" ? "developer" : undefined);
-  const edition = content.key === "agents" ? "agent" : "developer";
-  const guideHref = `${sitePlaybookPath(locale, preview, edition)}#anfrage`;
-  const isDeveloper = content.key === "developers";
-  const isAudience = isDeveloper || content.key === "agents";
-  const isInquiryThanks = content.key === "auditThanks";
-  const developerIntro = {
-    de: "So wird aus Interesse ein Besichtigungswunsch",
-    en: "How interest turns into viewing requests",
-    es: "Del interés a la solicitud de visita"
-  }[locale];
-  const developerProcess = {
-    de: { bullets: ["Wir machen Ihr Projekt sichtbar: mit Projektseite, Visualisierung, Exposé und Kampagnen.", "Wir klären Interesse, Budget und Zeitrahmen und betreuen Interessenten bis zum Besichtigungswunsch.", "Ihr Team erhält die vorbereitete Übergabe und übernimmt die Besichtigung vor Ort."], image: "Beispielvisualisierung eines Neubauprojekts" },
-    en: { bullets: ["We make your development visible with a project website, visualisations, a sales brochure and campaigns.", "We establish interest, budget and timing, and follow up until a buyer requests a viewing.", "Your team receives the buyer’s details and next step, and handles the viewing."], image: "Sample visualisation of a new development" },
-    es: { bullets: ["Damos visibilidad a su promoción con una web, visualizaciones, un dossier comercial y campañas.", "Aclaramos el interés, el presupuesto y los plazos, y atendemos al comprador hasta que solicita una visita.", "Su equipo recibe la información y el siguiente paso, y se encarga de la visita."], image: "Ejemplo de visualización de una promoción de obra nueva" }
-  }[locale];
-  const inquiryReceived = {
-    de: ["Ihre Anfrage ist eingegangen.", "Wir melden uns per E-Mail mit dem nächsten Schritt. Ein Termin ist noch nicht gebucht."],
-    en: ["We received your enquiry.", "We’ll email you about the next step. No appointment has been booked yet."],
-    es: ["Hemos recibido su consulta.", "Le escribiremos por correo electrónico para indicarle el siguiente paso. Aún no se ha reservado ninguna cita."]
-  }[locale];
-  const isSystem = content.key === "handover";
-  const isThankYou = content.key === "playbookThanks" || content.key === "auditThanks";
-
-  useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 30);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  return <main className={chrome.page}>
-    <header className={chrome.header}><nav className={`${chrome.nav} ${scrolled ? chrome.navScrolled : ""}`} aria-label={t.contents}>
-      <Link className={chrome.brand} href={homeHref}><NovalureWordmark /></Link>
-      <div className={chrome.headerLinks}><Link href={homeHref}>{t.back}</Link>{!isInquiryThanks && <a href="#inhalt">{t.contents}</a>}</div>
-      <div className={chrome.localeSwitch} aria-label="Language">{(["de", "en", "es"] as const).map((lang) => <Link key={lang} href={sitePath(lang, content.key, preview)} hrefLang={lang} aria-current={lang === locale ? "page" : undefined}>{lang.toUpperCase()}</Link>)}</div>
-    </nav></header>
-
-    <section className={styles.hero} aria-labelledby="editorial-title"><div className={styles.heroGlow} aria-hidden="true" /><div className={styles.wrap}>
-      <span className={styles.eyebrow}>{content.eyebrow}</span>
-      <h1 id="editorial-title">{isInquiryThanks ? inquiryReceived[0] : content.title}</h1><p className={styles.lead}>{isInquiryThanks ? inquiryReceived[1] : content.description}</p>
-      <div className={styles.heroActions}>{isInquiryThanks ? <Link className={styles.lightButton} href={homeHref}>{t.back}<ArrowLeft size={17} /></Link> : isDeveloper ? <><Link className={styles.lightButton} href={contactHref}>{t.check}<ArrowRight size={17} /></Link><a className={styles.textLight} href="#inhalt">{t.contents}<ArrowDown size={16} /></a></> : <><a className={styles.lightButton} href="#inhalt">{t.contents}<ArrowDown size={17} /></a><Link className={styles.textLight} href={contactHref}>{t.check}<ArrowUpRight size={16} /></Link></>}</div>
-      <div className={styles.heroBottom}><span>NovaLure CLG</span><span>{locale.toUpperCase()} / 2026</span></div>
-    </div></section>
-
-    {isDeveloper && <BuyerHandoverExample locale={locale} />}
-
-    {!isInquiryThanks && <><section className={styles.body} id="inhalt"><div className={styles.wrap}>
-      {isAudience && <div className={styles.introGrid}><div className={isDeveloper ? styles.projectSampleWrap : styles.cover}>{isDeveloper ? <figure className={styles.projectSample}><Image src="/images/ai-render-15594499.jpg" alt={developerProcess.image} width={600} height={360} /><figcaption>{developerProcess.image}</figcaption></figure> : <Image src={`/playbooks/covers/novalure-${covers[edition]}-${locale}.png`} alt="" width={300} height={424} />}</div><div><span className={styles.sectionLabel}>01 / {content.eyebrow}</span><h2>{isDeveloper ? developerIntro : content.title}</h2><ul className={styles.bullets}>{(isDeveloper ? developerProcess.bullets : content.heroBullets).map((bullet, index) => <li key={bullet}>{isDeveloper ? <span className={styles.processNumber} aria-hidden="true">0{index + 1}</span> : <Check size={18} />}{bullet}</li>)}</ul><Link className={isDeveloper ? styles.guideLink : styles.blueButton} href={guideHref}>{t.guide}<ArrowUpRight size={18} /></Link></div></div>}
-      {isSystem && <div className={styles.systemExample}><span className={styles.sectionLabel}>01 / {content.eyebrow}</span><div className={styles.systemGrid}>{content.heroBullets.map((bullet, index) => <div key={bullet}><span>0{index + 1}</span><strong>{bullet}</strong></div>)}</div><p>{t.example}</p></div>}
-      {isThankYou && <div className={styles.thanks}><span className={styles.sectionLabel}>01 / {content.eyebrow}</span><ul className={styles.bullets}>{content.heroBullets.map((bullet) => <li key={bullet}><Check size={18} />{bullet}</li>)}</ul></div>}
-      {content.sections && <div className={styles.sections}>{content.sections.map((section, index) => <article className={styles.section} key={section.title}><span className={styles.sectionLabel}>{String(index + 2).padStart(2, "0")}</span><div><h2>{section.title}</h2><p>{section.body}</p>{section.items && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}</div></article>)}</div>}
-      {content.faq && <div className={styles.faq}><span className={styles.sectionLabel}>{t.questions}</span><h2>{t.questions}</h2><div>{content.faq.slice(0, 5).map((item) => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></div>}
-    </div></section>
-
-    <section className={styles.finalCta}><div className={styles.wrap}><span className={styles.eyebrow}>{t.next}</span><h2>{isSystem ? content.description : content.title}</h2><div><Link className={styles.lightButton} href={content.key === "auditThanks" ? homeHref : content.key === "playbookThanks" ? sitePlaybookPath(locale, preview) : contactHref}>{content.key === "auditThanks" ? t.back : content.key === "playbookThanks" ? t.guide : t.check}<ArrowRight size={18} /></Link>{(isAudience || isThankYou) && <Link className={styles.textLight} href={isAudience ? guideHref : contactHref}>{isAudience ? t.guide : t.check}<ArrowUpRight size={16} /></Link>}</div></div></section>
-
-    {(isAudience || isSystem) && <ManagedServiceBrief locale={locale} />}</>}
-    <footer className={chrome.footer}><div className={chrome.footerInner}><div className={chrome.footerTop}>
-      <div><Link className={chrome.footerBrand} href={homeHref}><NovalureWordmark /></Link><p>NovaLure CLG · Dublin 2, Ireland</p></div>
-      <nav aria-label={t.legal}><p>{t.legal}</p><Link href={sitePath(locale, "imprint", preview)}>{t.imprint}</Link><Link href={sitePath(locale, "privacy", preview)}>{t.privacy}</Link><Link href={sitePath(locale, "cookies", preview)}>{t.cookies}</Link></nav>
-      <div className={chrome.footerContact}><p>{t.contact}</p><a href="mailto:hello@novalure.eu">hello@novalure.eu</a><Link href={homeHref}><ArrowLeft size={14} />{t.back}</Link></div>
-    </div><Link className={chrome.footerWordmark} href={homeHref}><NovalureWordmark /></Link><div className={chrome.footerBottom}><span>© 2026 NovaLure CLG</span><div><StaffLoginLink locale={locale} />{(["de", "en", "es"] as const).map((lang) => <Link key={lang} href={sitePath(lang, content.key, preview)} hrefLang={lang}>{lang.toUpperCase()}</Link>)}</div></div></div></footer>
-  </main>;
+  if (content.key === "developers") return <DeveloperPage content={content} preview={preview} />;
+  return (
+    <MarketingLayout locale={content.locale} preview={preview} pageKey={content.key}>
+      {content.key === "playbookThanks" || content.key === "auditThanks"
+        ? <Confirmation content={content} preview={preview} />
+        : <AgentMarketing content={content} preview={preview} />}
+    </MarketingLayout>
+  );
 }

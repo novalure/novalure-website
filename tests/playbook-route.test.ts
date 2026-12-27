@@ -221,8 +221,8 @@ describe("playbook submission route", () => {
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true, locale: "es", playbooks: ["es-developer"] });
     const recipient = mocks.send.mock.calls[0][0] as { subject: string; html: string; text: string };
-    expect(recipient.subject).toBe("Su Playbook sobre demanda de promociones");
-    expect(recipient.html).toContain("Abrir Demanda de promociones");
+    expect(recipient.subject).toBe("Su guía de lanzamiento de obra nueva");
+    expect(recipient.html).toContain("Abrir Lanzamiento de obra nueva");
     expect(recipient.html).toContain("/playbooks/novalure-project-demand-es.pdf");
     expect(recipient.html).toContain("/es/privacidad");
     expect(recipient.text).toContain("Hola, Ada Lovelace:");

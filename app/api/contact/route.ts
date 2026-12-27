@@ -6,7 +6,7 @@ type Locale = "en" | "de" | "es";
 const serviceLabels = {
   project_presentation: { de: "Projektauftritt und Visualisierung", en: "Project presence and visualisation", es: "Presentación y visualización del proyecto" },
   campaigns: { de: "Nachfrage und Kampagnen", en: "Demand and campaigns", es: "Demanda y campañas" },
-  qualification_handover: { de: "Qualifizierung und Vertriebsübergabe", en: "Qualification and sales handover", es: "Cualificación y traspaso comercial" },
+  qualification_handover: { de: "Kaufanfragen an Ihr Vertriebsteam oder Ihren Makler weiterleiten", en: "Send buyer enquiries to your sales team or estate agent", es: "Enviar consultas a su equipo comercial o a su agente inmobiliario" },
   full_journey: { de: "Den gesamten Projektweg prüfen", en: "Review the whole project journey", es: "Revisar todo el recorrido del proyecto" },
   other: { de: "Sonstiges", en: "Other", es: "Otro" },
   unsure: { de: "Noch nicht sicher", en: "Not sure yet", es: "Aún no lo sé" }
@@ -33,9 +33,9 @@ const autoReplyCopy = {
 
 thank you for the Project Check request.
 
-We will review your details first. The Project Check is a diagnosis and qualification step, not a free consulting report and not a lead guarantee.
+We’ll review your project details first. The Project Check does not include a free consulting report or guarantee buyer enquiries.
 
-Please prepare your current project or market area, lead sources, lead-management process, current landing pages or campaigns, biggest sales bottleneck, budget readiness and decision status.`,
+Please have details of your project, current campaigns and budget plans to hand. Let us know where buyer enquiries come from and whether your sales team or estate agent handles them.`,
     directBody: (name: string) => `Hi ${name},
 
 thank you for your enquiry.
@@ -51,9 +51,9 @@ We have received your message and will review it directly.`
 
 vielen Dank für Ihre Projekt-Check-Anfrage.
 
-Wir prüfen Ihre Angaben zuerst. Der Projekt-Check ist eine Diagnose und Qualifizierung, kein kostenloses Gutachten und keine Lead-Garantie.
+Wir prüfen zunächst Ihre Projektangaben. Der Projekt-Check umfasst kein kostenloses Gutachten und garantiert keine Kaufanfragen.
 
-Bitte bereiten Sie Ihr aktuelles Projekt oder Marktgebiet, Leadquellen, Leadmanagement-Prozess, aktuelle Landingpages oder Kampagnen, größten Vertriebsengpass, Budgetfähigkeit und Entscheiderstatus vor.`,
+Bitte halten Sie Angaben zu Ihrem Projekt, zu laufenden Kampagnen und zur Budgetplanung bereit. Teilen Sie uns mit, woher Kaufanfragen kommen und ob Ihr Vertriebsteam oder Ihr Makler sie betreut.`,
     directBody: (name: string) => `Hallo ${name},
 
 vielen Dank für Ihre Anfrage.
@@ -69,9 +69,9 @@ Wir haben Ihre Nachricht erhalten und prüfen sie direkt.`
 
 Gracias por solicitar el análisis del proyecto.
 
-Primero revisaremos la información facilitada. El análisis es un paso de diagnóstico y cualificación, no un informe de consultoría gratuito ni una garantía de oportunidades.
+Primero revisaremos los datos de su promoción. El análisis no incluye un informe de consultoría gratuito ni garantiza consultas de compradores.
 
-Prepare su promoción o mercado actual, las fuentes de oportunidades, el proceso de gestión, las páginas o campañas activas, el principal cuello de botella comercial, la capacidad presupuestaria y el estado de decisión.`,
+Tenga a mano los datos de su promoción, las campañas activas y el presupuesto previsto. Indíquenos de dónde proceden las consultas y si las atiende su equipo comercial o su agente inmobiliario.`,
     directBody: (name: string) => `Hola, ${name}:
 
 Gracias por su consulta.

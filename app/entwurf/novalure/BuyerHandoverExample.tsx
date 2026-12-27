@@ -2,29 +2,29 @@
 import type { Locale } from "@/lib/i18n";
 import styles from "./BuyerHandoverExample.module.css";
 
-const examples = {
+export const handoverExamples = {
   de: {
-    label: "Beispiel einer Übergabe", title: "Was Ihr Vertrieb bekommt.",
-    intro: "Wir betreuen Interessenten bis zum konkreten Besichtigungswunsch. Ihr Team übernimmt die Besichtigung vor Ort.",
-    facts: [["Wunscheinheit", "3-Zimmer-Wohnung mit Terrasse"], ["Budgetrahmen", "Bis 450.000 € laut Interessent"], ["Kaufzeitraum", "In den nächsten drei Monaten"], ["Nächster Schritt", "Besichtigung gewünscht. Ihr Team stimmt den Termin ab."]],
+    label: "Beispiel einer Übergabe", title: "Was Ihr Team erhält.",
+    intro: "Ihr Vertriebsteam oder Ihr Makler erhält die Anfrage direkt, klärt offene Fragen und vereinbart die Besichtigung.",
+    facts: [["Wunschwohnung", "Dreizimmerwohnung mit Terrasse"], ["Kontaktwunsch", "Rückruf am Nachmittag"], ["Kaufzeitraum", "In den nächsten drei Monaten"], ["Nächster Schritt", "Besichtigungswunsch beim Rückruf besprechen."]],
     note: "Fiktives Beispiel, keine echten Kundendaten."
   },
   en: {
-    label: "Example handover", title: "What your sales team receives.",
-    intro: "We look after prospects until they request a viewing. Your team takes it from there and shows them the property.",
-    facts: [["Preferred unit", "Two-bedroom apartment with a terrace"], ["Budget range", "Up to €450,000, stated by the buyer"], ["Purchase timeframe", "Within the next three months"], ["Next step", "Viewing requested. Your team arranges the appointment."]],
+    label: "Example handover", title: "What your team receives.",
+    intro: "We send the buyer’s details straight to your sales team or estate agent so they can answer questions and arrange a viewing.",
+    facts: [["Preferred home", "Two-bedroom apartment with a terrace"], ["Contact preference", "Afternoon phone call"], ["Purchase timeframe", "Within the next three months"], ["Next step", "Call to arrange the requested viewing."]],
     note: "Illustrative example, not real buyer data."
   },
   es: {
-    label: "Ejemplo de entrega", title: "Qué recibe su equipo comercial.",
-    intro: "Atendemos a los interesados hasta que solicitan una visita. Su equipo se encarga de mostrarles la vivienda.",
-    facts: [["Vivienda de interés", "Piso de dos dormitorios con terraza"], ["Presupuesto", "Hasta 450.000 €, según el interesado"], ["Plazo de compra", "En los próximos tres meses"], ["Siguiente paso", "Visita solicitada. Su equipo acuerda la cita."]],
+    label: "Ejemplo de consulta", title: "Qué recibe su equipo.",
+    intro: "Enviamos la consulta a su equipo comercial o a su agente inmobiliario para que resuelva las dudas del comprador y organice la visita.",
+    facts: [["Vivienda de interés", "Piso de dos dormitorios con terraza"], ["Contacto preferido", "Llamada por la tarde"], ["Plazo de compra", "En los próximos tres meses"], ["Siguiente paso", "Llamar para concertar la visita solicitada."]],
     note: "Ejemplo ficticio, sin datos reales de compradores."
   }
 } as const;
 
 export default function BuyerHandoverExample({ locale }: { locale: Locale }) {
-  const copy = examples[locale];
+  const copy = handoverExamples[locale];
   return (
     <section className={styles.section} aria-labelledby="buyer-handover-example">
       <div className={styles.inner}>

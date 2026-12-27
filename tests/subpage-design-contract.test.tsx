@@ -24,7 +24,7 @@ describe("relaunch subpage design contract", () => {
 
   it("renders the editorial playbook page with the three real guides and one request form", () => {
     const html = renderToStaticMarkup(<MarketingPage content={pages.en.playbooks} />);
-    for (const title of ["Project Demand", "Owned Demand", "International Buyers"]) expect(html).toContain(title);
+    for (const title of ["New Homes Launch", "New Homes for Agents", "International Buyers"]) expect(html).toContain(title);
     expect(html.match(/href="\/playbooks\/previews\//g)).toHaveLength(6);
     expect(html).toContain('id="playbook-download"');
     expect(html.match(/type="email"/g)).toHaveLength(1);
