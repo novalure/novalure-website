@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createEvelynChat } from "@/lib/evelyn-chat";
+import { evelynAnswer, localEvelynReply } from "@/lib/evelyn-dialog";
 import { getPath, type Locale } from "@/lib/i18n";
 import styles from "./EvelynChat.module.css";
 
@@ -14,12 +15,12 @@ const copy = {
     launch: "Chat mit Evelyn", role: "KI-Assistentin von NovaLure", close: "Chat schließen",
     intro: "Hallo, ich bin Evelyn. NovaLure vermarktet Neubauprojekte in der ganzen EU. Wie kann ich Ihnen helfen?",
     prompts: [
-      "Wie vermarktet NovaLure mein Neubauprojekt?",
+      "Was bringt mir NovaLure?",
       "Wie erhält mein Makler die Kaufanfragen?",
       "Wann fällt ein Erfolgshonorar an?"
     ],
     placeholder: "Ihre Frage an Evelyn", send: "Frage senden", pending: "Evelyn sucht eine Antwort …",
-    notice: "Jede Frage geht einzeln und ohne Chatverlauf an unser CRM und die KI. Bitte geben Sie keine persönlichen Daten ein.",
+    notice: "Sachfragen gehen einzeln und ohne Chatverlauf an unser CRM und die KI. Bitte geben Sie keine persönlichen Daten ein.",
     contact: "Kontakt", privacy: "Datenschutz", team: "NovaLure direkt fragen",
     failure: "Ich kann gerade nicht antworten. Bitte versuchen Sie es später erneut oder fragen Sie unser Team."
   },
@@ -27,12 +28,12 @@ const copy = {
     launch: "Chat with Evelyn", role: "NovaLure’s AI assistant", close: "Close chat",
     intro: "Hi, I’m Evelyn. NovaLure markets new homes across the EU. How can I help?",
     prompts: [
-      "How would NovaLure market my development?",
+      "How can NovaLure help me?",
       "How does my estate agent receive buyer enquiries?",
       "When is the success fee due?"
     ],
     placeholder: "Ask Evelyn a question", send: "Send question", pending: "Evelyn is looking for an answer…",
-    notice: "We send each question to our CRM and AI without your chat history. Please leave out personal details.",
+    notice: "We send questions about our services to our CRM and AI without your chat history. Please leave out personal details.",
     contact: "Contact", privacy: "Privacy policy", team: "Ask NovaLure directly",
     failure: "I can’t answer right now. Please try again later or ask our team."
   },
@@ -40,19 +41,19 @@ const copy = {
     launch: "Chat con Evelyn", role: "Asistente de IA de NovaLure", close: "Cerrar el chat",
     intro: "Hola, soy Evelyn. NovaLure promociona viviendas de obra nueva en toda la UE. ¿En qué puedo ayudarle?",
     prompts: [
-      "¿Cómo daría a conocer NovaLure mi promoción?",
+      "¿Qué me aporta NovaLure?",
       "¿Cómo recibe mi agencia las consultas de compradores?",
       "¿Cuándo se pagan los honorarios por venta?"
     ],
     placeholder: "Su pregunta para Evelyn", send: "Enviar pregunta", pending: "Evelyn está buscando una respuesta…",
-    notice: "Enviamos cada pregunta a nuestro CRM y a la IA sin el historial del chat. Evite incluir datos personales.",
+    notice: "Enviamos las preguntas sobre nuestros servicios al CRM y a la IA sin el historial del chat. Evite incluir datos personales.",
     contact: "Contacto", privacy: "Privacidad", team: "Consultar a NovaLure",
     failure: "Ahora mismo no puedo responder. Inténtelo más tarde o consulte a nuestro equipo."
   }
 };
 
 type ChatProps = { locale: Locale; siteKey: string };
-type Turn = { question: string; answer: string; offerContact: boolean };
+type Turn = { question: string; answer: string; offerContact: boolean; showPrompts?: boolean };
 
 function Portrait() {
   return (
@@ -152,7 +153,7 @@ function ChatSession({ locale, siteKey }: ChatProps) {
     if (transcript && open && (turns.length || pending)) {
       const latest = transcript.lastElementChild as HTMLElement | null;
       if (latest) {
-        const reply = latest.lastElementChild as HTMLElement | null;
+        const reply = latest.querySelector<HTMLElement>(`.${styles.answer}`);
         transcript.scrollTop = latest.offsetHeight > transcript.clientHeight && reply
           ? reply.offsetTop - 16 : latest.offsetTop - 16;
       }
@@ -163,18 +164,23 @@ function ChatSession({ locale, siteKey }: ChatProps) {
     event.preventDefault();
     const question = draft.trim();
     if (!question || request.current) return;
+    setDraft("");
+    input.current?.focus();
+    const local = localEvelynReply(locale, question);
+    if (local) {
+      setTurns(previous => [...previous, { question, ...local, offerContact: false }]);
+      return;
+    }
     const controller = new AbortController();
     request.current = controller;
     const timeout = window.setTimeout(() => controller.abort(), 45000);
     setPending(question);
-    setDraft("");
-    input.current?.focus();
     try {
       client.current ??= createEvelynChat(locale, siteKey);
       const result = await client.current(question, controller.signal);
       if (request.current !== controller) return;
       setTurns(previous => [...previous, {
-        question, answer: result.answer, offerContact: result.status !== "grounded"
+        question, answer: evelynAnswer(locale, result), offerContact: result.status !== "grounded"
       }]);
       if (result.status === "temporarily_unavailable") setDraft(question);
     } catch {
@@ -200,6 +206,16 @@ function ChatSession({ locale, siteKey }: ChatProps) {
     setOpen(false);
     launcher.current?.focus({ preventScroll: true });
   }
+
+  const prompts = !pending && (
+    <div className={styles.prompts}>
+      {t.prompts.map(question => (
+        <button type="button" key={question} onClick={() => { setDraft(question); input.current?.focus(); }}>
+          {question}<ArrowUpRight size={17} aria-hidden="true" />
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <>
@@ -228,22 +244,15 @@ function ChatSession({ locale, siteKey }: ChatProps) {
           </div>
           <div ref={log} className={styles.log} role="log" aria-live="polite" aria-label={t.launch} tabIndex={0}>
             <p className={styles.answer}>{t.intro}</p>
-            {!turns.length && !pending && (
-              <div className={styles.prompts}>
-                {t.prompts.map(question => (
-                  <button type="button" key={question} onClick={() => { setDraft(question); input.current?.focus(); }}>
-                    {question}<ArrowUpRight size={17} aria-hidden="true" />
-                  </button>
-                ))}
-              </div>
-            )}
-            {turns.map(({ question, answer, offerContact }, index) => (
+            {!turns.length && prompts}
+            {turns.map(({ question, answer, offerContact, showPrompts }, index) => (
               <div className={styles.turn} key={index}>
                 <p className={styles.question}>{question}</p>
                 <div className={styles.answer}>
                   {answer}
                   {offerContact && <Link href={contact} prefetch={false} onClick={() => panel.current?.close()}>{t.team}</Link>}
                 </div>
+                {showPrompts && index === turns.length - 1 && prompts}
               </div>
             ))}
             {pending && (
