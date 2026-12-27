@@ -15,6 +15,33 @@ const copy = {
   es: { contents: "Contenido", company: "Datos de la empresa" }
 };
 
+const chatPrivacy = {
+  de: {
+    title: "Website-Chat mit Evelyn",
+    body: "Erst wenn Sie eine Frage absenden, erhält unser CRM-System die einzelne Frage, die gewählte Sprache und technische Daten zur Sitzung und zum Schutz vor Missbrauch.",
+    items: [
+      "Bei passenden Fragen erstellt ein KI-Modell die Antwort. Über das Vercel AI Gateway erhält es die aktuelle Frage und Auszüge aus veröffentlichten Inhalten von NovaLure. Der bisherige Chatverlauf wird nicht an die KI übermittelt.",
+      "Der Chat sendet kein Kontaktformular ab. Bitte geben Sie keine persönlichen oder vertraulichen Daten ein. Sie können uns auch direkt per E-Mail erreichen."
+    ]
+  },
+  en: {
+    title: "Website chat with Evelyn",
+    body: "The chat connects to our CRM system only when you send a question. It sends that question, your selected language and technical data used to manage the session and prevent misuse.",
+    items: [
+      "For relevant questions, an AI model generates the answer. It receives the current question and excerpts from NovaLure’s published content through Vercel AI Gateway. We do not send earlier chat messages to the model.",
+      "The chat does not submit a contact form. Please leave out personal or confidential information. You can also email us directly."
+    ]
+  },
+  es: {
+    title: "Chat con Evelyn en el sitio web",
+    body: "Solo cuando envía una pregunta, nuestro sistema CRM recibe esa pregunta, el idioma elegido y datos técnicos para gestionar la sesión y prevenir el uso indebido.",
+    items: [
+      "Cuando procede, un modelo de IA genera la respuesta. A través de Vercel AI Gateway recibe la pregunta actual y fragmentos de contenido publicado por NovaLure. No enviamos al modelo los mensajes anteriores del chat.",
+      "El chat no envía ningún formulario de contacto. Evite incluir datos personales o confidenciales. También puede escribirnos directamente por correo electrónico."
+    ]
+  }
+};
+
 function remapLegalHref(href: string, preview: boolean) {
   if (preview && /^\/(de|en|es)\/(rechtliches|legal|aviso-legal|privacidad|cookies|eula|vercel-integration-eula)/.test(href)) {
     return `/entwurf/novalure${href}`;
@@ -26,6 +53,14 @@ export default function DraftLegal({ content, keyName, preview = true }: { conte
   const locale = content.locale;
   const t = copy[locale];
   const [expanded, setExpanded] = useState(false);
+  const sections = (content.sections ?? []).map((section, index) => ({ ...section, id: `abschnitt-${index + 1}` }));
+  if (!preview && keyName === "privacy") {
+    const chat = chatPrivacy[locale];
+    sections.push({
+      ...chat, id: "evelyn", title: `${sections.length + 1}. ${chat.title}`,
+      links: [{ href: "mailto:hello@novalure.eu", label: "hello@novalure.eu" }]
+    });
+  }
 
   return (
     <MarketingLayout locale={locale} preview={preview} pageKey={keyName}>
@@ -48,8 +83,8 @@ export default function DraftLegal({ content, keyName, preview = true }: { conte
               </button>
             </div>
             <nav id="legal-index" className={styles.contentsNav} aria-label={t.contents} data-expanded={expanded}>
-              {content.sections?.map((section, index) => (
-                <a key={index} href={`#abschnitt-${index + 1}`}><span>{String(index + 1).padStart(2, "0")}</span>{section.title.replace(/^\d+\.\s*/, "")}</a>
+              {sections.map((section, index) => (
+                <a key={section.id} href={`#${section.id}`}><span>{String(index + 1).padStart(2, "0")}</span>{section.title.replace(/^\d+\.\s*/, "")}</a>
               ))}
             </nav>
             <div className={styles.companyBox}>
@@ -59,8 +94,8 @@ export default function DraftLegal({ content, keyName, preview = true }: { conte
           </aside>
 
           <div className={styles.sections}>
-            {content.sections?.map((section, index) => (
-              <article className={styles.section} tabIndex={-1} id={`abschnitt-${index + 1}`} key={index}>
+            {sections.map(section => (
+              <article className={styles.section} tabIndex={-1} id={section.id} key={section.id}>
                 <div className={styles.sectionContent}>
                   <h2>{section.title}</h2>
                   <p>{section.body}</p>

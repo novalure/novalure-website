@@ -1,5 +1,7 @@
 import "@/content/spanish-market-positioning";
 import { notFound } from "next/navigation";
+import { EvelynChat } from "@/components/EvelynChat";
+import { evelynSiteKeys } from "@/config/evelyn";
 import { CookieConsent } from "@/components/CookieConsent";
 import { TrackingPlaceholders } from "@/components/TrackingPlaceholders";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
@@ -28,6 +30,7 @@ export default async function LocaleLayout({
       />
       {children}
       <CookieConsent locale={locale} />
+      {process.env.VERCEL_ENV !== "preview" && <EvelynChat locale={locale} siteKey={evelynSiteKeys[locale]} />}
       <TrackingPlaceholders />
     </>
   );

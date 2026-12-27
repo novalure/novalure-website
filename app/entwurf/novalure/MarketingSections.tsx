@@ -61,7 +61,7 @@ export function MarketingLayout({ children, ...props }: MarketingProps & { child
 export function MarketingHeader(props: MarketingProps) {
   const { locale, preview, pageKey = "home" } = props;
   const t = homeCopy[locale];
-  const { home, process, contactHref } = marketingLinks(props);
+  const { home, process: processHref, contactHref } = marketingLinks(props);
   const developers = pageKey === "developers";
   const [menuOpen, setMenuOpen] = useState(false);
   const [headerScrolled, setHeaderScrolled] = useState(false);
@@ -118,7 +118,7 @@ export function MarketingHeader(props: MarketingProps) {
               <Link href={sitePlaybookPath(locale, preview)} aria-current={pageKey === "playbooks" ? "page" : undefined} onClick={closeMenu}>Playbooks</Link>
             </>
           )}
-          <a href={process} onClick={closeMenu}>{t.process}</a>
+          <a href={processHref} onClick={closeMenu}>{t.process}</a>
           <a href={studioHref} target="_blank" rel="noopener" onClick={closeMenu} aria-label={`NovaLure Studio (${t.opensNewTab})`}>
             Studio <ArrowUpRight size={14} aria-hidden="true" />
           </a>
@@ -166,7 +166,7 @@ export function MarketingFooter(props: MarketingProps) {
   const { locale, preview } = props;
   const t = homeCopy[locale];
   const homeHref = siteHome(locale, preview);
-  const { home, contactHref, process, partnership } = marketingLinks(props);
+  const { home, contactHref, process: processHref, partnership } = marketingLinks(props);
   const playbooksHref = sitePlaybookPath(locale, preview);
 
   return (
@@ -182,7 +182,7 @@ export function MarketingFooter(props: MarketingProps) {
             <a href={partnership}>{t.ourApproach}</a>
             <a href={`${home}#leistungen`}>{t.services}</a>
             <a href={studioHref} target="_blank" rel="noopener" aria-label={`NovaLure Studio (${t.opensNewTab})`}>NovaLure Studio <ArrowUpRight size={14} aria-hidden="true" /></a>
-            <a href={process}>{t.process}</a>
+            <a href={processHref}>{t.process}</a>
             <a href={`${home}#system`}>{t.theSystem}</a>
             <Link href={playbooksHref}>Playbooks</Link>
             <a href={`${home}#referenzen`}>{t.references}</a>
