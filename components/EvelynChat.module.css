@@ -84,7 +84,7 @@
 .panel p { margin: 0; }
 .panel button { cursor: pointer; }
 .panel :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-.inner { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+.inner { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(100px, 1fr) auto auto; height: 100%; overflow: auto; }
 
 .head {
   display: flex;
@@ -204,6 +204,20 @@
 }
 .answer a { margin-top: 6px; font-size: 14px; }
 .panel a:hover { color: var(--navy); }
+.panel .playbook {
+  width: 100%;
+  padding: 10px 18px;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  color: #1245b9;
+  background: #f5f8ff;
+  text-decoration: none;
+}
+.playbook svg { flex: none; }
+.playbook span { flex: 1; font-weight: 500; font-size: 12px; line-height: 1.4; color: #334864; }
+.playbook strong { display: block; font-size: 13px; color: #1245b9; text-decoration: underline; text-underline-offset: 2px; margin-bottom: 3px; }
+.panel .playbook:hover { background: #e9f0ff; }
+.panel .playbook:focus-visible { outline-offset: -3px; }
 
 @media (max-width: 600px) {
   .launcher {
@@ -233,10 +247,12 @@
   .head { padding: calc(12px + env(safe-area-inset-top)) 12px 12px 16px; }
   .head .portrait { width: 46px; height: 46px; }
   .log { padding: 16px; }
+  .panel .playbook { gap: 8px; padding: 9px 16px; }
   .form { padding: 12px 16px max(6px, env(safe-area-inset-bottom)); }
 }
 
 @media (max-height: 480px) {
+  .panel .playbook { padding-block: 4px; }
   .head { padding-block: 4px; }
   .head .portrait { width: 40px; height: 40px; }
   .head strong { font-size: 16px; }

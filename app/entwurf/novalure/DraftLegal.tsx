@@ -18,7 +18,7 @@ const copy = {
 const chatPrivacy = {
   de: {
     title: "Website-Chat mit Evelyn",
-    body: "Erst wenn Sie eine Frage absenden, erhält unser CRM-System die einzelne Frage, die gewählte Sprache und technische Daten zur Sitzung und zum Schutz vor Missbrauch.",
+    body: "Einige kurze Nachrichten wie Begrüßungen beantwortet Evelyn im Browser. Bei anderen Nachrichten erhält unser CRM nach dem Absenden die einzelne Nachricht, die gewählte Sprache und technische Daten zur Sitzung und zum Schutz vor Missbrauch.",
     items: [
       "Bei passenden Fragen erstellt ein KI-Modell die Antwort. Über das Vercel AI Gateway erhält es die aktuelle Frage und Auszüge aus veröffentlichten Inhalten von NovaLure. Der bisherige Chatverlauf wird nicht an die KI übermittelt.",
       "Der Chat sendet kein Kontaktformular ab. Bitte geben Sie keine persönlichen oder vertraulichen Daten ein. Sie können uns auch direkt per E-Mail erreichen."
@@ -26,7 +26,7 @@ const chatPrivacy = {
   },
   en: {
     title: "Website chat with Evelyn",
-    body: "The chat connects to our CRM system only when you send a question. It sends that question, your selected language and technical data used to manage the session and prevent misuse.",
+    body: "Evelyn answers some short messages such as greetings in your browser. For other messages, our CRM receives the individual message when you send it, your selected language and technical data used to manage the session and prevent misuse.",
     items: [
       "For relevant questions, an AI model generates the answer. It receives the current question and excerpts from NovaLure’s published content through Vercel AI Gateway. We do not send earlier chat messages to the model.",
       "The chat does not submit a contact form. Please leave out personal or confidential information. You can also email us directly."
@@ -34,7 +34,7 @@ const chatPrivacy = {
   },
   es: {
     title: "Chat con Evelyn en el sitio web",
-    body: "Solo cuando envía una pregunta, nuestro sistema CRM recibe esa pregunta, el idioma elegido y datos técnicos para gestionar la sesión y prevenir el uso indebido.",
+    body: "Evelyn responde a algunos mensajes breves, como los saludos, en el navegador. Cuando envía otros mensajes, el CRM recibe cada mensaje por separado, el idioma elegido y datos técnicos para gestionar la sesión y prevenir el uso indebido.",
     items: [
       "Cuando procede, un modelo de IA genera la respuesta. A través de Vercel AI Gateway recibe la pregunta actual y fragmentos de contenido publicado por NovaLure. No enviamos al modelo los mensajes anteriores del chat.",
       "El chat no envía ningún formulario de contacto. Evite incluir datos personales o confidenciales. También puede escribirnos directamente por correo electrónico."

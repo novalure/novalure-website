@@ -1,8 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { evelynAnswer, localEvelynReply } from "@/lib/evelyn-dialog";
+import { evelynAnswer, localEvelynReply, suggestedEdition } from "@/lib/evelyn-dialog";
 import type { Locale } from "@/lib/i18n";
 
 describe("Evelyn’s local replies", () => {
+  it.each(["Buenas tardes", "Buenas noches", "Ich habe eine Frage"])("recognises %s", phrase => {
+    expect(localEvelynReply("de", phrase)).not.toBeNull();
+  });
+  it.each([
+    ["I'm a developer", "developer"], ["Für mein Maklerteam", "agent"],
+    ["Käufer aus dem Ausland", "international"], ["compradores internacionales", "international"],
+    ["guía para agencias", "agent"], ["promotores", "developer"],
+    ["https://example.invalid/?foo=123", "general"], ["An agent for overseas buyers", "international"]
+  ])("selects just a known edition for %s", (message, edition) => {
+    expect(suggestedEdition(message)).toBe(edition);
+  });
   const examples: [Locale, string, string, string, string, string][] = [
     ["de", "  HALLO, Evelyn! ", "Vielen Dank!", "Auf Wiedersehen.", "Ja, bitte!", "Kaufanfragen"],
     ["en", "Hello, Evelyn!", "Thank you!", "Bye.", "Tell me more", "buyer enquiries"],

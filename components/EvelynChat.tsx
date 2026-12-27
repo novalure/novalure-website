@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowUp, ArrowUpRight, MessageCircle, X } from "lucide-react";
+import { ArrowUp, ArrowUpRight, BookOpen, MessageCircle, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createEvelynChat } from "@/lib/evelyn-chat";
-import { evelynAnswer, localEvelynReply } from "@/lib/evelyn-dialog";
+import { evelynAnswer, localEvelynReply, suggestedEdition } from "@/lib/evelyn-dialog";
 import { getPath, type Locale } from "@/lib/i18n";
 import styles from "./EvelynChat.module.css";
 
@@ -20,7 +20,14 @@ const copy = {
       "Wann fällt ein Erfolgshonorar an?"
     ],
     placeholder: "Ihre Frage an Evelyn", send: "Frage senden", pending: "Evelyn sucht eine Antwort …",
-    notice: "Sachfragen gehen einzeln und ohne Chatverlauf an unser CRM und die KI. Bitte geben Sie keine persönlichen Daten ein.",
+    notice: "Manches beantworte ich direkt im Browser. Sonst geht Ihre Nachricht einzeln ans CRM und ggf. an die KI. Bitte keine persönlichen Daten eingeben.",
+    book: "Kostenloses Playbook anfordern",
+    benefits: {
+      general: "Mit Vorlagen den ersten Rückruf vorbereiten und Kaufanfragen nachverfolgen.",
+      agent: "Zwei Vorlagen helfen Ihrem Maklerteam beim Projektstart und beim ersten Rückruf.",
+      developer: "So finden Sie heraus, welche Anfrage und Kampagne zum Verkauf geführt haben.",
+      international: "Planen Sie Rückruf und Besichtigung, bevor der Käufer anreist."
+    },
     contact: "Kontakt", privacy: "Datenschutz", team: "NovaLure direkt fragen",
     failure: "Ich kann gerade nicht antworten. Bitte versuchen Sie es später erneut oder fragen Sie unser Team."
   },
@@ -33,7 +40,14 @@ const copy = {
       "When is the success fee due?"
     ],
     placeholder: "Ask Evelyn a question", send: "Send question", pending: "Evelyn is looking for an answer…",
-    notice: "We send questions about our services to our CRM and AI without your chat history. Please leave out personal details.",
+    notice: "Some replies are local. Other messages go individually to our CRM and, when needed, to AI. Please leave out personal details.",
+    book: "Get a free playbook",
+    benefits: {
+      general: "Use the worksheets to prepare for buyer calls and track enquiries.",
+      agent: "Two worksheets help your team plan the launch and the first buyer call.",
+      developer: "Trace a sale back to the original enquiry and the campaign that brought it in.",
+      international: "Plan the call and confirm the viewing before the buyer travels."
+    },
     contact: "Contact", privacy: "Privacy policy", team: "Ask NovaLure directly",
     failure: "I can’t answer right now. Please try again later or ask our team."
   },
@@ -46,7 +60,14 @@ const copy = {
       "¿Cuándo se pagan los honorarios por venta?"
     ],
     placeholder: "Su pregunta para Evelyn", send: "Enviar pregunta", pending: "Evelyn está buscando una respuesta…",
-    notice: "Enviamos las preguntas sobre nuestros servicios al CRM y a la IA sin el historial del chat. Evite incluir datos personales.",
+    notice: "Algunas respuestas se generan aquí. Los demás mensajes se envían por separado al CRM y, si hace falta, a la IA. Evite incluir datos personales.",
+    book: "Solicitar un playbook gratis",
+    benefits: {
+      general: "Use las plantillas para preparar la primera llamada y hacer seguimiento de las consultas.",
+      agent: "Dos plantillas para preparar el lanzamiento y la primera llamada al comprador.",
+      developer: "Identifique la consulta y la campaña que dieron lugar a una venta.",
+      international: "Planifique la llamada y confirme la visita antes de que viaje el comprador."
+    },
     contact: "Contacto", privacy: "Privacidad", team: "Consultar a NovaLure",
     failure: "Ahora mismo no puedo responder. Inténtelo más tarde o consulte a nuestro equipo."
   }
@@ -81,6 +102,11 @@ function ChatSession({ locale, siteKey }: ChatProps) {
   const [draft, setDraft] = useState("");
   const [pending, setPending] = useState("");
   const [open, setOpen] = useState(false);
+  const edition = turns.reduce<ReturnType<typeof suggestedEdition>>((last, turn) => {
+    const topic = suggestedEdition(turn.question);
+    return topic === "general" ? last : topic;
+  }, "general");
+  const playbook = getPath(locale, "playbooks") + (edition === "general" ? "" : "?ausgabe=" + edition) + "#anfrage";
 
   useEffect(() => {
     const button = launcher.current!;
@@ -250,7 +276,12 @@ function ChatSession({ locale, siteKey }: ChatProps) {
                 <p className={styles.question}>{question}</p>
                 <div className={styles.answer}>
                   {answer}
-                  {offerContact && <Link href={contact} prefetch={false} onClick={() => panel.current?.close()}>{t.team}</Link>}
+                  {offerContact && (
+                    <>
+                      <a href="mailto:hello@novalure.eu">hello@novalure.eu</a>
+                      <Link href={contact} prefetch={false} onClick={() => panel.current?.close()}>{t.team}</Link>
+                    </>
+                  )}
                 </div>
                 {showPrompts && index === turns.length - 1 && prompts}
               </div>
@@ -260,6 +291,15 @@ function ChatSession({ locale, siteKey }: ChatProps) {
                 <p className={styles.question}>{pending}</p>
                 <p className={styles.answer}>{t.pending}</p>
               </div>
+            )}
+          </div>
+          <div aria-live="polite">
+            {turns.length > 0 && !pending && (
+              <a className={styles.playbook} href={playbook} target="_blank" rel="noopener noreferrer">
+                <BookOpen size={20} aria-hidden="true" />
+                <span><strong>{t.book}</strong>{t.benefits[edition]}</span>
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
             )}
           </div>
           <form className={styles.form} onSubmit={send} autoComplete="off">

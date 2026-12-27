@@ -38,14 +38,14 @@ const replies = {
 export function localEvelynReply(locale: Locale, message: string) {
   const text = message.toLowerCase().normalize("NFC").replace(/[.,!?¡¿…]+/g, " ").trim().replace(/\s+/g, " ");
   const t = replies[locale];
-  const phrase = text.replace(/^(hallo|hi there|hi|hey|guten tag|guten morgen|guten abend|moin|servus|hello|good morning|morning|good afternoon|good evening|hola buenas|hola|buenas|buenos días|buenas tardes|buenas noches)( evelyn)?( |$)/u, "");
+  const phrase = text.replace(/^(hallo|hi there|hi|hey|guten tag|guten morgen|guten abend|moin|servus|hello|good morning|morning|good afternoon|good evening|hola buenas|hola|buenos días|buenas tardes|buenas noches|buenas)( evelyn)?( |$)/, "");
   if (text && !phrase) {
     return { answer: t.hello, showPrompts: true };
   }
-  if (/^(wer bist du|wer sind sie|bist du (ein mensch|eine ki|ein bot)|mit wem (spreche|schreibe) ich|who are you|who am i (chatting|talking|speaking) (to|with)|are you (a real person or a bot|human|a bot|a person|an ai)|con quién hablo|quién eres|eres (una persona o una ia|una ia|un bot|una persona))$/u.test(phrase)) {
+  if (/^(wer bist du|wer sind sie|bist du (ein mensch|eine ki|ein bot)|mit wem (spreche|schreibe) ich|who are you|who am i (chatting|talking|speaking) (to|with)|are you (a real person or a bot|human|a bot|a person|an ai)|con quién hablo|quién eres|eres (una persona o una ia|una ia|un bot|una persona))$/.test(phrase)) {
     return { answer: t.identity, showPrompts: true };
   }
-  if (/^(hab(e)? (nur )?(kurz )?(ne|eine) frage|bin ich hier richtig|darf ich (etwas|was) fragen|have you (got )?a minute|can i ask (you )?(something|a question)|una preguntilla|una pregunta|puedo (hacerle |hacerte )?una pregunta)$/u.test(phrase)) {
+  if (/^((ich )?hab(e)? (nur )?(kurz )?(ne|eine) frage|bin ich hier richtig|darf ich (etwas|was) fragen|have you (got )?a minute|can i ask (you )?(something|a question)|una preguntilla|una pregunta|puedo (hacerle |hacerte )?una pregunta)$/.test(phrase)) {
     return { answer: t.listening, showPrompts: false };
   }
   if (/^(danke|vielen dank|danke schön|dankeschön|besten dank|thanks|thank you|thanks a lot|thank you very much|gracias|muchas gracias)( evelyn)?$/.test(text)) {
@@ -63,4 +63,13 @@ export function localEvelynReply(locale: Locale, message: string) {
 export function evelynAnswer(locale: Locale, result: { status: string; answer: string }) {
   const t = replies[locale];
   return result.status === "insufficient_knowledge" && result.answer === t.generic ? t.unknown : result.answer;
+}
+
+// Only an edition name can enter the link, never free text from the chat.
+export function suggestedEdition(question: string) {
+  const q = question.toLowerCase().normalize("NFC");
+  if (/international|internacional|ausland|ausländisch|overseas|abroad|extranjero/.test(q)) return "international";
+  if (/makler|\bagents?\b|\bagenc(y|ies)\b|agencias?|inmobiliaria|rückruf|first call|primera llamada/.test(q)) return "agent";
+  if (/bauträger|entwickler|developer|promotor|kampagne|campaign|campaña/.test(q)) return "developer";
+  return "general";
 }
