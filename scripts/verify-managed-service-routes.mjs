@@ -147,6 +147,7 @@ async function verifyRoute(locale, route) {
     } else {
       assert(html.includes(expected.home), `${route} is missing the operated-service homepage explanation`);
       assert(hero?.includes('/images/project-material-poster.jpg'), route + " is missing the architectural hero");
+      assert(/<video\b[^>]*\sloop(?:\s|=|>)/i.test(hero), route + " must loop the homepage hero film");
       assert(hero.includes('/videos/courtyard.mp4') && hero.includes('/videos/courtyard-mobile.mp4'), route + " is missing a responsive hero film source");
       assert(hero.includes('href="#buyer-handover-example"'), route + " must link directly to the handover example");
       assert(html.includes(expected.homeSelection), `${route} is missing the playbook pathway`);

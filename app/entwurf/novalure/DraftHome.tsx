@@ -36,7 +36,7 @@ function HeroFilm({ locale }: { locale: Locale }) {
     const update = () => {
       if (!visible || document.hidden || reduced.matches || connection?.saveData) {
         video.pause();
-      } else if (!pausedByUser.current && !video.ended) {
+      } else if (!pausedByUser.current) {
         void video.play().catch(() => { /* Keep the poster and allow manual playback. */ });
       }
     };
@@ -71,6 +71,7 @@ function HeroFilm({ locale }: { locale: Locale }) {
           className={styles.heroFilm}
           ref={player}
           muted
+          loop
           playsInline
           preload="none"
           poster="/images/project-material-poster.jpg"
