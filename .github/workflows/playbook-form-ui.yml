@@ -39,6 +39,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Match the npm version used for the lockfile
+        run: npm install --global npm@11.19.1
       - name: Install application dependencies
         run: npm ci --no-audit --no-fund
       - name: Run unit tests, lint and typecheck
