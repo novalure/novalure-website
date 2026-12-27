@@ -28,9 +28,9 @@ export default async function LocaleLayout({
           __html: `document.documentElement.lang=${JSON.stringify(locale === "es" ? "es-ES" : locale === "de" ? "de-DE" : "en-GB")};`
         }}
       />
+      {process.env.VERCEL_ENV !== "preview" && <EvelynChat locale={locale} siteKey={evelynSiteKeys[locale]} />}
       {children}
       <CookieConsent locale={locale} />
-      {process.env.VERCEL_ENV !== "preview" && <EvelynChat locale={locale} siteKey={evelynSiteKeys[locale]} />}
       <TrackingPlaceholders />
     </>
   );
