@@ -12,9 +12,9 @@ import styles from "./EvelynChat.module.css";
 const copy = {
   de: {
     launch: "Chat mit Evelyn", role: "KI-Assistentin von NovaLure", close: "Chat schließen",
-    intro: "Hallo, ich bin Evelyn. Was möchten Sie über die Vermarktung von Neubauten in Irland wissen?",
+    intro: "Hallo, ich bin Evelyn. NovaLure vermarktet Neubauprojekte in der ganzen EU. Wie kann ich Ihnen helfen?",
     prompts: [
-      "Wie vermarktet NovaLure mein Neubauprojekt in Irland?",
+      "Wie vermarktet NovaLure mein Neubauprojekt?",
       "Wie erhält mein Makler die Kaufanfragen?",
       "Wann fällt ein Erfolgshonorar an?"
     ],
@@ -25,9 +25,9 @@ const copy = {
   },
   en: {
     launch: "Chat with Evelyn", role: "NovaLure’s AI assistant", close: "Close chat",
-    intro: "Hi, I’m Evelyn. What would you like to know about marketing new homes in Ireland?",
+    intro: "Hi, I’m Evelyn. NovaLure markets new homes across the EU. How can I help?",
     prompts: [
-      "How would NovaLure market my development in Ireland?",
+      "How would NovaLure market my development?",
       "How does my estate agent receive buyer enquiries?",
       "When is the success fee due?"
     ],
@@ -38,9 +38,9 @@ const copy = {
   },
   es: {
     launch: "Chat con Evelyn", role: "Asistente de IA de NovaLure", close: "Cerrar el chat",
-    intro: "Hola, soy Evelyn. ¿Qué le gustaría saber sobre la promoción de viviendas de obra nueva en Irlanda?",
+    intro: "Hola, soy Evelyn. NovaLure promociona viviendas de obra nueva en toda la UE. ¿En qué puedo ayudarle?",
     prompts: [
-      "¿Cómo daría a conocer NovaLure mi promoción en Irlanda?",
+      "¿Cómo daría a conocer NovaLure mi promoción?",
       "¿Cómo recibe mi agencia las consultas de compradores?",
       "¿Cuándo se pagan los honorarios por venta?"
     ],
