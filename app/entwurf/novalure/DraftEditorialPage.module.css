@@ -8,7 +8,7 @@
   color: #fff;
   padding-block: clamp(148px, 12vw, 208px) clamp(86px, 8vw, 152px);
 }
-.agents { min-height: clamp(660px, 82svh, 960px); }
+.agents { min-height: clamp(600px, 62svh, 760px); padding-block-end: var(--section-space-wide); }
 .agentImage { object-fit: cover; object-position: 54% 37%; z-index: -2; }
 .agents::before {
   content: "";
@@ -64,7 +64,7 @@
 .sample dt { font-weight: 650; }
 .sample dd { color: #344764; margin: 0; }
 .sample figcaption { margin-top: 10px; font-size: 12px; color: #526179; line-height: 1.5; }
-.strip { background: #e9eef4; padding-block: clamp(68px, 7vw, 120px); }
+.strip { background: #e9eef4; padding-block: var(--section-space); }
 .strip .wrap > div > p:first-child { color: #154ecf; }
 .strip .wrap > div h2 { max-width: 13em; margin-block: 22px; font-size: clamp(40px, 4.3vw, 74px); line-height: 1.07; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
 .stripBody { color: #445267; font-size: clamp(16px, 1.22vw, 20px); line-height: 1.65; max-width: 34em; text-wrap: pretty; }
@@ -103,7 +103,6 @@
   .agents .pitch h1 { max-width: 8.3em; }
   .lead { font-size: 16px; }
   .secondary { font-size: 14px; margin-top: 14px; }
-  .strip { padding-block: 58px; }
   .strip .wrap > div h2 { font-size: clamp(31px, 8.85vw, 44px); }
   .thanks, .handover { padding-block: 112px 58px; }
   .confirmIcon { margin-bottom: 22px; width: 56px; height: 56px; }

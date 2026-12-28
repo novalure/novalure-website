@@ -74,7 +74,7 @@
 :global(body):has(.dialog[open]) { overflow: hidden; }
 
 .wrap { width: min(86%, 1480px); margin-inline: auto; }
-.process, .faq, .contact { padding-block: clamp(76px, 7.8vw, 130px); }
+.process, .faq, .contact { padding-block: var(--section-space-wide); }
 .wrap h2 { margin-top: 21px; font-size: clamp(38px, 4.35vw, 76px); line-height: 1.07; letter-spacing: -.04em; font-weight: 800; text-wrap: balance; }
 .process { background: #0a192d; color: white; }
 .processIntro, .faq > .wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: 6vw; }
@@ -182,7 +182,6 @@
   .heroBar { align-items: flex-start; flex-direction: column-reverse; gap: 5px; font-size: 12px; bottom: 18px; }
   .watch { gap: 11px; }
   .playIcon { width: 44px; height: 44px; }
-  .process, .faq, .contact { padding-block: 58px; }
   .wrap h2 { margin-top: 16px; }
   .steps { grid-template-columns: 1fr; gap: 21px; margin-block: 35px 20px; }
   .steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; }
