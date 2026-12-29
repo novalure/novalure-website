@@ -44,7 +44,9 @@ async function checkForm(browser, locale, width, method) {
     page.on("pageerror", (error) => errors.push(error.message));
     page.setDefaultTimeout(10_000);
     const config = locales[locale];
-    const response = await page.goto(new URL(config.path + "?anliegen=neubau#formular", base).href, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    const directEntry = width === 768;
+    const suffix = directEntry ? "#formular" : "?anliegen=neubau#formular";
+    const response = await page.goto(new URL(config.path + suffix, base).href, { waitUntil: "domcontentloaded", timeout: 60_000 });
     assert(response?.ok(), config.path + " returned status " + response?.status());
     const panel = page.locator("#formular");
     const form = panel.locator("form");
@@ -54,7 +56,10 @@ async function checkForm(browser, locale, width, method) {
     const choice = (value) => form.locator('input[name="contactMethod"][value="' + value + '"]');
     const consent = form.locator('[name="aiCallbackConsent"]');
     const time = form.locator('[name="callbackWindow"]');
-    await form.locator('[name="services"][value="full_journey"]:checked').waitFor();
+    if (directEntry) {
+      await page.waitForLoadState("networkidle");
+      await form.locator('[name="services"][value="unsure"]').check();
+    } else await form.locator('[name="services"][value="full_journey"]:checked').waitFor();
     await submit.click();
     await phone.waitFor({ state: "visible" });
     assert(await phone.evaluate((input) => input.required && input.type === "tel" && input.labels.length === 1));
@@ -69,10 +74,10 @@ async function checkForm(browser, locale, width, method) {
       assert.equal(new URL(notice.url()).hash, "#callback");
       await notice.close();
     }
-    assert(await role("").isChecked(), "Campaign link must not assign a role");
+    assert(await form.getByRole("radio", { name: config.developer, exact: true }).isChecked(), "Default to developer on every entry path");
     assert(await choice("email").isChecked());
     assert(await choice("human").isVisible());
-    assert.equal(await choice("ai").count(), 0);
+    assert.equal(await consent.count(), 0);
     assert.equal(await time.count(), 0);
     await form.locator('[name="name"]').fill("Contact QA");
     await form.locator('[name="email"]').fill("contact-ui@example.invalid");
@@ -86,8 +91,6 @@ async function checkForm(browser, locale, width, method) {
     await phone.fill("+353 1 555 0123");
     assert.equal(await phone.getAttribute("aria-invalid"), null);
 
-    await form.getByRole("radio", { name: config.developer, exact: true }).check();
-    assert(await choice("email").isChecked());
     const displayedMethods = await form.locator('input[name="contactMethod"]').evaluateAll(
       (inputs) => inputs.map((input) => input.value)
     );
@@ -123,13 +126,25 @@ async function checkForm(browser, locale, width, method) {
     }
     for (const other of ["agent", "other", ""]) {
       await role(other).check();
-      assert(await choice("email").isChecked());
-      assert.equal(await choice("ai").count(), 0);
-      assert.equal(await consent.count(), 0);
-      assert.equal(await time.count(), 0);
+      assert.equal(await choice("ai").count(), aiEnabled ? 1 : 0);
+      if (aiEnabled) {
+        assert(await choice("ai").isChecked());
+        assert(!await consent.isChecked());
+        assert.equal(await time.inputValue(), "afternoon");
+      }
       await choice("human").check();
       assert.equal(await time.inputValue(), "next");
+      assert.equal(await consent.count(), 0);
+      if (aiEnabled) {
+        await choice("ai").check();
+        assert(!await consent.isChecked());
+        await consent.check();
+        await time.selectOption("afternoon");
+      }
     }
+    await choice("email").check();
+    assert.equal(await time.count(), 0);
+    assert.equal(await consent.count(), 0);
     const selectedRole = method === "ai" ? "developer" : method === "human" ? "agent" : "other";
     await role(selectedRole).check();
     assert(await choice("email").isChecked());
