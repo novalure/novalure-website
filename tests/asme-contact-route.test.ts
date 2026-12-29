@@ -9,12 +9,12 @@ import { POST } from "@/app/api/contact/route";
 function request(overrides: Record<string, unknown> = {}) {
   return new NextRequest("https://www.novalure.eu/api/contact", {
     method: "POST",
-    headers: { "content-type": "application/json" },
+    headers: { "content-type": "application/json", origin: "https://www.novalure.eu", "x-vercel-forwarded-for": "192.0.2.1" },
     body: JSON.stringify({
       source: "asme_draft_project_check", language: "de", name: "Ada Lovelace",
       email: "ada@example.com", company: "Example Homes", role: "developer",
       inquiry: "Neubauprojekt in Wien mit Fragen zur Vertriebsübergabe.",
-      phone: "", projectUrl: "", website: "", ...overrides
+      phone: "+353 1 555 0123", projectUrl: "", website: "", ...overrides
     })
   });
 }
@@ -26,7 +26,7 @@ beforeEach(() => {
   mocks.send.mockResolvedValue({ data: { id: "email-1" }, error: null });
 });
 
-afterEach(() => vi.unstubAllEnvs());
+afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
 describe("ASME draft contact request", () => {
   it("sends the short project context to NovaLure and acknowledges the sender", async () => {
@@ -89,7 +89,7 @@ describe("guided project enquiry", () => {
     expect(mocks.send.mock.calls[0][0].text).toContain(timing);
   });
 
-  it("accepts just a name, email and a selection", async () => {
+  it("accepts just a name, email, phone and a selection", async () => {
     const response = await POST(request({ ...guided, services: ["unsure"], otherService: "", inquiry: "", company: "", role: "", startTiming: "" }));
     expect(response.status).toBe(200);
     expect(mocks.send.mock.calls[0][0].text).toContain("Noch nicht sicher");
@@ -104,6 +104,8 @@ describe("guided project enquiry", () => {
   });
 
   it.each([
+    { phone: "" },
+    { phone: "hello" },
     { services: [] },
     { services: ["campaigns", "campaigns"] },
     { services: ["unsure", "campaigns"] },
@@ -149,5 +151,69 @@ describe("guided project enquiry", () => {
     await POST(request(guided));
     expect(mocks.send.mock.calls[0]).toEqual(mocks.send.mock.calls[2]);
     expect(mocks.send.mock.calls[1]).toEqual(mocks.send.mock.calls[3]);
+  });
+});
+describe("one requested AI callback", () => {
+  const valid = {
+    submissionId: "e679b8a1-36ae-4aeb-8891-c7a29cfcad72", services: ["campaigns"],
+    contactMethod: "ai", callbackWindow: "morning", aiCallbackConsent: true,
+  };
+  const submit = vi.fn();
+  beforeEach(() => {
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("NOVALURE_CALLBACK_SECRET", "test".repeat(10));
+    vi.stubEnv("NOVALURE_CALLBACK_URL", "https://www.novalure-crm.app/api/integrations/developer-callback");
+    vi.stubEnv("NOVALURE_AI_CALLBACK_ENABLED", "true");
+    vi.stubGlobal("fetch", submit);
+    submit.mockImplementation(async () => Response.json({ accepted: true }, { status: 202 }));
+  });
+  it.each(["de", "en", "es"])("delivers only signed requests to the CRM for %s", async language => {
+    const response = await POST(request({ ...valid, language }));
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ contactMethod: "ai" });
+    expect(submit).toHaveBeenCalledTimes(1);
+    const [url, options] = submit.mock.calls[0];
+    expect(url).toBe("https://www.novalure-crm.app/api/integrations/developer-callback");
+    expect(JSON.parse(options.body)).toMatchObject({
+      source: "novalure.eu", contact: { ...valid, language, phone: "+35315550123", consentVersion: "novalure-callback-v1" }
+    });
+    expect(options.body).not.toContain("192.0.2.1");
+    const { createHmac } = await import("node:crypto");
+    expect(options.headers["x-novalure-signature"]).toBe(createHmac("sha256", "test".repeat(10))
+      .update("callback-v1." + options.headers["x-novalure-timestamp"] + "." + options.body).digest("hex"));
+  });
+  it.each([{ role: "agent" }, { aiCallbackConsent: "true" }, { aiCallbackConsent: false }, { phone: "+44 20 7946 0123" },
+    { phone: "+49 800 1234567" }, { submissionId: "" }, { callbackWindow: "sunday" }, { contactMethod: "email" }])
+  ("rejects invalid AI requests %#", async overrides => {
+    expect((await POST(request({ ...valid, ...overrides }))).status).toBe(400);
+    expect(submit).not.toHaveBeenCalled();
+    expect(mocks.send).not.toHaveBeenCalled();
+  });
+  it("prevents dispatch in preview and when disabled", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    expect((await POST(request(valid))).status).toBe(503);
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("NOVALURE_AI_CALLBACK_ENABLED", "false");
+    expect((await POST(request(valid))).status).toBe(503);
+    expect(submit).not.toHaveBeenCalled();
+  });
+  it("keeps email requests out of the callback system", async () => {
+    expect((await POST(request({ ...valid, contactMethod: "email", aiCallbackConsent: false }))).status).toBe(200);
+    expect(submit).not.toHaveBeenCalled();
+  });
+  it("records a manual contact request without any AI consent", async () => {
+    expect((await POST(request({ ...valid, contactMethod: "human", aiCallbackConsent: false }))).status).toBe(200);
+    expect(JSON.parse(submit.mock.calls[0][1].body).contact).toMatchObject({ contactMethod: "human", consentVersion: "", aiCallbackConsent: false });
+  });
+  it("does not confirm an unacknowledged callback and never retries automatically", async () => {
+    submit.mockRejectedValueOnce(new Error("timeout"));
+    expect((await POST(request(valid))).status).toBe(503);
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(mocks.send).not.toHaveBeenCalled();
+  });
+  it("does not invite a second request if the CRM accepted and email failed", async () => {
+    mocks.send.mockRejectedValueOnce(new Error("notification failure"));
+    expect((await POST(request(valid))).status).toBe(200);
+    expect(submit).toHaveBeenCalledTimes(1);
   });
 });

@@ -15,6 +15,33 @@ const copy = {
   es: { contents: "Contenido", company: "Datos de la empresa" }
 };
 
+const callbackPrivacy = {
+  de: {
+    title: "Kontakt und Rückruf",
+    body: "Im Kontaktformular benötigen wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Telefonnummer, um Ihre Projektanfrage zuzuordnen. Wir rufen Sie nur an, wenn Sie das ausdrücklich wünschen.",
+    items: [
+      "Wir bearbeiten Ihren Rückrufwunsch in der gewählten Sprache und berücksichtigen Ihren bevorzugten Zeitraum. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft unter hello@novalure.eu widerrufen.",
+      "Für einen einmaligen KI-Rückruf bitten wir gesondert um Ihre Einwilligung. Wir übermitteln Ihre Rufnummer und die gewählte Sprache an unseren Telefoniedienst Vapi, der das Gespräch in den USA verarbeitet. Zur Bearbeitung Ihrer Anfrage dokumentieren wir die Einwilligung und das Gesprächsergebnis. Ein aus der IP-Adresse abgeleiteter Prüfwert hilft uns, Missbrauch zu verhindern."
+    ]
+  },
+  en: {
+    title: "Contact and callbacks",
+    body: "The contact form requires your name, email and phone number to identify your project enquiry. We only call if you explicitly ask us to.",
+    items: [
+      "We handle your request in your chosen language and take your preferred time into account. You can withdraw consent for future processing at any time by emailing hello@novalure.eu.",
+      "We ask for separate consent for a single AI callback. We send your number and language to our calling provider Vapi, which processes the conversation in the US. We document your consent and the call outcome to handle your enquiry. A keyed hash of your IP address helps prevent abuse."
+    ]
+  },
+  es: {
+    title: "Contacto y llamadas solicitadas",
+    body: "El formulario requiere su nombre, correo electrónico y teléfono para identificar su consulta. Solo le llamaremos si lo solicita expresamente.",
+    items: [
+      "Atendemos su solicitud en el idioma seleccionado y tenemos en cuenta su horario preferido. Puede retirar su consentimiento para el tratamiento futuro en cualquier momento escribiendo a hello@novalure.eu.",
+      "Pedimos su consentimiento por separado para una única llamada de IA. Enviamos su número e idioma a nuestro proveedor de telefonía Vapi, que procesa la conversación en EE. UU. Documentamos su consentimiento y el resultado para atender su consulta. Utilizamos un código derivado de su dirección IP para evitar abusos."
+    ]
+  }
+};
+
 const chatPrivacy = {
   de: {
     title: "Website-Chat mit Evelyn",
@@ -49,7 +76,7 @@ function remapLegalHref(href: string, preview: boolean) {
   return href;
 }
 
-export default function DraftLegal({ content, keyName, preview = true }: { content: PageContent; keyName: DraftLegalKey; preview?: boolean }) {
+export default function DraftLegal({ content, keyName, preview = true, aiCallbackEnabled = false }: { content: PageContent; keyName: DraftLegalKey; preview?: boolean; aiCallbackEnabled?: boolean }) {
   const locale = content.locale;
   const t = copy[locale];
   const [expanded, setExpanded] = useState(false);
@@ -58,6 +85,12 @@ export default function DraftLegal({ content, keyName, preview = true }: { conte
     const chat = chatPrivacy[locale];
     sections.push({
       ...chat, id: "evelyn", title: `${sections.length + 1}. ${chat.title}`,
+      links: [{ href: "mailto:hello@novalure.eu", label: "hello@novalure.eu" }]
+    });
+    const callback = callbackPrivacy[locale];
+    sections.push({
+      ...callback, id: "callback", title: `${sections.length + 1}. ${callback.title}`,
+      items: aiCallbackEnabled ? callback.items : callback.items.slice(0, 1),
       links: [{ href: "mailto:hello@novalure.eu", label: "hello@novalure.eu" }]
     });
   }

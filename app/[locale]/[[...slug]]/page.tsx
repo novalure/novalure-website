@@ -7,6 +7,7 @@ import { getSiteUrl } from "@/lib/site-url";
 import { pageSchemas } from "@/lib/structured-data";
 import DraftHome from "@/app/entwurf/novalure/DraftHome";
 import DraftContact from "@/app/entwurf/novalure/DraftContact";
+import { callbacksEnabled } from "@/lib/contact-callback-server";
 import DraftPlaybooks from "@/app/entwurf/novalure/DraftPlaybooks";
 import DraftLegal from "@/app/entwurf/novalure/DraftLegal";
 import DraftEditorialPage from "@/app/entwurf/novalure/DraftEditorialPage";
@@ -66,9 +67,9 @@ export default async function LocalizedPage(props: { params: Promise<RouteParams
   if (key === "vercelIntegrationEula" && locale !== "en") permanentRedirect("/en/vercel-integration-eula");
   const content = pages[locale][key];
   const page = key === "home" ? <DraftHome locale={locale} preview={false} />
-    : key === "contact" ? <DraftContact locale={locale} preview={false} />
+    : key === "contact" ? <DraftContact locale={locale} preview={false} aiCallbackEnabled={callbacksEnabled()} />
       : key === "playbooks" ? <DraftPlaybooks locale={locale} previewMode={false} />
-        : draftLegalKeys.includes(key as DraftLegalKey) ? <DraftLegal content={getDraftLegalContent(locale, key as DraftLegalKey)} keyName={key as DraftLegalKey} preview={false} />
+        : draftLegalKeys.includes(key as DraftLegalKey) ? <DraftLegal content={getDraftLegalContent(locale, key as DraftLegalKey)} keyName={key as DraftLegalKey} preview={false} aiCallbackEnabled={callbacksEnabled()} />
           : <DraftEditorialPage content={content} preview={false} />;
 
   return (

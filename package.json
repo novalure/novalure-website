@@ -24,6 +24,7 @@
     "@vercel/firewall": "1.2.6",
     "@vercel/functions": "3.12.1",
     "framer-motion": "^11.11.17",
+    "libphonenumber-js": "1.13.19",
     "lucide-react": "^0.468.0",
     "next": "16.5.0",
     "next-sanity": "13.5.1",
