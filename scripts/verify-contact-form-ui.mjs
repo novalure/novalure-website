@@ -63,6 +63,9 @@ async function checkForm(browser, locale, width, method) {
     if (width === 375) {
       const [notice] = await Promise.all([context.waitForEvent("page"), privacy.click()]);
       await notice.locator("article#callback").waitFor();
+      const callbackNotice = await notice.locator("article#callback").innerText();
+      assert.equal(callbackNotice.includes("Vapi"), aiEnabled);
+      assert.doesNotMatch(callbackNotice, /\bCRM\b/i);
       assert.equal(new URL(notice.url()).hash, "#callback");
       await notice.close();
     }
@@ -89,7 +92,11 @@ async function checkForm(browser, locale, width, method) {
     if (aiEnabled) {
       await choice("ai").check();
       assert.match(await submit.innerText(), config.aiButton);
-      assert(await consent.evaluate((input) => input.required && !input.checked && input.labels[0].textContent.includes("Vapi")));
+      assert(await consent.evaluate((input) => input.required && !input.checked));
+      const consentText = await consent.evaluate((input) => input.labels[0].textContent);
+      assert.match(consentText, /NovaLure/);
+      assert.match(consentText, /einmal|once|una sola vez/i);
+      assert.doesNotMatch(consentText, /Vapi|CRM|USA|EE\. UU\.|United States/i);
       await submit.click();
       assert.equal(requests.length, 0, "AI callback must require explicit consent");
       await consent.check();
