@@ -20,24 +20,24 @@ const callbackPrivacy = {
     title: "Kontakt und Rückruf",
     body: "Im Kontaktformular benötigen wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Telefonnummer, um Ihre Projektanfrage zuzuordnen. Wir rufen Sie nur an, wenn Sie das ausdrücklich wünschen.",
     items: [
-      "Rückrufwünsche erhalten wir per E-Mail. Bei automatisierter Bearbeitung speichern wir Ihre Angaben, die Sprache, den gewünschten Zeitraum und das Ergebnis im CRM. Zum Schutz vor Missbrauch begrenzen wir diese Anfragen anhand eines aus Ihrer IP-Adresse abgeleiteten Prüfwerts.",
-      "Für einen einmaligen KI-Rückruf bitten wir gesondert um Ihre Einwilligung. Wir übermitteln Ihre Rufnummer und die Sprache an Vapi. Vapi verarbeitet das Gespräch in den USA. Wir speichern im CRM das Ergebnis und den Zeitpunkt Ihrer Einwilligung. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft unter hello@novalure.eu widerrufen."
+      "Wir bearbeiten Ihren Rückrufwunsch in der gewählten Sprache und berücksichtigen Ihren bevorzugten Zeitraum. Sie können Ihre Einwilligung jederzeit mit Wirkung für die Zukunft unter hello@novalure.eu widerrufen.",
+      "Für einen einmaligen KI-Rückruf bitten wir gesondert um Ihre Einwilligung. Wir übermitteln Ihre Rufnummer und die gewählte Sprache an unseren Telefoniedienst Vapi, der das Gespräch in den USA verarbeitet. Zur Bearbeitung Ihrer Anfrage dokumentieren wir die Einwilligung und das Gesprächsergebnis. Ein aus der IP-Adresse abgeleiteter Prüfwert hilft uns, Missbrauch zu verhindern."
     ]
   },
   en: {
     title: "Contact and callbacks",
     body: "The contact form requires your name, email and phone number to identify your project enquiry. We only call if you explicitly ask us to.",
     items: [
-      "We receive callback requests by email. When we process a request automatically, we store your details, language, preferred time and outcome in our CRM. To prevent abuse, we limit these requests using a keyed hash of your IP address.",
-      "We ask for separate consent for a single AI callback. We send your number and language to Vapi, which processes the conversation in the US. We record the outcome and the time of your consent in our CRM. You can withdraw consent for future processing at any time by emailing hello@novalure.eu."
+      "We handle your request in your chosen language and take your preferred time into account. You can withdraw consent for future processing at any time by emailing hello@novalure.eu.",
+      "We ask for separate consent for a single AI callback. We send your number and language to our calling provider Vapi, which processes the conversation in the US. We document your consent and the call outcome to handle your enquiry. A keyed hash of your IP address helps prevent abuse."
     ]
   },
   es: {
     title: "Contacto y llamadas solicitadas",
     body: "El formulario requiere su nombre, correo electrónico y teléfono para identificar su consulta. Solo le llamaremos si lo solicita expresamente.",
     items: [
-      "Recibimos las solicitudes de llamada por correo electrónico. Cuando las procesamos de forma automática, guardamos sus datos, idioma, horario preferido y resultado en nuestro CRM. Para evitar abusos, limitamos estas solicitudes mediante un código derivado de su dirección IP.",
-      "Pedimos su consentimiento por separado para una única llamada de IA. Enviamos su número e idioma a Vapi, que procesa la conversación en EE. UU. Registramos el resultado y la hora de su consentimiento en el CRM. Puede retirar su consentimiento para el tratamiento futuro en cualquier momento escribiendo a hello@novalure.eu."
+      "Atendemos su solicitud en el idioma seleccionado y tenemos en cuenta su horario preferido. Puede retirar su consentimiento para el tratamiento futuro en cualquier momento escribiendo a hello@novalure.eu.",
+      "Pedimos su consentimiento por separado para una única llamada de IA. Enviamos su número e idioma a nuestro proveedor de telefonía Vapi, que procesa la conversación en EE. UU. Documentamos su consentimiento y el resultado para atender su consulta. Utilizamos un código derivado de su dirección IP para evitar abusos."
     ]
   }
 };
@@ -76,7 +76,7 @@ function remapLegalHref(href: string, preview: boolean) {
   return href;
 }
 
-export default function DraftLegal({ content, keyName, preview = true }: { content: PageContent; keyName: DraftLegalKey; preview?: boolean }) {
+export default function DraftLegal({ content, keyName, preview = true, aiCallbackEnabled = false }: { content: PageContent; keyName: DraftLegalKey; preview?: boolean; aiCallbackEnabled?: boolean }) {
   const locale = content.locale;
   const t = copy[locale];
   const [expanded, setExpanded] = useState(false);
@@ -90,6 +90,7 @@ export default function DraftLegal({ content, keyName, preview = true }: { conte
     const callback = callbackPrivacy[locale];
     sections.push({
       ...callback, id: "callback", title: `${sections.length + 1}. ${callback.title}`,
+      items: aiCallbackEnabled ? callback.items : callback.items.slice(0, 1),
       links: [{ href: "mailto:hello@novalure.eu", label: "hello@novalure.eu" }]
     });
   }

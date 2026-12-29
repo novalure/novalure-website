@@ -69,7 +69,7 @@ export default async function LocalizedPage(props: { params: Promise<RouteParams
   const page = key === "home" ? <DraftHome locale={locale} preview={false} />
     : key === "contact" ? <DraftContact locale={locale} preview={false} aiCallbackEnabled={callbacksEnabled()} />
       : key === "playbooks" ? <DraftPlaybooks locale={locale} previewMode={false} />
-        : draftLegalKeys.includes(key as DraftLegalKey) ? <DraftLegal content={getDraftLegalContent(locale, key as DraftLegalKey)} keyName={key as DraftLegalKey} preview={false} />
+        : draftLegalKeys.includes(key as DraftLegalKey) ? <DraftLegal content={getDraftLegalContent(locale, key as DraftLegalKey)} keyName={key as DraftLegalKey} preview={false} aiCallbackEnabled={callbacksEnabled()} />
           : <DraftEditorialPage content={content} preview={false} />;
 
   return (

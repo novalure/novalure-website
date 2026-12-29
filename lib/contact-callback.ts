@@ -1,9 +1,9 @@
 import { parsePhoneNumberFromString } from "libphonenumber-js/max";
 
 export const callbackConsentText = {
-  en: "I request one automated call from NovaLure’s AI assistant about this enquiry. I can be reached on this number. NovaLure will save the outcome in its CRM. Vapi processes the call in the US.",
-  de: "Ich wünsche einen einmaligen automatischen Anruf des KI-Assistenten von NovaLure zu dieser Anfrage. Ich bin unter dieser Nummer erreichbar. NovaLure speichert das Ergebnis im CRM. Vapi verarbeitet das Gespräch in den USA.",
-  es: "Solicito una única llamada automática del asistente de IA de NovaLure sobre esta consulta. Pueden localizarme en este número. NovaLure guardará el resultado en su CRM. Vapi procesa la llamada en EE. UU."
+  en: "I’d like NovaLure’s AI assistant to call me once about this enquiry at the number I provided.",
+  de: "Ich möchte, dass mich der KI-Assistent von NovaLure zu dieser Anfrage einmal unter der angegebenen Nummer zurückruft.",
+  es: "Quiero que el asistente de IA de NovaLure me llame una sola vez al número indicado para hablar de esta consulta."
 } as const;
 
 // Allow Irish domestic numbers and international numbers with a country code.
