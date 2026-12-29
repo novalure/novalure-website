@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { isEuCallbackPhone, normalizeContactPhone } from "@/lib/contact-callback";
+import { callbacksEnabled, registerCallback } from "@/lib/contact-callback-server";
 
 type Locale = "en" | "de" | "es";
 
@@ -17,7 +19,7 @@ const timingLabels = {
   later_or_undecided: { de: "Später oder noch offen", en: "Later or undecided", es: "Más adelante o por decidir" }
 } as const;
 const roleLabels = {
-  developer: { de: "Bauträger / Projektentwickler", en: "Developer / project owner", es: "Promotor / desarrollador" },
+  developer: { de: "Bauträger", en: "Property developer", es: "Promotor inmobiliario" },
   agent: { de: "Makler / Vertriebsteam", en: "Agent / sales team", es: "Agencia / equipo comercial" },
   other: { de: "Sonstiges", en: "Other", es: "Otro" }
 } as const;
@@ -154,7 +156,9 @@ function formatRowsHtml(rows: Record<string, string | string[]>) {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    if (Number(request.headers.get("content-length")) > 32768) return NextResponse.json({ error: "Too large" }, { status: 413 });
+    const body = await request.json().catch(() => null);
+    if (!body || typeof body !== "object" || Array.isArray(body)) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
     const language: Locale = body.language === "de" || body.language === "es" ? body.language : "en";
     const firstName = clean(body.firstName);
     const lastName = clean(body.lastName);
@@ -177,7 +181,10 @@ export async function POST(request: NextRequest) {
     const budgetReadiness = clean(body.budgetReadiness);
     const decisionStatus = clean(body.decisionStatus);
     const whyNow = clean(body.whyNow);
-    const phone = clean(body.phone);
+    const phone = normalizeContactPhone(clean(body.phone));
+    const contactMethod = body.contactMethod === undefined ? "email" : body.contactMethod;
+    const callbackWindow = body.callbackWindow === undefined ? "next" : body.callbackWindow;
+    const ai = contactMethod === "ai";
     const projectUrl = clean(body.projectUrl);
     const pageUri = clean(body.pageUri);
     const utm = typeof body.utm === "object" && body.utm ? body.utm as Record<string, unknown> : {};
@@ -197,7 +204,7 @@ export async function POST(request: NextRequest) {
       company.length > 160 || (role !== "" && !Object.hasOwn(roleLabels, role)) ||
       leadProblem.length > 1500 || otherService.length > 500 ||
       Boolean(otherService && (!Array.isArray(services) || !services.includes("other"))) ||
-      phone.length > 60 || projectUrl.length > 500 || (projectUrl !== "" && !isHttpUrl(projectUrl)) ||
+      !phone || projectUrl.length > 500 || (projectUrl !== "" && !isHttpUrl(projectUrl)) ||
       (startTiming !== "" && !Object.hasOwn(timingLabels, startTiming)) ||
       (submissionId !== "" && !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(submissionId)) ||
       ["name", "email", "company", "role", "inquiry", "otherService", "phone", "projectUrl", "startTiming", "submissionId"].some(
@@ -211,7 +218,7 @@ export async function POST(request: NextRequest) {
       !company || company.length > 160 ||
       !["developer", "agent", "other"].includes(role) ||
       !leadProblem || leadProblem.length > 2000 ||
-      phone.length > 60 || projectUrl.length > 500 ||
+      !phone || projectUrl.length > 500 ||
       (projectUrl !== "" && !/^https?:\/\//i.test(projectUrl))
     );
 
@@ -242,7 +249,12 @@ export async function POST(request: NextRequest) {
       !isValidEmail(email)
     );
 
-    if (guidedInvalid || draftInvalid || directInvalid || auditInvalid) {
+    if (!phone || guidedInvalid || draftInvalid || directInvalid || auditInvalid ||
+        !["email", "human", "ai"].includes(contactMethod) ||
+        !["next", "morning", "afternoon"].includes(callbackWindow) ||
+        (contactMethod !== "email" && (!isGuidedInquiry || !submissionId || language !== body.language)) ||
+        (ai && (role !== "developer" || body.aiCallbackConsent !== true || !isEuCallbackPhone(phone))) ||
+        (!ai && body.aiCallbackConsent !== false && body.aiCallbackConsent !== undefined)) {
       return NextResponse.json({ error: "Invalid form submission" }, { status: 400 });
     }
 
@@ -252,6 +264,19 @@ export async function POST(request: NextRequest) {
     if (!apiKey) {
       console.error("Contact form email configuration is missing.");
       return NextResponse.json({ error: "Email configuration missing" }, { status: 500 });
+    }
+
+    const saveToCrm = ai || (contactMethod === "human" && callbacksEnabled());
+    if (saveToCrm) {
+      if (!["https://www.novalure.eu", "https://novalure.eu"].includes(request.headers.get("origin") ?? "") ||
+          request.headers.get("content-type")?.split(";")[0] !== "application/json") {
+        return NextResponse.json({ error: "Invalid source" }, { status: 403 });
+      }
+      const accepted = await registerCallback(request.headers, {
+        submissionId, language, name, email, phone, company, role, inquiry: leadProblem,
+        services: services as string[], contactMethod, callbackWindow, aiCallbackConsent: ai,
+      });
+      if (!accepted) return NextResponse.json({ error: "Callback unavailable" }, { status: 503 });
     }
 
     const missing = missingLabels[language];
@@ -265,6 +290,9 @@ export async function POST(request: NextRequest) {
           Company: company || missing,
           Role: role ? roleLabels[role as keyof typeof roleLabels][language] : missing,
           Phone: phone || missing,
+          "Contact preference": ai ? "One AI callback requested. Check CRM before taking any action." :
+            contactMethod === "human" ? "Team callback requested. Check contact permissions first." : "Email only",
+          ...(contactMethod === "email" ? {} : { "Dublin time": callbackWindow }),
           "Project link": projectUrl || missing,
           "Start timing": startTiming ? timingLabels[startTiming as keyof typeof timingLabels][language] : missing,
           Language: language.toUpperCase(),
@@ -339,30 +367,41 @@ export async function POST(request: NextRequest) {
       decisionStatus.toLowerCase().includes("only researching")
     );
 
-    const internalEmail = await resend.emails.send({
-      from: sender,
-      to: "hello@novalure.eu",
-      subject: isDraftInquiry
-        ? `New NovaLure ASME Project Check request (${language.toUpperCase()})`
-        : isDirectInquiry
-        ? `New NovaLure direct enquiry (${language.toUpperCase()})`
-        : `${softFit ? "[Soft fit] " : ""}New NovaLure Project Check request (${language.toUpperCase()})`,
-      replyTo: email,
-      text: `${isDirectInquiry ? "New NovaLure direct enquiry" : "New NovaLure Project Check request"}\n\n${formatRows(rows)}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111827;">
-          <h2>${isDirectInquiry ? "New NovaLure direct enquiry" : "New NovaLure Project Check request"}</h2>
-          ${!isDirectInquiry && softFit ? "<p><strong>Soft-fit signal:</strong> Budget or decision status suggests setup may be too early.</p>" : ""}
-          ${formatRowsHtml(rows)}
-        </div>
-      `
-    }, isGuidedInquiry && submissionId ? { idempotencyKey: `contact/${submissionId}` } : undefined);
+    try {
+      const internalEmail = await resend.emails.send({
+        from: sender,
+        to: "hello@novalure.eu",
+        subject: isDraftInquiry
+          ? `New NovaLure ASME Project Check request (${language.toUpperCase()})`
+          : isDirectInquiry
+          ? `New NovaLure direct enquiry (${language.toUpperCase()})`
+          : `${softFit ? "[Soft fit] " : ""}New NovaLure Project Check request (${language.toUpperCase()})`,
+        replyTo: email,
+        text: `${isDirectInquiry ? "New NovaLure direct enquiry" : "New NovaLure Project Check request"}\n\n${formatRows(rows)}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #111827;">
+            <h2>${isDirectInquiry ? "New NovaLure direct enquiry" : "New NovaLure Project Check request"}</h2>
+            ${!isDirectInquiry && softFit ? "<p><strong>Soft-fit signal:</strong> Budget or decision status suggests setup may be too early.</p>" : ""}
+            ${formatRowsHtml(rows)}
+          </div>
+        `
+      }, isGuidedInquiry && submissionId ? { idempotencyKey: `contact/${submissionId}` } : undefined);
 
-    if (internalEmail.error) throw new Error(internalEmail.error.message);
+      if (internalEmail.error) throw new Error(internalEmail.error.message);
+    } catch {
+      if (!saveToCrm) throw new Error("Email delivery failed");
+      console.error("Contact was saved to CRM but internal notification failed");
+    }
 
     const reply = autoReplyCopy[language];
     const replySubject = isDirectInquiry ? reply.directSubject : reply.auditSubject;
-    const replyBody = isDraftInquiry
+    const replyBody = contactMethod !== "email"
+      ? {
+          en: ai ? "We received your request for one AI callback. To cancel, please reply to this email." : "We received your request for a call from our team.",
+          de: ai ? "Ihre Anfrage für einen einmaligen KI-Rückruf ist eingegangen. Zum Widerruf antworten Sie bitte auf diese E-Mail." : "Ihr Wunsch nach einem Rückruf durch unser Team ist eingegangen.",
+          es: ai ? "Hemos recibido su solicitud de una única llamada de IA. Para cancelarla, responda a este correo." : "Hemos recibido su solicitud de una llamada de nuestro equipo."
+        }[language]
+      : isDraftInquiry
       ? language === "de"
         ? `Hallo ${name},\n\nvielen Dank für Ihre Projekt-Check-Anfrage. Wir haben Ihre Angaben erhalten, prüfen Ihr Anliegen und melden uns bei Ihnen.`
         : language === "es"
@@ -392,16 +431,16 @@ export async function POST(request: NextRequest) {
       }, isGuidedInquiry && submissionId ? { idempotencyKey: `contact-reply/${submissionId}` } : undefined);
 
       if (customerEmail.error) {
-        console.error("Contact form auto-reply failed:", customerEmail.error);
+        console.error("Contact form auto-reply failed");
       }
-    } catch (error) {
+    } catch {
       // The enquiry was already delivered; an acknowledgement failure must not invite a duplicate submission.
-      console.error("Contact form auto-reply failed:", error);
+      console.error("Contact form auto-reply failed");
     }
 
-    return NextResponse.json({ ok: true, softFit: isDirectInquiry ? false : softFit });
-  } catch (error) {
-    console.error("Contact form submission failed:", error);
+    return NextResponse.json({ ok: true, contactMethod, softFit: isDirectInquiry ? false : softFit });
+  } catch {
+    console.error("Contact form submission failed");
     return NextResponse.json({ error: "Contact form submission failed" }, { status: 500 });
   }
 }

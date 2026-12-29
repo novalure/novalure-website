@@ -100,7 +100,7 @@
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.choices input, .role input {
+.choices input, .role input, .consent input {
   flex: none;
   width: 20px;
   height: 20px;
@@ -137,8 +137,21 @@
 .optionalDetails[open] svg { transform: rotate(45deg); }
 .serviceDetails, .optionalFields { padding-top: 16px; }
 .field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.field > span, .role legend { color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.55; }
+.field > span, .field > label, .role legend { color: var(--ink); font-size: 15px; font-weight: 700; line-height: 1.55; }
 .role legend { margin-bottom: 8px; padding: 0; }
+.role .methods { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); }
+.hint { color: #445267; font-size: 14px; line-height: 1.5; }
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  cursor: pointer;
+}
+.consent input { margin-top: 2px; }
 .field small, .role small { margin-left: 5px; color: #526174; font-size: 13px; font-weight: 500; }
 .field :is(input, select, textarea) {
   min-width: 0;
@@ -154,6 +167,7 @@
   color: var(--ink);
 }
 .field textarea { resize: vertical; min-height: 108px; }
+.field input[aria-invalid="true"] { border-color: #ac1c30; }
 .field :is(input, textarea)::placeholder { color: #5a6679; opacity: 1; }
 .field :is(input, select, textarea):focus { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 1px; }
 .panel :is(summary, input[type="checkbox"], input[type="radio"]):focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
@@ -210,6 +224,7 @@
 .actions svg, .back svg { flex: none; }
 .form .error { color: #ac1c30; font-size: 15px; line-height: 1.5; font-weight: 600; }
 .form .privacy { color: #445267; font-size: 14px; line-height: 1.6; }
+.privacy svg { display: inline-block; vertical-align: text-bottom; }
 .successIcon {
   display: grid;
   place-items: center;
@@ -274,6 +289,7 @@
   .panel h2 { font-size: clamp(26px, 6.6vw, 32px); }
   .form, .step, .optionalFields { gap: 18px; }
   .choices, .serviceDetails, .role > div { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .role .methods { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
   .choices label, .role label { min-height: 52px; font-size: 15px; padding-inline: 14px; }
   .actions { row-gap: 6px; }
   .actions .submit { width: 100%; }
