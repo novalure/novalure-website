@@ -253,7 +253,7 @@ export async function POST(request: NextRequest) {
         !["email", "human", "ai"].includes(contactMethod) ||
         !["next", "morning", "afternoon"].includes(callbackWindow) ||
         (contactMethod !== "email" && (!isGuidedInquiry || !submissionId || language !== body.language)) ||
-        (ai && (role !== "developer" || body.aiCallbackConsent !== true || !isEuCallbackPhone(phone))) ||
+        (ai && (body.aiCallbackConsent !== true || !isEuCallbackPhone(phone))) ||
         (!ai && body.aiCallbackConsent !== false && body.aiCallbackConsent !== undefined)) {
       return NextResponse.json({ error: "Invalid form submission" }, { status: 400 });
     }

@@ -139,21 +139,20 @@ const wizardCopy = {
 } as const;
 
 type Values = { name: string; email: string; company: string; role: string; inquiry: string; phone: string; projectUrl: string; website: string; otherService: string; startTiming: string };
-const emptyValues: Values = { name: "", email: "", company: "", role: "", inquiry: "", phone: "", projectUrl: "", website: "", otherService: "", startTiming: "" };
+const initialValues: Values = { name: "", email: "", company: "", role: "developer", inquiry: "", phone: "", projectUrl: "", website: "", otherService: "", startTiming: "" };
 
 export default function DraftContact({ locale, preview = true, aiCallbackEnabled = false }: { locale: Locale; preview?: boolean; aiCallbackEnabled?: boolean }) {
   const t = copy[locale];
   const w = wizardCopy[locale];
   const homeHref = siteHome(locale, preview);
   const [developerEntry, setDeveloperEntry] = useState(false);
-  const [values, setValues] = useState<Values>(emptyValues);
+  const [values, setValues] = useState<Values>(initialValues);
   const [phoneError, setPhoneError] = useState<"invalidPhone" | "invalidAiPhone" | null>(null);
   const [method, setMethod] = useState<ContactMethod>("email");
   const [callbackWindow, setCallbackWindow] = useState<CallbackWindow>("next");
   const [aiConsent, setAiConsent] = useState(false);
   const [confirmedMethod, setConfirmedMethod] = useState<ContactMethod>("email");
-  const aiAvailable = aiCallbackEnabled && values.role === "developer";
-  const contactMethod = method === "ai" && !aiAvailable ? "email" : method;
+  const contactMethod = method === "ai" && !aiCallbackEnabled ? "email" : method;
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [step, setStep] = useState(0);
   const [services, setServices] = useState<Service[]>([]);
@@ -293,7 +292,7 @@ export default function DraftContact({ locale, preview = true, aiCallbackEnabled
       if (!result.ok) throw new Error("Request failed");
       setConfirmedMethod(result.contactMethod === "ai" || result.contactMethod === "human" ? result.contactMethod : "email");
       window.dispatchEvent(new CustomEvent("novalure:funnel-event", { detail: { name: "contact_inquiry_submit", source: "asme_draft_project_check", language: locale, entry: developerEntry ? "developer" : "general" } }));
-      setValues(emptyValues);
+      setValues(initialValues);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -377,7 +376,7 @@ export default function DraftContact({ locale, preview = true, aiCallbackEnabled
                         <label key={role || "none"}>
                           <input type="radio" name="role" value={role} checked={values.role === role} onChange={() => {
                             setValues({ ...values, role });
-                            chooseMethod("email");
+                            setAiConsent(false);
                           }} />
                           <span>{role ? t[role] : w.roleNone}</span>
                         </label>
@@ -387,7 +386,7 @@ export default function DraftContact({ locale, preview = true, aiCallbackEnabled
                   <fieldset className={styles.role}>
                     <legend>{t.method}</legend>
                     <div className={styles.methods}>
-                      {contactMethods.map((key) => key === "ai" && !aiAvailable ? null : (
+                      {contactMethods.map((key) => key === "ai" && !aiCallbackEnabled ? null : (
                         <label key={key}>
                           <input type="radio" name="contactMethod" value={key} checked={contactMethod === key} onChange={() => chooseMethod(key)} />
                           <span>{t.methods[key]}</span>

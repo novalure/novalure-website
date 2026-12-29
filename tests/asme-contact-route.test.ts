@@ -182,7 +182,14 @@ describe("one requested AI callback", () => {
     expect(options.headers["x-novalure-signature"]).toBe(createHmac("sha256", "test".repeat(10))
       .update("callback-v1." + options.headers["x-novalure-timestamp"] + "." + options.body).digest("hex"));
   });
-  it.each([{ role: "agent" }, { aiCallbackConsent: "true" }, { aiCallbackConsent: false }, { phone: "+44 20 7946 0123" },
+  it.each(["developer", "agent", "other", ""])("preserves role %j for a requested AI callback", async role => {
+    const response = await POST(request({ ...valid, role }));
+    expect(response.status).toBe(200);
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(submit.mock.calls[0][1].body).contact).toMatchObject({ role, ...valid });
+  });
+  it.each([{ role: "invalid" }, { role: 42 }, { role: "agent", aiCallbackConsent: false },
+    { role: "", aiCallbackConsent: false }, { aiCallbackConsent: "true" }, { aiCallbackConsent: false }, { phone: "+44 20 7946 0123" },
     { phone: "+49 800 1234567" }, { submissionId: "" }, { callbackWindow: "sunday" }, { contactMethod: "email" }])
   ("rejects invalid AI requests %#", async overrides => {
     expect((await POST(request({ ...valid, ...overrides }))).status).toBe(400);
