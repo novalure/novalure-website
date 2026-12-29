@@ -88,8 +88,13 @@ async function checkForm(browser, locale, width, method) {
 
     await form.getByRole("radio", { name: config.developer, exact: true }).check();
     assert(await choice("email").isChecked());
-    assert.equal(await choice("ai").count(), aiEnabled ? 1 : 0);
+    const displayedMethods = await form.locator('input[name="contactMethod"]').evaluateAll(
+      (inputs) => inputs.map((input) => input.value)
+    );
+    assert.deepEqual(displayedMethods, aiEnabled ? ["ai", "email", "human"] : ["email", "human"]);
     if (aiEnabled) {
+      assert(await choice("ai").isVisible());
+      assert(!await choice("ai").isChecked());
       await choice("ai").check();
       assert.match(await submit.innerText(), config.aiButton);
       assert(await consent.evaluate((input) => input.required && !input.checked));
