@@ -27,14 +27,15 @@
 
 .header { position: fixed; inset: 0 0 auto; z-index: 40; color: #fff; transition: background-color .22s; }
 .headerSolid { background: #0a192d; }
-.nav { display: flex; align-items: center; gap: clamp(24px, 4vw, 88px); padding: 21px 4.3%; transition: padding .22s; }
+.nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 56px); padding: 21px clamp(22px, 3.3vw, 65px); transition: padding .22s; }
+.nav svg { flex-shrink: 0; }
 .headerSolid .nav { padding-block: 10px; }
 .brandWordmark { color: #fff; white-space: nowrap; }
 .brandWordmark > span { font-family: inherit; letter-spacing: -.08em; }
 .wordmark { display: inline-flex; align-items: center; min-height: 46px; font-size: 34px; }
 .wordmark span span { transition: transform .2s; }
 .wordmark:is(:hover, :focus-visible) span span { transform: translateY(-.1em); }
-.navLinks { display: flex; flex: 1; align-items: center; gap: clamp(18px, 2.1vw, 40px); white-space: nowrap; font-size: clamp(13px, .99vw, 15px); font-weight: 700; }
+.navLinks { display: flex; flex: 1; align-items: center; gap: clamp(15px, 1.4vw, 32px); white-space: nowrap; font-size: clamp(13px, .965vw, 15px); font-weight: 700; }
 .navLinks a, .menuButton { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; color: inherit; }
 .navLinks > a:first-child, .localeSwitch { margin-left: auto; }
 .navLinks > a:not(.navCta) { position: relative; }
@@ -44,8 +45,12 @@
 .localeSwitch { display: flex; align-items: center; font-size: 12px; }
 .localeSwitch a { min-width: 32px; }
 .localeSwitch a:is([aria-current], :hover, :focus-visible) { text-decoration: underline; text-underline-offset: 6px; text-decoration-color: #82a6ff; text-decoration-thickness: 2px; }
-.navLinks .navCta { gap: 12px; border: 1px solid #ffffff99; border-radius: 50px; padding: 11px 20px; transition: background .2s, color .2s; }
+.navLinks .navCta { gap: 8px; border: 1px solid #ffffff99; border-radius: 50px; padding: 11px 16px; transition: background .2s, color .2s; }
 .navCta:is(:hover, :focus-visible) { color: var(--ink); background: white; }
+.nav .navPhone { align-items: center; gap: 10px; min-height: 44px; color: inherit; white-space: nowrap; font-size: clamp(14px, 1.05vw, 16px); font-weight: 700; }
+.navPhone svg { color: #9dbaff; }
+.nav > .navPhone, .phoneLabel { display: none; }
+.navPhone:is(:hover, :focus-visible) .phoneNumber { color: #bed1ff; }
 .menuButton { display: none; }
 .draft :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .hero {
@@ -114,14 +119,32 @@
 .terms h3 { font-size: clamp(21px, 1.65vw, 28px); letter-spacing: -.025em; line-height: 1.24; }
 .terms p { margin-top: 9px; color: #445267; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.65; }
 
-@media (max-width: 1180px) {
-  .nav { justify-content: space-between; padding-inline: 6%; }
+@media (min-width: 1261px) and (max-width: 1340px) {
+  .nav { gap: 18px; padding-inline: 2.2%; }
+  .navLinks { gap: 14px; }
+  .localeSwitch a { min-width: 30px; }
+}
+@media (max-width: 1260px) {
+  .nav { justify-content: space-between; padding-inline: 5%; gap: 20px; }
+  .nav > .navPhone { display: inline-flex; margin-left: auto; }
+  .navLinks .navPhone { display: none; }
   .menuButton { display: inline-flex; cursor: pointer; min-width: 44px; margin-right: -10px; background: none; border: 0; }
   .navLinks { display: none; position: absolute; inset: 100% 0 auto; padding: 8px 6% 30px; background: #0a192d; max-height: calc(100dvh - 74px); overflow-y: auto; }
   .navLinksOpen { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; font-size: 16px; }
   .navLinks > a:first-child, .localeSwitch { margin-left: 0; }
   .localeSwitch { gap: 8px; margin-block: 4px 12px; }
   .localeSwitch a { width: 44px; border: 1px solid #53617b; border-radius: 50%; }
+}
+@media (max-width: 600px) {
+  .nav { gap: 14px; }
+  .nav > .navPhone { gap: 7px; padding-inline: 14px; border: 1px solid #ffffff99; border-radius: 50px; }
+  .nav > .navPhone:is(:hover, :focus-visible) { background: #ffffff1a; }
+  .nav > .navPhone svg { width: 18px; height: 18px; }
+  .nav > .navPhone .phoneNumber { display: none; }
+  .nav > .navPhone .phoneLabel { display: inline; }
+  .navLinks .navPhone { display: inline-flex; }
+}
+@media (max-width: 1180px) {
   .hero { padding-inline: 6%; }
   .heroShade { background: linear-gradient(90deg, #030d1dd1, #030d1d4d 95%), linear-gradient(180deg, #06162e99, transparent 28%, transparent 70%, #06162ecc); }
   .heroBottom { left: 6%; }
@@ -160,6 +183,9 @@
   .terms h3 { font-size: 20px; }
 }
 @media (max-width: 365px) {
+  .nav { gap: 7px; }
+  .wordmark { font-size: 24px; }
+  .nav > .navPhone { font-size: 13px; gap: 5px; padding-inline: 9px; }
   .kicker { letter-spacing: .055em; font-size: 9px; }
   .heroCta { font-size: 13px; gap: 12px; padding-inline: 16px; }
   .heroBottom { font-size: 11px; }

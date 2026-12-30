@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight, Handshake, Layers, Menu, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpRight, Handshake, Layers, Menu, Phone, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { NovalureWordmark } from "@/components/NovalureWordmark";
 import type { Locale, PageKey } from "@/lib/i18n";
@@ -11,6 +11,8 @@ import StaffLoginLink from "./StaffLoginLink";
 import styles from "./DraftHome.module.css";
 
 const partnershipIcons = [Layers, SlidersHorizontal, Handshake];
+const callLabels = { de: "Anrufen", en: "Call", es: "Llamar" };
+const dublinNumber = "+353 1 912 8894";
 export const studioHref = "https://novalurestudio.ie/";
 
 type MarketingProps = {
@@ -75,6 +77,18 @@ export function MarketingHeader(props: MarketingProps) {
   }, []);
 
   const closeMenu = () => setMenuOpen(false);
+  const phoneLink = (
+    <a
+      className={styles.navPhone}
+      href={`tel:${dublinNumber.replaceAll(" ", "")}`}
+      aria-label={`${callLabels[locale]} ${dublinNumber}`}
+      onClick={closeMenu}
+    >
+      <Phone size={20} aria-hidden="true" />
+      <span className={styles.phoneNumber}>{dublinNumber}</span>
+      <span className={styles.phoneLabel}>{callLabels[locale]}</span>
+    </a>
+  );
 
   return (
     <header className={`${styles.header} ${headerScrolled || menuOpen ? styles.headerSolid : ""}`}>
@@ -94,6 +108,7 @@ export function MarketingHeader(props: MarketingProps) {
         <a className={`${styles.brandWordmark} ${styles.wordmark}`} href={home || "#start"} onClick={closeMenu} aria-label={home ? "NovaLure" : t.toTop}>
           <NovalureWordmark />
         </a>
+        {phoneLink}
         <button
           className={styles.menuButton}
           type="button"
@@ -125,6 +140,7 @@ export function MarketingHeader(props: MarketingProps) {
           <div className={styles.localeSwitch}>
             {languageLinks(props, closeMenu)}
           </div>
+          {phoneLink}
           <Link className={styles.navCta} href={contactHref} onClick={closeMenu}>
             {t.projectCheck}<ArrowUpRight size={16} aria-hidden="true" />
           </Link>
